@@ -805,6 +805,132 @@ h3 {
   object-fit: cover;
 }
 
+.feature-split--map .feature-split__media {
+  background: #ebe4d6;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.feature-split--map .feature-split__media img {
+  min-height: 0;
+  height: auto;
+  max-height: 32rem;
+  object-fit: contain;
+  box-shadow: 0 18px 40px rgba(12, 18, 16, 0.18);
+}
+
+.photo-frame--wide {
+  margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.photo-frame--wide img {
+  height: clamp(14rem, 36vw, 22rem);
+}
+
+.map-frame {
+  margin: 0;
+  background: #ebe4d6;
+  padding: clamp(0.85rem, 2.5vw, 1.35rem);
+  box-shadow: 0 20px 44px rgba(23, 19, 15, 0.12);
+}
+
+.map-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.map-frame figcaption {
+  margin: 0.75rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.lemosho-layout {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .lemosho-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.photo-gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+
+  .photo-gallery__item--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .photo-gallery {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .photo-gallery__item--wide {
+    grid-column: span 6;
+  }
+
+  .photo-gallery__item:not(.photo-gallery__item--wide) {
+    grid-column: span 3;
+  }
+
+  .photo-gallery__item:not(.photo-gallery__item--wide):nth-child(n + 4) {
+    grid-column: span 2;
+  }
+}
+
+.photo-gallery__item {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-deep);
+  box-shadow: 0 18px 40px rgba(23, 19, 15, 0.12);
+}
+
+.photo-gallery__item img {
+  width: 100%;
+  height: clamp(12rem, 28vw, 18rem);
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.photo-gallery__item--wide img {
+  height: clamp(15rem, 38vw, 24rem);
+}
+
+.photo-gallery__item:hover img {
+  transform: scale(1.04);
+}
+
+.photo-gallery__item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 1.5rem 1rem 0.85rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-sm);
+  color: var(--color-on-dark);
+  background: linear-gradient(180deg, transparent, rgba(12, 18, 16, 0.72));
+}
+
 .feature-split__copy {
   background: var(--color-deep);
   color: var(--color-on-dark);
