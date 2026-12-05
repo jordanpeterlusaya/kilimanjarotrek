@@ -989,37 +989,35 @@ h3 {
 .photo-frame {
   position: relative;
   overflow: hidden;
-  aspect-ratio: var(--media-ratio-photo-mobile);
+  aspect-ratio: var(--media-ratio-photo);
   width: 100%;
-  min-height: 15rem;
+  min-height: 0;
   background: var(--color-stone);
   box-shadow: 0 24px 48px rgba(23, 19, 15, 0.12);
 }
 
-@media (min-width: 700px) {
-  .photo-frame {
-    aspect-ratio: var(--media-ratio-photo);
-    min-height: 0;
-  }
-}
-
+/* Native source ratio — no forced tall crop / side chop on phones */
 .photo-frame--ratio,
-.photo-frame--wide {
-  aspect-ratio: var(--media-ratio-photo-mobile);
+.photo-frame--wide,
+.photo-frame--native {
+  aspect-ratio: var(--media-ratio-photo);
   width: 100%;
-}
-
-@media (min-width: 700px) {
-  .photo-frame--ratio,
-  .photo-frame--wide {
-    aspect-ratio: var(--media-ratio-photo);
-  }
+  min-height: 0;
 }
 
 .photo-frame img {
   position: absolute;
   inset: 0;
   filter: saturate(1.08) contrast(1.03);
+}
+
+/* Homepage intro photos — subject anchors for cover (near 1:1 with source ratio) */
+.home .intro-photo--peaks img {
+  object-position: 58% 40%;
+}
+
+.home .intro-photo--trail img {
+  object-position: 46% 52%;
 }
 
 .photo-frame::after {
@@ -2198,18 +2196,33 @@ a.soft-link.btn--book:hover strong {
     max-width: 16ch;
   }
 
-  /* Narrow phones: larger photo presence + subject-aware cover crops */
+  /* Narrow phones: keep framed photos at source ratio; galleries stay larger cards */
   .photo-frame,
   .photo-frame--ratio,
   .photo-frame--wide,
-  .photo-gallery__item,
-  .photo-gallery__item--wide,
+  .photo-frame--native,
   .blog-item__media,
   .blog-post .post-hero {
+    aspect-ratio: var(--media-ratio-photo);
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+  }
+
+  .photo-gallery__item,
+  .photo-gallery__item--wide {
     aspect-ratio: var(--media-ratio-photo-mobile);
     width: 100%;
     max-width: 100%;
-    min-height: 15rem;
+    min-height: 14.5rem;
+  }
+
+  .home .intro-photo--peaks {
+    aspect-ratio: var(--media-ratio-photo);
+  }
+
+  .home .intro-photo--trail {
+    aspect-ratio: var(--media-ratio-photo);
   }
 
   .page-hero,
