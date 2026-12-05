@@ -2,6 +2,9 @@
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
+  var closeBtn = document.querySelector(".nav-close");
+  var backdrop = document.querySelector("[data-nav-close]");
+  var lastFocus = null;
 
   function setStuck() {
     if (!header) return;
@@ -22,19 +25,44 @@
     window.addEventListener("scroll", setStuck, { passive: true });
   }
 
+  function getFocusable() {
+    if (!nav) return [];
+    return Array.prototype.slice.call(
+      nav.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return !el.hasAttribute("disabled") && el.offsetParent !== null;
+    });
+  }
+
   function closeDrawer() {
+    if (!document.body.classList.contains("nav-open")) return;
     document.body.classList.remove("nav-open");
+    document.body.style.overflow = "";
+    if (nav) nav.setAttribute("aria-hidden", "true");
     if (toggle) {
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Open menu");
     }
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus();
+    }
   }
 
   function openDrawer() {
+    lastFocus = document.activeElement;
     document.body.classList.add("nav-open");
+    document.body.style.overflow = "hidden";
+    if (nav) nav.setAttribute("aria-hidden", "false");
     if (toggle) {
       toggle.setAttribute("aria-expanded", "true");
       toggle.setAttribute("aria-label", "Close menu");
+    }
+    var focusables = getFocusable();
+    var target = closeBtn || focusables[0];
+    if (target) {
+      window.setTimeout(function () {
+        target.focus();
+      }, 40);
     }
   }
 
@@ -45,13 +73,33 @@
     });
   }
 
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  if (backdrop) backdrop.addEventListener("click", closeDrawer);
+
   document.querySelectorAll(".site-nav a").forEach(function (link) {
     link.addEventListener("click", closeDrawer);
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeDrawer();
+    if (event.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+    if (event.key !== "Tab" || !document.body.classList.contains("nav-open")) return;
+    var focusables = getFocusable();
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
+
+  if (nav) nav.setAttribute("aria-hidden", "true");
 
   if ("IntersectionObserver" in window) {
     var revealNodes = document.querySelectorAll(".reveal");
