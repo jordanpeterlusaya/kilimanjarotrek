@@ -466,6 +466,97 @@ body.nav-open .site-nav__drawer {
   max-width: 28ch;
 }
 
+/* Floating WhatsApp dock (homepage) */
+.wa-dock {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.35rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.65rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(160deg, var(--color-whatsapp) 0%, var(--color-whatsapp-deep) 100%);
+  box-shadow: 0 14px 36px rgba(18, 140, 126, 0.35);
+  transition: padding var(--duration) var(--ease), transform var(--duration-fast) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.wa-dock:hover,
+.wa-dock:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(18, 140, 126, 0.42);
+}
+
+.wa-dock .wa-btn__icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex-shrink: 0;
+}
+
+.wa-dock__label,
+.wa-dock__number {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(6px);
+  transition: max-width var(--duration) var(--ease), opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+.wa-dock__label {
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+
+.wa-dock__number {
+  font-size: 0.72rem;
+  opacity: 0;
+  font-weight: 500;
+}
+
+.wa-dock.is-labeled {
+  padding-right: 1rem;
+}
+
+.wa-dock.is-labeled .wa-dock__label {
+  max-width: 12rem;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.wa-dock.is-labeled .wa-dock__number {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (min-width: 720px) {
+  .wa-dock.is-labeled .wa-dock__number {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    overflow: visible;
+    max-width: 12rem;
+    opacity: 0.92;
+    transform: translateX(0);
+  }
+}
+
 /* ——— Hero ——— */
 .hero {
   position: relative;
@@ -486,12 +577,30 @@ body.nav-open .site-nav__drawer {
   z-index: 0;
 }
 
-.hero__media img {
+.hero__media img,
+.hero__video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.hero__media img {
   transform: scale(1.04);
   animation: hero-drift 22s var(--ease) infinite alternate;
+}
+
+.hero--video .hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero--video .hero__poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  animation: none;
+  transform: none;
 }
 
 @keyframes hero-drift {
@@ -506,6 +615,21 @@ body.nav-open .site-nav__drawer {
   background:
     linear-gradient(180deg, rgba(8, 14, 12, 0.55) 0%, rgba(8, 14, 12, 0.28) 38%, rgba(8, 14, 12, 0.78) 100%),
     linear-gradient(90deg, rgba(14, 22, 20, 0.4), transparent 55%);
+}
+
+.hero--video .hero__shade {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(8, 14, 12, 0.48) 0%, rgba(8, 14, 12, 0.22) 42%, rgba(8, 14, 12, 0.82) 100%),
+    linear-gradient(90deg, rgba(14, 22, 20, 0.45), transparent 58%);
+}
+
+.hero--video .hero__content {
+  z-index: 3;
+}
+
+.section-cta {
+  margin-top: 1.5rem;
 }
 
 .hero__content {
@@ -710,10 +834,20 @@ h3 {
   padding: var(--section-y) 0;
 }
 
+.section--tint {
+  background:
+    linear-gradient(180deg, rgba(31, 61, 50, 0.05), transparent 40%),
+    rgba(255, 252, 247, 0.55);
+}
+
 .section-head {
   display: grid;
   gap: 1rem 2.5rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.home .intro-band {
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
 }
 
 @media (min-width: 768px) {
