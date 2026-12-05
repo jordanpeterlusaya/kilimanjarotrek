@@ -60,7 +60,8 @@
 
   --container: 72rem;
   --brand-h: 2.5rem;
-  --header-h: calc(var(--brand-h) + 1.35rem);
+  --header-h: calc(var(--brand-h) + 1.7rem);
+  --header-clearance: calc(var(--header-h) + 1.25rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
