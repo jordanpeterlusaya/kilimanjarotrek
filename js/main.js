@@ -6,9 +6,7 @@
   function setStuck() {
     if (!header) return;
     if (document.body.classList.contains("home")) {
-      /* Keep hero as the sole round logo until the brand scrolls away */
-      var threshold = Math.min(Math.round(window.innerHeight * 0.42), 360);
-      header.classList.toggle("is-stuck", window.scrollY > threshold);
+      header.classList.toggle("is-stuck", window.scrollY > 24);
       return;
     }
     var overlay = header.getAttribute("data-overlay") === "true";
