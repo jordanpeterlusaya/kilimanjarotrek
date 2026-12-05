@@ -55,7 +55,8 @@
     if (nav) nav.setAttribute("aria-hidden", "false");
     if (toggle) {
       toggle.setAttribute("aria-expanded", "true");
-      toggle.setAttribute("aria-label", "Close menu");
+      /* Drawer owns the visible close control; hamburger stays an open control */
+      toggle.setAttribute("aria-label", "Open menu");
     }
     var focusables = getFocusable();
     var target = closeBtn || focusables[0];

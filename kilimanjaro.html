@@ -90,7 +90,7 @@
         <div class="site-nav__drawer" role="dialog" aria-modal="true" aria-label="Site menu">
           <div class="site-nav__head">
             <p class="site-nav__label">Explore</p>
-            <button class="nav-close" type="button" aria-label="Close menu">Close</button>
+            <button class="nav-close" type="button" aria-label="Close menu"><span class="nav-close__icon" aria-hidden="true"></span><span class="nav-close__text">Close</span></button>
           </div>
           <ul class="nav-list">
             <li><a href="index.html">Home</a></li>
@@ -128,6 +128,8 @@
           <li><a href="#alpine">Alpine desert</a></li>
           <li><a href="#summit">Summit</a></li>
           <li><a href="#routes">Routes</a></li>
+          <li><a href="#route-lemosho">Lemosho</a></li>
+          <li><a href="#route-machame">Machame</a></li>
           <li><a href="#preparing">Preparing</a></li>
           <li><a href="#closing">Book</a></li>
         </ul>
@@ -310,58 +312,126 @@
             <p class="kicker">Lemosho</p>
             <h2>Rainforest start, Shira, Barranco, Barafu.</h2>
             <p>Drive to Londorossi Gate, climb through remote forest onto Shira, continue toward Barranco and Karanga, sleep high at Barafu, summit before dawn, descend via Mweka. Seven or eight days is the booking most operators recommend.</p>
-            <p><a class="btn btn--line" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer">Book your climb <span class="arrow" aria-hidden="true">→</span></a></p>
+            <p class="route-actions">
+              <a class="btn btn--line" href="#route-lemosho">Read Lemosho details <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn--forest" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer">Book your climb</a>
+            </p>
           </div>
         </div>
 
-        <ul class="routes__list reveal">
-          <li id="machame">
-            <span class="routes__days">6–7 days</span>
-            <div>
-              <h3>Machame</h3>
-              <p>Popular southern camping trail — scenic, busier camps, Barranco Wall, descent via Mweka. Kinder with seven days.</p>
-            </div>
-            <a href="#preparing">Prep notes</a>
-          </li>
+        <div class="route-details reveal">
+          <article class="route-detail" id="route-lemosho">
+            <p class="routes__days">7–8 days · camping · moderate–challenging</p>
+            <h3>Lemosho</h3>
+            <p>Quieter western forest start, Shira Plateau camps, then the southern circuit over Barranco and Karanga to Barafu. Strong acclimatisation when you take the full nights — scenery from rainforest to alpine desert before summit morning.</p>
+            <p class="route-detail__links">
+              <a href="#lemosho">See the route map</a>
+              <a class="soft-link" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer"><strong>Reserve your trek days</strong></a>
+            </p>
+          </article>
+
+          <article class="route-detail" id="route-machame">
+            <p class="routes__days">6–7 days · camping · moderate–challenging</p>
+            <h3>Machame</h3>
+            <p>The classic southern “Whiskey” trail — busy scenic camps, Barranco Wall, then Mweka descent. Seven days is kinder than six. Expect company on the trail and big views once you leave the forest.</p>
+            <p class="route-detail__links">
+              <a href="#preparing">Preparing for altitude</a>
+              <a href="#closing">Message our agent</a>
+            </p>
+          </article>
+
+          <article class="route-detail" id="route-marangu">
+            <p class="routes__days">5–6 days · huts · moderate</p>
+            <h3>Marangu</h3>
+            <p>Southeast hut route from park headquarters — Mandara, Horombo and Kibo, same trail up and down. Shorter and less undulation than camping circuits; fewer “climb high, sleep lower” days on a compressed schedule.</p>
+            <p class="route-detail__links">
+              <a href="#preparing">Preparing for altitude</a>
+              <a href="#closing">Message our agent</a>
+            </p>
+          </article>
+
+          <article class="route-detail" id="route-rongai">
+            <p class="routes__days">6–7 days · camping · moderate</p>
+            <h3>Rongai</h3>
+            <p>Drier northern approach from the Kenyan side of the massif — useful when southern forests are wet — then joins the shared summit trails for the final push and a southern descent.</p>
+            <p class="route-detail__links">
+              <a href="#foothills">Foothills &amp; access</a>
+              <a href="#closing">Message our agent</a>
+            </p>
+          </article>
+
+          <article class="route-detail" id="route-northern-circuit">
+            <p class="routes__days">8–9 days · camping · moderate</p>
+            <h3>Northern Circuit</h3>
+            <p>Longer camping loop using western access, then quieter northern flanks before summit night. Maximum nights and variety when your calendar allows the longest journey on the mountain.</p>
+            <p class="route-detail__links">
+              <a href="#mountain">About the mountain</a>
+              <a href="#closing">Message our agent</a>
+            </p>
+          </article>
+
+          <article class="route-detail" id="route-umbwe">
+            <p class="routes__days">6–7 days · camping · challenging</p>
+            <h3>Umbwe</h3>
+            <p>Steeper southern approach — shorter distance, bigger daily height gain. Best for experienced trekkers who still respect altitude and prefer a direct line into the southern circuit.</p>
+            <p class="route-detail__links">
+              <a href="#preparing">Preparing for altitude</a>
+              <a href="#closing">Message our agent</a>
+            </p>
+          </article>
+        </div>
+
+        <ul class="routes__list reveal" aria-label="Quick route links">
           <li>
             <span class="routes__days">7–8 days</span>
             <div>
               <h3>Lemosho</h3>
-              <p>Quieter western forest start and strong acclimatisation profile — ready to <a class="soft-link" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer"><strong>book your climb with day-by-day camps</strong></a>.</p>
+              <p>Western forest start and strong acclimatisation profile.</p>
             </div>
-            <a class="soft-link" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer"><strong>Reserve your trek days</strong></a>
+            <span class="route-pair">
+              <a href="#route-lemosho">Route details</a>
+              <a class="soft-link" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer"><strong>Book your climb</strong></a>
+            </span>
           </li>
-          <li id="marangu">
+          <li>
+            <span class="routes__days">6–7 days</span>
+            <div>
+              <h3>Machame</h3>
+              <p>Popular southern camping trail with Barranco Wall.</p>
+            </div>
+            <a href="#route-machame">Route details</a>
+          </li>
+          <li>
             <span class="routes__days">5–6 days</span>
             <div>
               <h3>Marangu</h3>
-              <p>Southeast hut route from park headquarters — Mandara, Horombo, Kibo; same trail up and down. Shorter, less undulation.</p>
+              <p>Southeast hut route — same trail up and down.</p>
             </div>
-            <a href="#closing">Enquire</a>
+            <a href="#route-marangu">Route details</a>
           </li>
-          <li id="rongai">
+          <li>
             <span class="routes__days">6–7 days</span>
             <div>
               <h3>Rongai</h3>
-              <p>Drier northern approach — useful when southern forests are wet — joining summit trails for the final push.</p>
+              <p>Drier northern approach when southern forests are wet.</p>
             </div>
-            <a href="#closing">Enquire</a>
+            <a href="#route-rongai">Route details</a>
           </li>
           <li>
             <span class="routes__days">8–9 days</span>
             <div>
               <h3>Northern Circuit</h3>
-              <p>Longer camping loop using western access then quieter northern flanks before summit night — maximum nights when the calendar allows.</p>
+              <p>Longer western-to-north loop with maximum nights.</p>
             </div>
-            <a href="#closing">Enquire</a>
+            <a href="#route-northern-circuit">Route details</a>
           </li>
           <li>
             <span class="routes__days">6–7 days</span>
             <div>
               <h3>Umbwe</h3>
-              <p>Steeper southern approach — shorter distance, bigger daily height gain. Best for experienced trekkers who still respect altitude.</p>
+              <p>Steeper southern line for experienced trekkers.</p>
             </div>
-            <a href="#closing">Enquire</a>
+            <a href="#route-umbwe">Route details</a>
           </li>
         </ul>
 
