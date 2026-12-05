@@ -1036,8 +1036,9 @@ h3 {
   object-position: 58% 40%;
 }
 
+.home .intro-photo--forest img,
 .home .intro-photo--trail img {
-  object-position: 46% 52%;
+  object-position: 42% 48%;
 }
 
 .photo-frame::after {
