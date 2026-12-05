@@ -101,6 +101,26 @@
 
   if (nav) nav.setAttribute("aria-hidden", "true");
 
+  var waDock = document.getElementById("wa-dock");
+  function setWaLabel() {
+    if (!waDock) return;
+    waDock.classList.toggle("is-labeled", window.scrollY > 120);
+  }
+  if (waDock) {
+    setWaLabel();
+    window.addEventListener("scroll", setWaLabel, { passive: true });
+  }
+
+  var heroVideo = document.querySelector(".hero__video");
+  if (heroVideo) {
+    var playPromise = heroVideo.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        /* Autoplay blocked — poster remains visible */
+      });
+    }
+  }
+
   if ("IntersectionObserver" in window) {
     var revealNodes = document.querySelectorAll(".reveal");
     if (revealNodes.length) {
