@@ -1057,10 +1057,13 @@ h3 {
 }
 
 .photo-frame {
+  /* Kill UA figure margins (1em 40px) — they indent every non-wide photo on mobile */
+  margin: 0;
   position: relative;
   overflow: hidden;
   aspect-ratio: var(--media-ratio-photo);
   width: 100%;
+  max-width: 100%;
   min-height: 0;
   background: var(--color-stone);
   box-shadow: 0 24px 48px rgba(23, 19, 15, 0.12);
