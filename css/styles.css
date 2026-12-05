@@ -274,15 +274,17 @@ a.soft-link:hover strong,
 .nav-toggle {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  min-width: 2.85rem;
+  min-height: 2.85rem;
   border: 1px solid rgba(246, 239, 228, 0.38);
   background: rgba(12, 18, 16, 0.28);
   border-radius: 2px;
   cursor: pointer;
   padding: 0;
   color: var(--color-on-dark);
-  transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease);
+  transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease), opacity var(--duration) var(--ease), visibility var(--duration) var(--ease);
 }
 
 .nav-toggle:hover,
@@ -309,7 +311,6 @@ a.soft-link:hover strong,
   background: currentColor;
   margin: 0 auto;
   position: relative;
-  transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
 }
 
 .nav-toggle__bars::before,
@@ -319,27 +320,14 @@ a.soft-link:hover strong,
   left: 0;
 }
 
-.nav-toggle__bars::before { top: -6px; }
-.nav-toggle__bars::after { top: 6px; }
+.nav-toggle__bars::before { top: -7px; }
+.nav-toggle__bars::after { top: 7px; }
 
+/* Keep hamburger and drawer close as separate controls — never morph into one X */
 body.nav-open .nav-toggle {
-  position: relative;
-  z-index: 70;
-  border-color: rgba(246, 239, 228, 0.55);
-}
-
-body.nav-open .nav-toggle__bars {
-  background: transparent;
-}
-
-body.nav-open .nav-toggle__bars::before {
-  top: 0;
-  transform: rotate(45deg);
-}
-
-body.nav-open .nav-toggle__bars::after {
-  top: 0;
-  transform: rotate(-45deg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Full-viewport overlay drawer on every breakpoint */
@@ -353,9 +341,9 @@ body.nav-open .nav-toggle__bars::after {
 .site-nav__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(6, 10, 9, 0.55);
+  background: rgba(6, 10, 9, 0.58);
   opacity: 0;
-  transition: opacity var(--duration) var(--ease);
+  transition: opacity 0.38s var(--ease);
 }
 
 .site-nav__drawer {
@@ -364,17 +352,20 @@ body.nav-open .nav-toggle__bars::after {
   right: 0;
   width: var(--drawer-width);
   height: 100%;
+  max-height: 100dvh;
   background:
     linear-gradient(180deg, rgba(42, 81, 57, 0.22), transparent 28%),
     linear-gradient(160deg, #121a17 0%, var(--color-deep) 55%, #0a100e 100%);
   color: var(--color-on-dark);
-  padding: 1.25rem 1.35rem 2rem;
+  padding: max(1.15rem, env(safe-area-inset-top)) 1.35rem max(2rem, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.5rem;
   box-shadow: -18px 0 48px rgba(0, 0, 0, 0.35);
   transform: translateX(104%);
-  transition: transform var(--duration) var(--ease);
+  transition: transform 0.42s var(--ease);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 body.nav-open .site-nav {
@@ -394,7 +385,9 @@ body.nav-open .site-nav__drawer {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 0.25rem;
+  min-height: 2.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(246, 239, 228, 0.12);
 }
 
 .site-nav__label {
@@ -406,24 +399,64 @@ body.nav-open .site-nav__drawer {
 }
 
 .nav-close {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.5rem;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid rgba(246, 239, 228, 0.28);
-  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  min-width: 2.85rem;
+  min-height: 2.85rem;
+  padding: 0;
+  border: 1px solid rgba(246, 239, 228, 0.34);
+  background: rgba(246, 239, 228, 0.06);
   color: var(--color-on-dark);
-  font-family: var(--font-sans);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-kicker);
-  text-transform: uppercase;
+  border-radius: 2px;
   cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease);
 }
 
-.nav-close:hover {
-  border-color: rgba(246, 239, 228, 0.55);
-  background: rgba(246, 239, 228, 0.06);
+.nav-close:hover,
+.nav-close:focus-visible {
+  border-color: rgba(246, 239, 228, 0.65);
+  background: rgba(246, 239, 228, 0.12);
+}
+
+.nav-close__icon {
+  position: relative;
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
+}
+
+.nav-close__icon::before,
+.nav-close__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.05rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.nav-close__icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.nav-close__icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.nav-close__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .nav-list {
@@ -645,6 +678,10 @@ body.nav-open .site-nav__drawer {
 
 .section-cta {
   margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
 }
 
 .hero__content {
@@ -1087,6 +1124,21 @@ h3 {
   max-width: 36rem;
 }
 
+.feature-split__copy .route-actions {
+  align-self: flex-start;
+}
+
+.feature-split__copy .route-actions .btn--forest {
+  background: rgba(246, 239, 228, 0.12);
+  color: var(--color-on-dark);
+  border: 1px solid rgba(246, 239, 228, 0.35);
+}
+
+.feature-split__copy .route-actions .btn--forest:hover {
+  background: rgba(246, 239, 228, 0.2);
+  color: #fff;
+}
+
 /* ——— Routes list ——— */
 .routes {
   background:
@@ -1140,6 +1192,77 @@ h3 {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   white-space: nowrap;
+}
+
+.route-pair {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  text-align: right;
+}
+
+.route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.route-details {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+}
+
+.route-detail {
+  padding: 1.35rem 0 1.5rem;
+  border-top: 1px solid var(--color-line);
+  scroll-margin-top: calc(var(--header-clearance) + 0.75rem);
+}
+
+.route-detail:first-child {
+  border-top: 2px solid var(--color-forest);
+}
+
+.route-detail h3 {
+  margin: 0.2rem 0 0.55rem;
+}
+
+.route-detail > p {
+  margin: 0 0 0.85rem;
+  color: var(--color-muted);
+  max-width: 48rem;
+}
+
+.route-detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0 !important;
+}
+
+.route-detail__links a {
+  font-weight: 700;
+}
+
+#mountain,
+#foothills,
+#forest,
+#heath,
+#alpine,
+#summit,
+#routes,
+#lemosho,
+#preparing,
+#closing,
+#route-lemosho,
+#route-machame,
+#route-marangu,
+#route-rongai,
+#route-northern-circuit,
+#route-umbwe {
+  scroll-margin-top: calc(var(--header-clearance) + 0.75rem);
 }
 
 /* ——— Editorial / atmosphere ——— */
