@@ -59,9 +59,10 @@
   --section-y: clamp(4rem, 8vw, 7rem);
 
   --container: 72rem;
-  --logo-h: clamp(2.75rem, 5.5vw, 3.6rem);
-  --logo-hero: clamp(7.5rem, 22vw, 13rem);
-  --header-h: calc(var(--logo-h) + 1.2rem);
+  --logo-paper: #f6f0e4;
+  --logo-h: clamp(2.35rem, 4.2vw, 2.75rem);
+  --logo-hero: clamp(5.75rem, 15vw, 8.25rem);
+  --header-h: calc(var(--logo-h) + 1.35rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;

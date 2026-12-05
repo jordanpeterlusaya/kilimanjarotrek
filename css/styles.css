@@ -120,7 +120,7 @@ a.soft-link:hover strong,
   position: absolute;
   inset: 0 0 auto;
   z-index: 40;
-  padding: 0.65rem 0;
+  padding: 0.85rem 0;
   transition: background var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
 
@@ -137,53 +137,69 @@ a.soft-link:hover strong,
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-height: var(--logo-h);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
   text-decoration: none;
   flex-shrink: 0;
   color: var(--color-on-dark);
+  min-height: var(--logo-h);
 }
 
 .brand__wordmark {
   font-family: var(--font-serif);
-  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+  font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.12rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.15;
-  max-width: 11ch;
+  max-width: 12ch;
 }
 
-.brand--mark img,
+.brand__mark,
 .brand img.logo-round {
+  display: block;
   width: var(--logo-h);
   height: var(--logo-h);
   border-radius: 50%;
-  object-fit: contain;
-  background: #f4efe4;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  object-fit: cover;
+  background: transparent;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
 }
 
-.site-header.is-stuck .brand--mark img,
-.site-header.is-solid .brand--mark img {
-  width: clamp(2.4rem, 5vw, 3.25rem);
-  height: clamp(2.4rem, 5vw, 3.25rem);
+/* Home first viewport: wordmark only — hero owns the round logo */
+.home .site-header[data-overlay="true"]:not(.is-stuck) .brand__mark {
+  display: none;
+}
+
+.home .site-header[data-overlay="true"]:not(.is-stuck) .brand__wordmark {
+  max-width: none;
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.25rem);
 }
 
 .hero__brand {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.15rem;
+  line-height: 0;
 }
 
 .hero__brand img {
+  display: block;
   width: var(--logo-hero);
   height: var(--logo-hero);
+  max-width: min(42vw, 8.25rem);
   border-radius: 50%;
-  object-fit: contain;
-  background: #f4efe4;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  object-fit: cover;
+  background: transparent;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 0 0 6px rgba(246, 240, 228, 0.12),
+    0 16px 42px rgba(0, 0, 0, 0.42);
   animation: brand-in 1s var(--ease) both;
 }
 
@@ -826,10 +842,34 @@ h3 {
   }
 }
 
-.footer .brand--mark img {
-  width: 3.75rem;
-  height: 3.75rem;
-  filter: none;
+.footer .brand {
+  color: var(--color-on-dark);
+}
+
+.footer .brand__mark {
+  width: 3.25rem;
+  height: 3.25rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.footer .brand__wordmark {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hero__brand {
+    margin-bottom: 0.95rem;
+  }
+
+  .hero__brand img {
+    max-width: min(36vw, 6.5rem);
+  }
+
+  .brand__wordmark {
+    max-width: 10ch;
+  }
 }
 
 .footer__tag {
