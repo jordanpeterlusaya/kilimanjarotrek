@@ -641,11 +641,18 @@ h3 {
 .blog-grid {
   display: grid;
   gap: 2rem 1.5rem;
+  grid-template-columns: 1fr;
 }
 
 @media (min-width: 700px) {
   .blog-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .blog-grid {
+    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
   }
 }
 
@@ -732,9 +739,16 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: clamp(2rem, 5vw, 3rem) var(--gutter);
-  background: var(--color-forest);
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3rem) 0;
+  background: transparent;
   color: var(--color-on-dark);
+}
+
+.invite-wrap {
+  background: var(--color-forest);
+  padding-inline: var(--gutter);
 }
 
 .invite h2 {
@@ -1073,13 +1087,15 @@ h3 {
   letter-spacing: var(--tracking-kicker);
   text-transform: uppercase;
   margin: 0 0 1rem;
+  color: var(--color-ink);
 }
 
 .sources__list {
   margin: 0;
   padding-left: 1.1rem;
-  color: var(--color-muted);
+  color: var(--color-ink);
   font-size: var(--fs-sm);
+  opacity: 0.88;
 }
 
 .sources__list li + li {
@@ -1089,7 +1105,8 @@ h3 {
 .sources__note {
   margin: 1.25rem 0 0;
   font-size: var(--fs-sm);
-  color: var(--color-muted);
+  color: var(--color-ink);
+  opacity: 0.75;
   font-style: italic;
 }
 
