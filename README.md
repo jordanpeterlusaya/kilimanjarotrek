@@ -15,6 +15,10 @@ Nav covers **Home**, **Kilimanjaro**, and **Blog** only.
 
 Static HTML, CSS, and JavaScript. Typography matches the Wild Legacy Safaris reference feel: **Literata** (display), **Caveat** (script / muandiko accents), **Karla** (body).
 
+## Deploy (Vercel)
+
+Static HTML — no framework build. Root `vercel.json` sets `framework: null`, `cleanUrls`, and serves `/` from `index.html`. Production only shows the home page after this branch is merged to `main` (which currently has README only).
+
 ## Local preview
 
 ```bash
