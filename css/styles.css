@@ -137,69 +137,35 @@ a.soft-link:hover strong,
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: var(--logo-h);
+  min-height: var(--brand-h);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
   text-decoration: none;
   flex-shrink: 0;
   color: var(--color-on-dark);
-  min-height: var(--logo-h);
-}
-
-.brand__wordmark {
   font-family: var(--font-serif);
-  font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.12rem);
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.28rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.15;
-  max-width: 12ch;
+  min-height: var(--brand-h);
 }
 
-.brand__mark,
-.brand img.logo-round {
-  display: block;
-  width: var(--logo-h);
-  height: var(--logo-h);
-  border-radius: 50%;
-  object-fit: cover;
-  background: transparent;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(0, 0, 0, 0.28);
-  flex-shrink: 0;
-}
-
-/* Home first viewport: wordmark only — hero owns the round logo */
-.home .site-header[data-overlay="true"]:not(.is-stuck) .brand__mark {
-  display: none;
-}
-
-.home .site-header[data-overlay="true"]:not(.is-stuck) .brand__wordmark {
-  max-width: none;
-  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.25rem);
+.brand:hover {
+  color: #fff;
 }
 
 .hero__brand {
-  margin: 0 0 1.15rem;
-  line-height: 0;
-}
-
-.hero__brand img {
-  display: block;
-  width: var(--logo-hero);
-  height: var(--logo-hero);
-  max-width: min(42vw, 8.25rem);
-  border-radius: 50%;
-  object-fit: cover;
-  background: transparent;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.4),
-    0 0 0 6px rgba(246, 240, 228, 0.12),
-    0 16px 42px rgba(0, 0, 0, 0.42);
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-on-dark);
   animation: brand-in 1s var(--ease) both;
 }
 
@@ -844,32 +810,8 @@ h3 {
 
 .footer .brand {
   color: var(--color-on-dark);
-}
-
-.footer .brand__mark {
-  width: 3.25rem;
-  height: 3.25rem;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.22),
-    0 6px 18px rgba(0, 0, 0, 0.3);
-}
-
-.footer .brand__wordmark {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .hero__brand {
-    margin-bottom: 0.95rem;
-  }
-
-  .hero__brand img {
-    max-width: min(36vw, 6.5rem);
-  }
-
-  .brand__wordmark {
-    max-width: 10ch;
-  }
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  margin-bottom: 0.65rem;
 }
 
 .footer__tag {
@@ -943,7 +885,7 @@ h3 {
   .hero__media img,
   .blog-item__media img,
   .reveal,
-  .hero__brand img,
+  .hero__brand,
   .hero h1,
   .hero__lead,
   .hero__actions {

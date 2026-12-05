@@ -1,6 +1,6 @@
 # Kilimanjaro Treks
 
-English-language tourism site for **Kilimanjaro Treks** (logo wordmark: Mount Kilimanjaro Treks).
+English-language tourism site for **Kilimanjaro Treks**.
 
 ## Pages
 
