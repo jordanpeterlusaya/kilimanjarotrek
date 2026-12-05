@@ -121,6 +121,41 @@
     }
   }
 
+  function splitWords(el) {
+    if (!el || el.dataset.split === "true") return;
+    var text = el.textContent.trim();
+    if (!text) return;
+    var words = text.split(/(\s+)/);
+    el.textContent = "";
+    var index = 0;
+    words.forEach(function (part) {
+      if (/^\s+$/.test(part)) {
+        el.appendChild(document.createTextNode(part));
+        return;
+      }
+      var span = document.createElement("span");
+      span.className = "word";
+      span.textContent = part;
+      span.style.animationDelay = 80 + index * 55 + "ms";
+      el.appendChild(span);
+      index += 1;
+    });
+    el.dataset.split = "true";
+    el.classList.add("is-ready");
+  }
+
+  document.querySelectorAll('[data-anim="words"]').forEach(function (el) {
+    var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
+    window.setTimeout(function () {
+      splitWords(el);
+    }, delay);
+  });
+
+  document.querySelectorAll('[data-anim="fade"]').forEach(function (el) {
+    var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
+    if (delay) el.style.animationDelay = delay + "ms";
+  });
+
   if ("IntersectionObserver" in window) {
     var revealNodes = document.querySelectorAll(".reveal");
     if (revealNodes.length) {
@@ -129,6 +164,7 @@
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
             entry.target.classList.add("is-in");
+            entry.target.querySelectorAll('[data-anim="words"]').forEach(splitWords);
             revealIo.unobserve(entry.target);
           });
         },
@@ -141,6 +177,7 @@
   } else {
     document.querySelectorAll(".reveal").forEach(function (node) {
       node.classList.add("is-in");
+      node.querySelectorAll('[data-anim="words"]').forEach(splitWords);
     });
   }
 })();

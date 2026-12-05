@@ -893,12 +893,28 @@ h3 {
   box-shadow: 0 24px 48px rgba(23, 19, 15, 0.12);
 }
 
+.photo-frame--ratio,
+.photo-frame--wide {
+  aspect-ratio: 1000 / 564;
+  width: 100%;
+}
+
 .photo-frame img {
   width: 100%;
-  height: clamp(16rem, 40vw, 26rem);
+  height: 100%;
+  min-height: clamp(16rem, 40vw, 26rem);
   object-fit: cover;
+  object-position: center;
   filter: saturate(1.08) contrast(1.03);
   transition: transform 1.2s var(--ease);
+}
+
+.photo-frame--ratio img,
+.photo-frame--wide img {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
 }
 
 .photo-frame:hover img {
@@ -928,8 +944,13 @@ h3 {
 }
 
 .feature-split__media {
+  position: relative;
   min-height: 16rem;
   overflow: hidden;
+}
+
+.feature-split__media:not(.map-frame) {
+  aspect-ratio: 1000 / 564;
 }
 
 .feature-split__media img {
@@ -937,6 +958,13 @@ h3 {
   height: 100%;
   min-height: 16rem;
   object-fit: cover;
+  object-position: center;
+}
+
+.feature-split__media:not(.map-frame) img {
+  min-height: 0;
+  position: absolute;
+  inset: 0;
 }
 
 .feature-split--map .feature-split__media {
@@ -1021,10 +1049,6 @@ h3 {
   }
 
   .photo-gallery__item:not(.photo-gallery__item--wide) {
-    grid-column: span 3;
-  }
-
-  .photo-gallery__item:not(.photo-gallery__item--wide):nth-child(n + 4) {
     grid-column: span 2;
   }
 }
@@ -1033,19 +1057,21 @@ h3 {
   margin: 0;
   position: relative;
   overflow: hidden;
+  aspect-ratio: 1000 / 564;
   background: var(--color-deep);
   box-shadow: 0 18px 40px rgba(23, 19, 15, 0.12);
 }
 
 .photo-gallery__item img {
   width: 100%;
-  height: clamp(12rem, 28vw, 18rem);
+  height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 1s var(--ease);
 }
 
-.photo-gallery__item--wide img {
-  height: clamp(15rem, 38vw, 24rem);
+.photo-gallery__item--wide {
+  aspect-ratio: 1000 / 420;
 }
 
 .photo-gallery__item:hover img {
@@ -1409,6 +1435,41 @@ h3 {
   transform: translateY(0);
 }
 
+/* Tasteful word / headline animations */
+.hero-anim[data-anim="fade"] {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fade-rise 0.9s var(--ease) forwards;
+}
+
+.hero-anim[data-anim="words"] .word,
+.anim-words .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em);
+  animation: word-rise 0.7s var(--ease) forwards;
+}
+
+.hero-anim[data-anim="words"].is-ready .word,
+.anim-words.is-ready .word,
+.reveal.is-in .anim-words .word {
+  /* animation already set; class marks split complete */
+}
+
+@keyframes fade-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes word-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero__media img,
@@ -1417,7 +1478,10 @@ h3 {
   .hero__brand,
   .hero h1,
   .hero__lead,
-  .hero__actions {
+  .hero__actions,
+  .hero-anim,
+  .hero-anim .word,
+  .anim-words .word {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
