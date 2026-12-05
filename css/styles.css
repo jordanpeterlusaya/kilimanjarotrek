@@ -861,22 +861,44 @@ body.nav-open .site-nav__drawer {
   font-size: var(--fs-md);
 }
 
-/* ——— Buttons ——— */
+/* ——— Buttons — Maasai-inspired CTAs (soft-link / book stay blue) ——— */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 3rem;
-  padding: 0.7rem 1.35rem;
+  padding: 0.7rem 1.4rem 0.7rem 1.7rem;
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
   cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease), background var(--duration) var(--ease), color var(--duration) var(--ease);
+  isolation: isolate;
+  transition:
+    transform var(--duration-fast) var(--ease),
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+/* Bead-stack accent — red / ochre / black (skipped on blue booking CTAs) */
+.btn:not(.btn--book):not(.soft-link)::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 50%;
+  width: 5px;
+  height: 1.15rem;
+  transform: translateY(-50%);
+  background: var(--cta-bead-stack);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .btn:hover {
@@ -884,35 +906,63 @@ body.nav-open .site-nav__drawer {
 }
 
 .btn--forest {
-  background: var(--color-forest);
-  color: var(--color-on-dark);
+  background: linear-gradient(175deg, var(--color-maasai-bright) 0%, var(--color-maasai) 48%, var(--color-maasai-deep) 100%);
+  color: #fff;
+  border-color: var(--color-maasai-deep);
+  box-shadow:
+    inset 0 -3px 0 var(--color-ochre),
+    0 10px 22px rgba(140, 27, 36, 0.22);
 }
 
-.btn--forest:hover {
-  background: var(--color-moss);
+.btn--forest:hover,
+.btn--forest:focus-visible {
+  background: linear-gradient(175deg, #e04a54 0%, var(--color-maasai-bright) 45%, var(--color-maasai) 100%);
   color: #fff;
+  border-color: var(--color-maasai);
+  box-shadow:
+    inset 0 -3px 0 var(--color-ochre-bright),
+    0 12px 26px rgba(140, 27, 36, 0.28);
 }
 
 .btn--line {
-  background: transparent;
+  background: rgba(12, 18, 16, 0.22);
   color: var(--color-on-dark);
-  border: 1px solid rgba(242, 245, 247, 0.55);
+  border: 1px solid rgba(246, 239, 228, 0.42);
+  box-shadow: inset 3px 0 0 var(--color-ochre);
 }
 
-.btn--line:hover {
-  background: rgba(242, 245, 247, 0.1);
+.btn--line:not(.btn--book):not(.soft-link)::before {
+  background: var(--cta-bead-stack-on-dark);
+}
+
+.btn--line:hover,
+.btn--line:focus-visible {
+  background: rgba(180, 35, 46, 0.28);
   color: #fff;
+  border-color: rgba(217, 164, 65, 0.65);
+  box-shadow: inset 3px 0 0 var(--color-ochre-bright);
 }
 
 .btn--ghost-dark {
   background: transparent;
-  color: var(--color-ink);
-  border: 1px solid var(--color-line-strong);
+  color: var(--color-bead-black);
+  border: 1px solid var(--color-bead-black);
+  box-shadow: inset 3px 0 0 var(--color-ochre);
 }
 
-.btn--ghost-dark:hover {
-  background: var(--color-ink);
-  color: var(--color-on-dark);
+.btn--ghost-dark:hover,
+.btn--ghost-dark:focus-visible {
+  background: var(--color-bead-black);
+  color: var(--color-bead-cream);
+  border-color: var(--color-bead-black);
+  box-shadow:
+    inset 3px 0 0 var(--color-ochre-bright),
+    0 10px 22px rgba(23, 19, 15, 0.16);
+}
+
+.btn--ghost-dark:hover:not(.btn--book):not(.soft-link)::before,
+.btn--forest:hover:not(.btn--book):not(.soft-link)::before {
+  background: var(--cta-bead-stack-on-dark);
 }
 
 .arrow {
@@ -1315,8 +1365,9 @@ h3 {
 }
 
 .feature-split__copy .route-actions .btn--line {
-  border-color: rgba(246, 239, 228, 0.45);
+  border-color: rgba(246, 239, 228, 0.5);
   color: var(--color-on-dark);
+  box-shadow: inset 3px 0 0 var(--color-ochre-bright);
 }
 
 /* ——— Routes list ——— */
@@ -1369,12 +1420,40 @@ h3 {
 }
 
 .routes__list > li > a:not(.soft-link):not(.btn) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 1.35rem;
   font-weight: 700;
-  color: var(--color-forest);
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  color: var(--color-maasai-deep);
+  text-decoration: none;
   white-space: nowrap;
   justify-self: start;
+  border: 1px solid rgba(180, 35, 46, 0.28);
+  border-radius: 2px;
+  background: rgba(196, 137, 58, 0.08);
+  box-shadow: inset 3px 0 0 var(--color-ochre);
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.routes__list > li > a:not(.soft-link):not(.btn)::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  width: 4px;
+  height: 0.95rem;
+  transform: translateY(-50%);
+  background: var(--cta-bead-stack);
+  pointer-events: none;
+}
+
+.routes__list > li > a:not(.soft-link):not(.btn):hover,
+.routes__list > li > a:not(.soft-link):not(.btn):focus-visible {
+  background: var(--color-maasai);
+  color: #fff;
+  border-color: var(--color-maasai-deep);
 }
 
 @media (min-width: 700px) {
@@ -1424,16 +1503,37 @@ h3 {
 }
 
 .route-pair__details {
-  color: var(--color-forest);
-  background: transparent;
-  border: 1px solid var(--color-line-strong);
+  position: relative;
+  color: var(--color-bead-black);
+  background: rgba(196, 137, 58, 0.08);
+  border: 1px solid rgba(23, 19, 15, 0.28);
+  box-shadow: inset 3px 0 0 var(--color-ochre);
+  padding-left: 1.35rem;
+}
+
+.route-pair__details::before {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 50%;
+  width: 4px;
+  height: 1rem;
+  transform: translateY(-50%);
+  background: var(--cta-bead-stack);
+  pointer-events: none;
 }
 
 .route-pair__details:hover,
 .route-pair__details:focus-visible {
-  background: var(--color-forest);
-  color: var(--color-on-dark);
-  border-color: var(--color-forest);
+  background: var(--color-maasai);
+  color: #fff;
+  border-color: var(--color-maasai-deep);
+  box-shadow: inset 3px 0 0 var(--color-ochre-bright);
+}
+
+.route-pair__details:hover::before,
+.route-pair__details:focus-visible::before {
+  background: var(--cta-bead-stack-on-dark);
 }
 
 .route-pair__book,
@@ -1486,7 +1586,7 @@ a.soft-link.route-pair__book:hover strong {
   }
 }
 
-/* Blue booking CTA button — keep soft-link color contract */
+/* Blue booking CTA button — keep soft-link color contract (no Maasai beads) */
 .btn--book,
 a.soft-link.btn--book,
 a.soft-link.btn--book strong {
@@ -1494,6 +1594,15 @@ a.soft-link.btn--book strong {
   color: #fff;
   border: 1px solid var(--color-soft-link);
   text-decoration: none;
+  padding-left: 1.35rem;
+  padding-right: 1.35rem;
+  box-shadow: none;
+}
+
+.btn--book::before,
+a.soft-link.btn--book::before {
+  content: none;
+  display: none;
 }
 
 .btn--book:hover,
@@ -1748,7 +1857,14 @@ a.soft-link.btn--book:hover strong {
 }
 
 .invite .btn--line {
-  border-color: rgba(242, 245, 247, 0.45);
+  border-color: rgba(246, 239, 228, 0.5);
+  box-shadow: inset 3px 0 0 var(--color-ochre-bright);
+}
+
+.invite .btn--forest {
+  box-shadow:
+    inset 0 -3px 0 var(--color-ochre-bright),
+    0 12px 26px rgba(140, 27, 36, 0.28);
 }
 
 /* ——— Footer ——— */
