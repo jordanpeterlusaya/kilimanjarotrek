@@ -67,6 +67,11 @@
   --header-clearance: calc(var(--header-h) + 1.35rem);
   --drawer-width: min(22rem, 92vw);
 
+  /* Media framing — photos cover; maps/icons contain */
+  --media-ratio-photo: 1000 / 564;
+  --media-ratio-card: 4 / 3;
+  --media-object-position: center center;
+
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
   --duration: 320ms;
