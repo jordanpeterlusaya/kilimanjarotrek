@@ -70,7 +70,12 @@
   /* Media framing — photos cover; maps/icons contain */
   --media-ratio-photo: 1000 / 564;
   --media-ratio-card: 4 / 3;
+  --media-ratio-band: 5 / 4; /* mobile overlay bands — softer crop than tall min-heights */
+  --media-ratio-map: 1024 / 694;
   --media-object-position: center center;
+  --media-object-position-peak: center 36%;
+  --media-object-position-horizon: center 42%;
+  --media-object-position-trail: center 48%;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
