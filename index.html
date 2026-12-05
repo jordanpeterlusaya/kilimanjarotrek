@@ -73,10 +73,14 @@
 
   <header class="hero hero--video">
     <div class="hero__media" aria-hidden="true">
-      <video class="hero__video" autoplay muted loop playsinline poster="images/hero-video-poster.jpg" preload="metadata">
+      <video class="hero__video" autoplay muted loop playsinline poster="images/resp/hero-video-poster-800.webp" preload="metadata">
         <source src="videos/hero-kilimanjaro.mp4" type="video/mp4">
       </video>
-      <img class="hero__poster" src="images/hero-video-poster.jpg" alt="" width="1920" height="1152" decoding="async" fetchpriority="high">
+      <picture>
+        <source type="image/avif" srcset="images/resp/hero-video-poster-480.avif 480w, images/resp/hero-video-poster-800.avif 800w, images/resp/hero-video-poster-1200.avif 1200w, images/resp/hero-video-poster-1600.avif 1600w, images/resp/hero-video-poster-1920.avif 1920w" sizes="100vw">
+        <source type="image/webp" srcset="images/resp/hero-video-poster-480.webp 480w, images/resp/hero-video-poster-800.webp 800w, images/resp/hero-video-poster-1200.webp 1200w, images/resp/hero-video-poster-1600.webp 1600w, images/resp/hero-video-poster-1920.webp 1920w" sizes="100vw">
+        <img src="images/hero-video-poster.jpg" alt="" width="1920" height="1152" decoding="async" fetchpriority="high" class="hero__poster">
+      </picture>
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
 
@@ -138,7 +142,11 @@
           </p>
         </div>
         <figure class="photo-frame photo-frame--ratio media-pos-peak">
-          <img src="images/savanna-peaks.png" alt="Kibo and Mawenzi peaks of Mount Kilimanjaro rising above the Tanzanian savanna" width="1000" height="564" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/avif" srcset="images/resp/savanna-peaks-480.avif 480w, images/resp/savanna-peaks-800.avif 800w, images/resp/savanna-peaks-1000.avif 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
+            <source type="image/webp" srcset="images/resp/savanna-peaks-480.webp 480w, images/resp/savanna-peaks-800.webp 800w, images/resp/savanna-peaks-1000.webp 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
+            <img src="images/savanna-peaks.png" alt="Kibo and Mawenzi peaks of Mount Kilimanjaro rising above the Tanzanian savanna" width="1000" height="564" decoding="async" loading="lazy">
+          </picture>
         </figure>
       </div>
     </section>
@@ -156,14 +164,22 @@
           <p class="section-cta"><a class="btn btn--ghost-dark" href="kilimanjaro.html#forest">Into the forest &amp; higher lands <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <figure class="photo-frame photo-frame--ratio media-pos-trail">
-          <img src="images/scree-porters.png" alt="Mountain crew carrying loads across volcanic scree on a Kilimanjaro trek" width="1000" height="564" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/avif" srcset="images/resp/scree-porters-480.avif 480w, images/resp/scree-porters-800.avif 800w, images/resp/scree-porters-1000.avif 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
+            <source type="image/webp" srcset="images/resp/scree-porters-480.webp 480w, images/resp/scree-porters-800.webp 800w, images/resp/scree-porters-1000.webp 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
+            <img src="images/scree-porters.png" alt="Mountain crew carrying loads across volcanic scree on a Kilimanjaro trek" width="1000" height="564" decoding="async" loading="lazy">
+          </picture>
         </figure>
       </div>
     </section>
 
     <section class="feature-split feature-split--map" aria-labelledby="lemosho-heading">
       <div class="feature-split__media map-frame">
-        <img src="images/lemosho-map.png" alt="Lemosho Route map showing Start, Big Tree, Shira, Barranco, Karanga, Barafu, Summit and Mweka on Mount Kilimanjaro" width="1024" height="694" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="images/resp/lemosho-map-480.avif 480w, images/resp/lemosho-map-800.avif 800w, images/resp/lemosho-map-1024.avif 1024w" sizes="(max-width: 899px) 100vw, 50vw">
+          <source type="image/webp" srcset="images/resp/lemosho-map-480.webp 480w, images/resp/lemosho-map-800.webp 800w, images/resp/lemosho-map-1024.webp 1024w" sizes="(max-width: 899px) 100vw, 50vw">
+          <img src="images/lemosho-map.png" alt="Lemosho Route map showing Start, Big Tree, Shira, Barranco, Karanga, Barafu, Summit and Mweka on Mount Kilimanjaro" width="1024" height="694" decoding="async" loading="lazy">
+        </picture>
       </div>
       <div class="feature-split__copy reveal">
         <p class="script-accent">Western approach</p>
@@ -189,7 +205,11 @@
           <p>Marangu, Machame, Lemosho, Rongai and longer northern loops ask for different days and sleeping styles. When a western plan fits, <a class="soft-link" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer"><strong>reserve your trek days on the Shira–Barranco circuit</strong></a> beside shorter southern schedules — then message our agent to lock your dates.</p>
         </div>
         <figure class="photo-frame photo-frame--wide photo-frame--ratio media-pos-horizon reveal">
-          <img src="images/glacier-shadow.png" alt="Glacier ice casting shadow on Kilimanjaro’s high volcanic slopes" width="1000" height="564" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/avif" srcset="images/resp/glacier-shadow-480.avif 480w, images/resp/glacier-shadow-800.avif 800w, images/resp/glacier-shadow-1000.avif 1000w" sizes="(max-width: 899px) 100vw, min(72rem, 100vw)">
+            <source type="image/webp" srcset="images/resp/glacier-shadow-480.webp 480w, images/resp/glacier-shadow-800.webp 800w, images/resp/glacier-shadow-1000.webp 1000w" sizes="(max-width: 899px) 100vw, min(72rem, 100vw)">
+            <img src="images/glacier-shadow.png" alt="Glacier ice casting shadow on Kilimanjaro’s high volcanic slopes" width="1000" height="564" decoding="async" loading="lazy">
+          </picture>
         </figure>
         <ul class="routes__list reveal">
           <li>
@@ -234,7 +254,11 @@
 
     <section class="atmosphere" aria-labelledby="geo-heading">
       <div class="atmosphere__media" aria-hidden="true">
-        <img src="images/aerial-crater.png" alt="" width="1000" height="564" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="images/resp/aerial-crater-480.avif 480w, images/resp/aerial-crater-800.avif 800w, images/resp/aerial-crater-1000.avif 1000w" sizes="100vw">
+          <source type="image/webp" srcset="images/resp/aerial-crater-480.webp 480w, images/resp/aerial-crater-800.webp 800w, images/resp/aerial-crater-1000.webp 1000w" sizes="100vw">
+          <img src="images/aerial-crater.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+        </picture>
       </div>
       <div class="atmosphere__shade" aria-hidden="true"></div>
       <div class="atmosphere__copy reveal">
@@ -256,25 +280,45 @@
           </div>
           <p>Photographs from the high path — the light and silence that make guests <a class="soft-link" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer"><strong>choose a longer western booking</strong></a> worth every extra night on the mountain.</p>
         </div>
-        <div class="photo-gallery reveal">
+        <div class="photo-gallery photo-gallery--swipe reveal" tabindex="0" aria-label="Trail photographs, swipe to browse">
           <figure class="photo-gallery__item media-pos-peak photo-gallery__item--wide">
-            <img src="images/summit-path.png" alt="Lone trekker on Kilimanjaro’s snowy summit path above a sea of clouds" width="1000" height="564" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="images/resp/summit-path-480.avif 480w, images/resp/summit-path-800.avif 800w, images/resp/summit-path-1000.avif 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <source type="image/webp" srcset="images/resp/summit-path-480.webp 480w, images/resp/summit-path-800.webp 800w, images/resp/summit-path-1000.webp 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <img src="images/summit-path.png" alt="Lone trekker on Kilimanjaro’s snowy summit path above a sea of clouds" width="1000" height="564" decoding="async" loading="lazy">
+            </picture>
             <figcaption>Summit path</figcaption>
           </figure>
           <figure class="photo-gallery__item media-pos-horizon">
-            <img src="images/snow-ridge.png" alt="Snow-covered ridge and rock on Mount Kilimanjaro" width="1000" height="564" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="images/resp/snow-ridge-480.avif 480w, images/resp/snow-ridge-800.avif 800w, images/resp/snow-ridge-1000.avif 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <source type="image/webp" srcset="images/resp/snow-ridge-480.webp 480w, images/resp/snow-ridge-800.webp 800w, images/resp/snow-ridge-1000.webp 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <img src="images/snow-ridge.png" alt="Snow-covered ridge and rock on Mount Kilimanjaro" width="1000" height="564" decoding="async" loading="lazy">
+            </picture>
             <figcaption>Snow ridge</figcaption>
           </figure>
           <figure class="photo-gallery__item media-pos-horizon">
-            <img src="images/aerial-crater.png" alt="Aerial view of Kilimanjaro’s summit crater and ice fields" width="1000" height="564" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="images/resp/aerial-crater-480.avif 480w, images/resp/aerial-crater-800.avif 800w, images/resp/aerial-crater-1000.avif 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <source type="image/webp" srcset="images/resp/aerial-crater-480.webp 480w, images/resp/aerial-crater-800.webp 800w, images/resp/aerial-crater-1000.webp 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <img src="images/aerial-crater.png" alt="Aerial view of Kilimanjaro’s summit crater and ice fields" width="1000" height="564" decoding="async" loading="lazy">
+            </picture>
             <figcaption>Aerial crater</figcaption>
           </figure>
           <figure class="photo-gallery__item media-pos-trail">
-            <img src="images/scree-porters.png" alt="Porters crossing scree slopes on a Kilimanjaro trek" width="1000" height="564" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="images/resp/scree-porters-480.avif 480w, images/resp/scree-porters-800.avif 800w, images/resp/scree-porters-1000.avif 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <source type="image/webp" srcset="images/resp/scree-porters-480.webp 480w, images/resp/scree-porters-800.webp 800w, images/resp/scree-porters-1000.webp 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <img src="images/scree-porters.png" alt="Porters crossing scree slopes on a Kilimanjaro trek" width="1000" height="564" decoding="async" loading="lazy">
+            </picture>
             <figcaption>Scree &amp; crew</figcaption>
           </figure>
           <figure class="photo-gallery__item media-pos-peak">
-            <img src="images/crater-sun.png" alt="Sun over Kilimanjaro crater rim and ice fields" width="1000" height="564" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="images/resp/crater-sun-480.avif 480w, images/resp/crater-sun-800.avif 800w, images/resp/crater-sun-1000.avif 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <source type="image/webp" srcset="images/resp/crater-sun-480.webp 480w, images/resp/crater-sun-800.webp 800w, images/resp/crater-sun-1000.webp 1000w" sizes="(max-width: 699px) 85vw, (max-width: 999px) 48vw, 520px">
+              <img src="images/crater-sun.png" alt="Sun over Kilimanjaro crater rim and ice fields" width="1000" height="564" decoding="async" loading="lazy">
+            </picture>
             <figcaption>Crater sun</figcaption>
           </figure>
         </div>

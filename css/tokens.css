@@ -69,6 +69,7 @@
 
   /* Media framing — photos cover; maps/icons contain */
   --media-ratio-photo: 1000 / 564;
+  --media-ratio-photo-mobile: 4 / 3; /* larger mobile photo presence */
   --media-ratio-card: 4 / 3;
   --media-ratio-band: 5 / 4; /* mobile overlay bands — softer crop than tall min-heights */
   --media-ratio-map: 1024 / 694;
