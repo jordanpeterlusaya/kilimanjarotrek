@@ -144,16 +144,14 @@
     el.classList.add("is-ready");
   }
 
-  document.querySelectorAll('[data-anim="words"]').forEach(function (el) {
+  var isHome = document.body.classList.contains("home");
+
+  /* Hero / above-fold headlines animate immediately */
+  document.querySelectorAll('.hero [data-anim="words"], .invite [data-anim="words"]').forEach(function (el) {
     var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
     window.setTimeout(function () {
       splitWords(el);
     }, delay);
-  });
-
-  document.querySelectorAll('[data-anim="fade"]').forEach(function (el) {
-    var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
-    if (delay) el.style.animationDelay = delay + "ms";
   });
 
   if ("IntersectionObserver" in window) {
@@ -168,7 +166,7 @@
             revealIo.unobserve(entry.target);
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+        { threshold: isHome ? 0.08 : 0.12, rootMargin: "0px 0px -6% 0px" }
       );
       revealNodes.forEach(function (node) {
         revealIo.observe(node);
