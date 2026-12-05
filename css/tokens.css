@@ -25,6 +25,23 @@
   --color-on-dark-muted: rgba(246, 239, 228, 0.78);
   --color-focus: #7eb6f0;
 
+  /* Maasai-inspired CTA system — red, ochre, black, bead accents (soft-links stay blue) */
+  --color-maasai: #b4232e;
+  --color-maasai-deep: #8c1b24;
+  --color-maasai-bright: #d13a45;
+  --color-ochre: #c4893a;
+  --color-ochre-bright: #d9a441;
+  --color-bead-cream: #f6efe4;
+  --color-bead-black: #17130f;
+  --cta-bead-stack:
+    radial-gradient(circle at 50% 14%, var(--color-maasai) 0 1.35px, transparent 1.5px),
+    radial-gradient(circle at 50% 50%, var(--color-ochre-bright) 0 1.35px, transparent 1.5px),
+    radial-gradient(circle at 50% 86%, var(--color-bead-black) 0 1.35px, transparent 1.5px);
+  --cta-bead-stack-on-dark:
+    radial-gradient(circle at 50% 14%, var(--color-maasai-bright) 0 1.35px, transparent 1.5px),
+    radial-gradient(circle at 50% 50%, var(--color-ochre-bright) 0 1.35px, transparent 1.5px),
+    radial-gradient(circle at 50% 86%, var(--color-bead-cream) 0 1.35px, transparent 1.5px);
+
   /* Typography — Fraunces (highland display), Caveat (script), Karla (body) */
   --font-serif: "Fraunces", Georgia, serif;
   --font-script: "Caveat", "Segoe Print", cursive;
