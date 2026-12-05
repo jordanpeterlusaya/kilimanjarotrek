@@ -179,4 +179,14 @@
       node.querySelectorAll('[data-anim="words"]').forEach(splitWords);
     });
   }
+
+  /* Swipe galleries: arrow keys nudge the snap strip when focused */
+  document.querySelectorAll(".photo-gallery--swipe").forEach(function (gallery) {
+    gallery.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      var delta = event.key === "ArrowRight" ? Math.round(gallery.clientWidth * 0.78) : -Math.round(gallery.clientWidth * 0.78);
+      gallery.scrollBy({ left: delta, behavior: "smooth" });
+    });
+  });
 })();
