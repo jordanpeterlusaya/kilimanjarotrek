@@ -6,8 +6,7 @@ English-language tourism site for **Kilimanjaro Treks** (logo wordmark: Mount Ki
 
 - `index.html` — home
 - `kilimanjaro.html` — full Mount Kilimanjaro guide (introduction, geography, nature/zones, history & culture, routes comparison, choosing a route, summit night, safety, why climb, cited sources)
-- `blog/index.html` — blog listing
-- `blog/posts/*.html` — individual posts (add a new file here, then link it from the blog index)
+- `blog/index.html` — blog placeholder (posts coming later)
 
 Nav covers **Home**, **Kilimanjaro**, and **Blog** only.
 
