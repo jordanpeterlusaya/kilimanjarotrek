@@ -58,6 +58,15 @@ RESP_BASES = {
 }
 
 EXT_MAP = {
+    "karibu-uhuru": "jpg",
+    "camp-tents": "jpg",
+    "camp-clouds": "jpg",
+    "camp-golden": "jpg",
+    "camp-groundsel": "jpg",
+    "camp-moorland": "jpg",
+    "mountain-climbers": "jpg",
+    "mountain-group": "jpg",
+    "uhuru-summit": "jpg",
     "journey-foothills": "jpg",
     "journey-forest": "jpg",
     "journey-heath": "jpg",
@@ -105,11 +114,11 @@ def picture(src_base: str, alt: str, *, eager: bool = False, sizes: str = "100vw
 PACKAGES = [
     {
         "slug": "5-days-marangu-route",
-        "title": "5 days Marangu Route Kilimanjaro climb",
+        "title": "5 days Marangu Route Kilimanjaro Climb",
         "days": "5 days",
         "route": "Marangu Route",
         "price": "$1,374",
-        "image": "journey-foothills",
+        "image": "uhuru-summit",
         "gallery": ["journey-forest", "journey-heath", "summit-path"],
         "card_id": "package-marangu-5",
         "overview": (
@@ -152,7 +161,7 @@ PACKAGES = [
         "days": "6 days",
         "route": "Marangu Route",
         "price": "$1,629",
-        "image": "journey-forest",
+        "image": "mountain-group",
         "gallery": ["journey-foothills", "journey-heath", "summit-path"],
         "card_id": "package-marangu-6",
         "overview": (
@@ -196,11 +205,11 @@ PACKAGES = [
     },
     {
         "slug": "6-days-machame-route",
-        "title": "6 days Machame Route Kilimanjaro climb",
+        "title": "6 days Machame Route Kilimanjaro Climb",
         "days": "6 days",
         "route": "Machame Route",
         "price": "$1,551",
-        "image": "scree-porters",
+        "image": "camp-clouds",
         "gallery": ["journey-heath", "glacier-shadow", "summit-path"],
         "card_id": "package-machame-6",
         "overview": (
@@ -244,11 +253,11 @@ PACKAGES = [
     },
     {
         "slug": "6-days-umbwe-route",
-        "title": "6 days Umbwe Route Kilimanjaro climb",
+        "title": "6 days Umbwe Route Kilimanjaro Climb",
         "days": "6 days",
         "route": "Umbwe Route",
         "price": "$1,560",
-        "image": "glacier-shadow",
+        "image": "camp-moorland",
         "gallery": ["scree-porters", "journey-alpine", "snow-ridge"],
         "card_id": "package-umbwe-6",
         "overview": (
@@ -291,11 +300,11 @@ PACKAGES = [
     },
     {
         "slug": "7-days-machame-route",
-        "title": "7 days Machame Route Kilimanjaro",
+        "title": "7 days Machame Route Kilimanjaro Route",
         "days": "7 days",
         "route": "Machame Route",
         "price": "$1,786",
-        "image": "journey-heath",
+        "image": "camp-golden",
         "gallery": ["scree-porters", "aerial-crater", "summit-path"],
         "card_id": "package-machame-7",
         "overview": (
@@ -343,11 +352,11 @@ PACKAGES = [
     },
     {
         "slug": "7-days-lemosho-route",
-        "title": "7 days Lemosho Route Kilimanjaro climb",
+        "title": "7 days Lemosho Route Kilimanjaro Climb",
         "days": "7 days",
         "route": "Lemosho Route",
         "price": "$1,878",
-        "image": "savanna-peaks",
+        "image": "camp-tents",
         "gallery": ["journey-alpine", "journey-heath", "aerial-crater"],
         "card_id": "package-lemosho-7",
         "overview": (
@@ -395,11 +404,11 @@ PACKAGES = [
     },
     {
         "slug": "8-days-lemosho-route",
-        "title": "8 days Lemosho Route itinerary Kilimanjaro",
+        "title": "8 Days Lemosho Route Itinerary Kilimanjaro",
         "days": "8 days",
         "route": "Lemosho Route",
         "price": "$2,120",
-        "image": "aerial-crater",
+        "image": "camp-groundsel",
         "gallery": ["savanna-peaks", "journey-prepare", "snow-ridge"],
         "card_id": "package-lemosho-8",
         "overview": (
@@ -452,11 +461,11 @@ PACKAGES = [
     },
     {
         "slug": "7-days-rongai-route",
-        "title": "7 days Rongai Route Kilimanjaro climb",
+        "title": "7 days Rongai Route Kilimanjaro Climb",
         "days": "7 days",
         "route": "Rongai Route",
         "price": "$1,867",
-        "image": "journey-alpine",
+        "image": "uhuru-summit",
         "gallery": ["crater-sun", "journey-heath", "summit-path"],
         "card_id": "package-rongai-7",
         "overview": (
@@ -504,11 +513,11 @@ PACKAGES = [
     },
     {
         "slug": "2-days-marangu-hike",
-        "title": "2 days hike Marangu Kilimanjaro route",
+        "title": "2 days  Hike Marangu Kilimanjaro Route",
         "days": "2 days",
         "route": "Marangu Route",
         "price": "$480",
-        "image": "crater-sun",
+        "image": "camp-moorland",
         "gallery": ["journey-forest", "journey-foothills", "savanna-peaks"],
         "card_id": "package-marangu-2",
         "overview": (
@@ -531,11 +540,11 @@ PACKAGES = [
     },
     {
         "slug": "9-days-northern-circuit",
-        "title": "9 days Northern Circuit Kilimanjaro route",
+        "title": "9 days Northern Circuit  Kilimanjaro Route",
         "days": "9 days",
         "route": "Northern Circuit",
         "price": "$2,900",
-        "image": "snow-ridge",
+        "image": "camp-clouds",
         "gallery": ["aerial-crater", "journey-alpine", "summit-path"],
         "card_id": "package-northern-9",
         "overview": (
@@ -884,21 +893,9 @@ def rewrite_listing() -> None:
             f'<a href="{detail}"><strong>',
         )
         # CTA label
-        block2 = block2.replace(">See More <", ">View More <")
+        block2 = block2.replace(">View More <", ">See More <")
         block2 = block2.replace('class="pkg-card__cta soft-link"', 'class="pkg-card__cta"')
-        # Insert meta row after rating if missing
-        if "pkg-card__meta" not in block2:
-            meta = (
-                f'\n              <p class="pkg-card__meta">'
-                f'<span>{html.escape(pkg["days"])}</span>'
-                f'<span aria-hidden="true">·</span>'
-                f'<span>{html.escape(pkg["route"])}</span>'
-                f"</p>"
-            )
-            block2 = block2.replace(
-                '<p class="pkg-card__rating">',
-                meta + '\n              <p class="pkg-card__rating">',
-            )
+        # Keep listing cards meta-free (days live in the title, Uprise-style)
         text = text[:start] + block2 + text[end:]
 
     path.write_text(text, encoding="utf-8")

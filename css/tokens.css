@@ -19,6 +19,9 @@
   --color-whatsapp-deep: #128c7e;
   --color-soft-link: #1b5ea8;
   --color-soft-link-hover: #0f3f78;
+  /* Uprise-style package card green (See More, price, rating) */
+  --color-pkg-green: #00b04c;
+  --color-pkg-green-deep: #009640;
   --color-line: rgba(23, 19, 15, 0.12);
   --color-line-strong: rgba(23, 19, 15, 0.22);
   --color-on-dark: #f6efe4;

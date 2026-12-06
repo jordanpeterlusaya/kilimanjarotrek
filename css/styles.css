@@ -2564,22 +2564,26 @@ a.soft-link.btn--book:hover strong {
   display: flex;
   flex-direction: column;
   background: #fff;
-  border-radius: 1rem;
-  box-shadow: 0 10px 28px rgba(23, 19, 15, 0.08);
+  border-radius: 1.15rem;
+  box-shadow: 0 12px 32px rgba(23, 19, 15, 0.09);
   overflow: hidden;
   scroll-margin-top: calc(var(--header-clearance) + 0.75rem);
   transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
 
 .pkg-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(23, 19, 15, 0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(23, 19, 15, 0.13);
+}
+
+.pkg-card:hover .pkg-card__media img {
+  transform: scale(1.04);
 }
 
 .pkg-card__media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--color-stone);
 }
@@ -2591,6 +2595,7 @@ a.soft-link.btn--book:hover strong {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transition: transform 0.55s var(--ease);
 }
 
 .pkg-card__swoosh {
@@ -2598,36 +2603,51 @@ a.soft-link.btn--book:hover strong {
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 2.15rem;
-  background:
-    radial-gradient(120% 100% at 78% 0%, transparent 54%, #fff 55%),
-    linear-gradient(to top, #fff 0 28%, transparent 29%);
+  height: 2.65rem;
   pointer-events: none;
+  z-index: 1;
+}
+
+.pkg-card__swoosh svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pkg-card__mountain {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 1.35rem;
+  width: 3.1rem;
+  height: 1.55rem;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .pkg-card__body {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.35rem 1.15rem 1.2rem;
+  gap: 0.5rem;
+  padding: 0.15rem 1.2rem 1.25rem;
   flex: 1;
 }
 
 .pkg-card__place {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   margin: 0;
   font-size: var(--fs-sm);
-  color: var(--color-moss);
-  font-weight: 500;
+  color: var(--color-pkg-green);
+  font-weight: 600;
 }
 
 .pkg-card__pin {
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 0.72rem;
+  height: 0.72rem;
   border-radius: 50% 50% 50% 0;
-  background: var(--color-moss);
+  background: var(--color-pkg-green);
   transform: rotate(-45deg);
   box-shadow: inset 0 0 0 2px #fff;
   flex-shrink: 0;
@@ -2635,10 +2655,11 @@ a.soft-link.btn--book:hover strong {
 
 .pkg-card__title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 1.02rem + 0.4vw, 1.32rem);
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
 }
 
 .pkg-card__title a,
@@ -2647,55 +2668,52 @@ a.soft-link.btn--book:hover strong {
 .pkg-card__title a.soft-link strong {
   color: var(--color-ink);
   text-decoration: none;
+  font-weight: 700;
 }
 
 .pkg-card__title a:hover,
 .pkg-card__title a:hover strong,
 .pkg-card__title a.soft-link:hover,
 .pkg-card__title a.soft-link:hover strong {
-  color: var(--color-soft-link);
-  text-decoration: underline;
+  color: var(--color-pkg-green);
+  text-decoration: none;
 }
 
 .pkg-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.45rem;
-  margin: 0;
-  font-size: var(--fs-sm);
-  color: var(--color-muted);
-  font-weight: 500;
+  display: none;
 }
 
 .pkg-card__rating {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.45rem;
-  margin: 0.15rem 0 0.35rem;
+  gap: 0.4rem 0.5rem;
+  margin: 0.1rem 0 0.25rem;
   font-size: var(--fs-sm);
 }
 
-.pkg-card__stars {
+.pkg-card__stars,
+.pkg-card__score {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: 999px;
-  background: rgba(42, 81, 57, 0.12);
-  color: var(--color-moss);
+  padding: 0.18rem 0.48rem;
+  border-radius: 0.28rem;
+  background: var(--color-pkg-green);
+  color: #fff;
   font-weight: 700;
   font-size: var(--fs-xs);
+  letter-spacing: 0.01em;
 }
 
 .pkg-card__excellent {
-  color: var(--color-moss);
+  color: var(--color-pkg-green);
   font-weight: 700;
 }
 
 .pkg-card__rated {
   color: var(--color-muted);
+  font-weight: 500;
 }
 
 .pkg-card__foot {
@@ -2704,35 +2722,36 @@ a.soft-link.btn--book:hover strong {
   justify-content: space-between;
   gap: 0.75rem;
   margin-top: auto;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--color-line);
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(23, 19, 15, 0.1);
 }
 
 .pkg-card__price {
   margin: 0;
   font-size: var(--fs-sm);
   color: var(--color-muted);
+  font-weight: 500;
 }
 
 .pkg-card__price strong {
   display: inline-block;
-  margin-left: 0.2rem;
-  font-size: 1.15rem;
+  margin-left: 0.25rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  color: var(--color-moss);
+  color: var(--color-pkg-green);
 }
 
 .pkg-card__cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.9rem 0.55rem 1rem;
+  gap: 0.45rem;
+  padding: 0.58rem 0.95rem 0.58rem 1.05rem;
   border-radius: 999px;
-  background: var(--color-soft-link);
+  background: var(--color-pkg-green);
   color: #fff !important;
   font-size: var(--fs-sm);
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-decoration: none !important;
   white-space: nowrap;
   transition: background var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
@@ -2740,20 +2759,42 @@ a.soft-link.btn--book:hover strong {
 
 .pkg-card__cta:hover,
 .pkg-card__cta:focus-visible {
-  background: var(--color-soft-link-hover);
+  background: var(--color-pkg-green-deep);
   color: #fff !important;
 }
 
 .pkg-card__cta-arrow {
   display: inline-grid;
   place-items: center;
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.4rem;
+  height: 1.4rem;
   border-radius: 50%;
   background: #fff;
-  color: var(--color-soft-link);
-  font-size: 0.75rem;
+  color: var(--color-pkg-green-deep);
+  font-size: 0.78rem;
   line-height: 1;
+  font-weight: 700;
+}
+
+.home-packages {
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.home-packages .section-head {
+  margin-bottom: 1.75rem;
+}
+
+.karibu-welcome {
+  padding-block: clamp(3rem, 7vw, 4.75rem);
+}
+
+.karibu-welcome__inner {
+  max-width: 40rem;
+}
+
+.karibu-welcome .prose p {
+  margin-bottom: 0;
+  color: var(--color-muted);
 }
 
 .packages-tailor {
