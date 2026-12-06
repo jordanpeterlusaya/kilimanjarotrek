@@ -632,10 +632,12 @@ body.nav-open .site-nav__drawer {
   flex-shrink: 0;
 }
 
-.wa-dock__label,
-.wa-dock__number {
+.wa-dock__label {
   font-family: var(--font-sans);
   font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
   white-space: nowrap;
   max-width: 0;
   opacity: 0;
@@ -644,51 +646,14 @@ body.nav-open .site-nav__drawer {
   transition: max-width var(--duration) var(--ease), opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 
-.wa-dock__label {
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
-  text-transform: lowercase;
-}
-
-.wa-dock__number {
-  font-size: 0.72rem;
-  opacity: 0;
-  font-weight: 500;
-}
-
 .wa-dock.is-labeled {
   padding-right: 1rem;
 }
 
 .wa-dock.is-labeled .wa-dock__label {
-  max-width: 12rem;
+  max-width: 16rem;
   opacity: 1;
   transform: translateX(0);
-}
-
-.wa-dock.is-labeled .wa-dock__number {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-@media (min-width: 720px) {
-  .wa-dock.is-labeled .wa-dock__number {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    clip: auto;
-    overflow: visible;
-    max-width: 12rem;
-    opacity: 0.92;
-    transform: translateX(0);
-  }
 }
 
 /* ——— Hero ——— */
@@ -2003,6 +1968,14 @@ a.soft-link.btn--book:hover strong {
 /* Homepage: words/headlines only — no section fades, image zooms, or hero fades */
 .home .reveal,
 .home .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Package detail: never hide the full itinerary/prep column behind reveal opacity */
+.package-detail-page .pkg-detail__main.reveal,
+.package-detail-page .pkg-detail__main {
   opacity: 1;
   transform: none;
   transition: none;
