@@ -68,6 +68,7 @@ EXT_MAP = {
     "kili-peak-clouds": "jpg",
     "summit-ascent": "jpg",
     "camp-kibo": "jpg",
+    "camp-above-clouds": "jpg",
     "camp-tents": "jpg",
     "camp-clouds": "jpg",
     "camp-golden": "jpg",
@@ -332,7 +333,7 @@ PACKAGES = [
         "route": "Machame Route",
         "price": "$1,786",
         "image": "summit-ascent",
-        "gallery": ["camp-kibo", "aerial-crater", "summit-path"],
+        "gallery": ["camp-above-clouds", "aerial-crater", "summit-path"],
         "card_id": "package-machame-7",
         "overview": (
             f"<p>Seven days on Machame keeps the rainforest-to-Barranco drama of the whiskey trail, then splits "
@@ -388,7 +389,7 @@ PACKAGES = [
         "days": "7 days",
         "route": "Lemosho Route",
         "price": "$1,878",
-        "image": "camp-kibo",
+        "image": "camp-above-clouds",
         "gallery": ["alpine-ridge", "journey-heath", "aerial-crater"],
         "card_id": "package-lemosho-7",
         "overview": (
@@ -446,7 +447,7 @@ PACKAGES = [
         "route": "Lemosho Route",
         "price": "$2,120",
         "image": "kili-peak-clouds",
-        "gallery": ["karibu-giraffe", "camp-kibo", "snow-ridge"],
+        "gallery": ["karibu-giraffe", "camp-above-clouds", "snow-ridge"],
         "card_id": "package-lemosho-8",
         "overview": (
             f"<p>Eight days on Lemosho is the western itinerary many climbers choose when summit odds matter most. "
@@ -597,7 +598,7 @@ PACKAGES = [
         "route": "Northern Circuit",
         "price": "$2,900",
         "image": "camp-kibo",
-        "gallery": ["alpine-ridge", "summit-ascent", "summit-path"],
+        "gallery": ["camp-above-clouds", "summit-ascent", "summit-path"],
         "card_id": "package-northern-9",
         "overview": (
             f"<p>Nine days is the long northern loop: western forest start, Shira Plateau, then quiet camps around the "
