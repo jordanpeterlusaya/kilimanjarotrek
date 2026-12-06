@@ -4,11 +4,18 @@ Facts stick to widely published Kilimanjaro / TANAPA route geometry
 (gates, camps, hut names, Uhuru Peak 5,895 m, Stella / Gilman’s Points,
 dry-season windows roughly Jan–Mar and Jun–Oct). Prose is unique to each
 package page — not recycled from kilimanjaro.html or third-party mama copy.
+
+Prep / challenges / journey / family / lodging / gear live in
+package_trek_prep.py and are merged here.
 """
 
 from __future__ import annotations
 
+from package_trek_prep import SECTION_ORDER, build_prep
+
 # soft() is injected by generate-package-pages.py when building pages.
+
+__all__ = ["SECTION_ORDER", "build_rich"]
 
 
 def build_rich(soft):
@@ -17,7 +24,8 @@ def build_rich(soft):
     def paras(*parts: str) -> list[str]:
         return [p.strip() for p in parts if p and p.strip()]
 
-    return {
+    prep = build_prep(soft)
+    narratives = {
         "5-days-marangu-route": {
             "overview": (
                 f"<p>The Coca-Cola trail is Kilimanjaro’s hut route: dorm-style park lodges, a clear rainforest-to-saddle line, "
@@ -70,39 +78,7 @@ def build_rich(soft):
                         "Keep a dry shirt and sandals in your day bag for the gate — forest humidity on the way down often feels warmer than the summit night you just finished.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Book this plan if you want hut lodging instead of tents, a clear southeast approach, and a complete "
-                f"{soft('Marangu route')} summit package inside five mountain days. It fits travellers with solid walking "
-                f"fitness who already understand that shorter schedules leave less buffer for a slow altitude response.</p>"
-                f"<p>It is less ideal as a first high-altitude holiday if you can stretch to six days, or if you prefer "
-                f"camping scenery on Machame or Lemosho. Families and friends who value indoor nights and a Moshi-based "
-                f"crew often choose this when the calendar is tight but Uhuru Peak is still the goal.</p>"
-            ),
-            "altitude": (
-                f"<p>Five days compress height gain from rainforest (~1,870 m at the gate) to Uhuru Peak (5,895 m). "
-                f"There is no dedicated Horombo rest day, so “pole pole” pacing, hydration, and honest communication with "
-                f"guides matter more than ambitious daily speed.</p>"
-                f"<p>Expect pulse-oximeter checks with a responsible crew. Mild headache or poor sleep can appear above "
-                f"Horombo; summit night adds cold and fatigue on top of altitude. If you want more "
-                f"{soft('acclimatization on Kilimanjaro')}, step up to the six-day Marangu plan before you pay deposits.</p>"
-            ),
-            "weather": (
-                f"<p>Many climbers favour clearer trail windows roughly January–March and June–October. Shoulder and wetter "
-                f"months still run; expect mud in the forest, cloud on the moorland, and colder summit nights whenever "
-                f"moisture and wind stack up.</p>"
-                f"<p>Marangu’s hut nights shelter you from tent condensation, but summit morning on the scree is still "
-                f"wind-exposed. Ask our agent about the {soft('best time to climb Kilimanjaro')} for your group size and "
-                f"flight dates before you lock park fees.</p>"
-            ),
-            "packing": (
-                f"<p>Train with back-to-back hill walks carrying a daypack. You need aerobic base and strong knees more than "
-                f"technical climbing skill. Break in boots before Moshi; blister care is easier than mid-trail improvisation.</p>"
-                f"<p>Pack layers for rainforest humidity and summit cold: moisture-wicking base, insulating mid-layers, "
-                f"waterproof shell, warm hat, gloves, headlamp with spare batteries, and a four-season sleeping bag rated "
-                f"for sub-zero nights (hire available in Moshi). Trekking poles help on the long day-five descent. Personal "
-                f"medications, sunscreen, and high-energy snacks round out a practical daypack.</p>"
-            ),
+            ]
         },
         "6-days-marangu-route": {
             "overview": (
@@ -164,34 +140,7 @@ def build_rich(soft):
                         "If knees complain, shorten strides and use poles; the distance is long even though the hard altitude work is behind you.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Choose the {soft('6-day Marangu Route')} if you like hut lodging, want a measurable acclimatisation buffer, "
-                f"and still prefer the southeast Coca-Cola trail over camping circuits. It suits couples, friends, and "
-                f"private groups who can add one night versus the five-day plan.</p>"
-                f"<p>Skip it only if you specifically want Machame-style camping scenery, or if you need the longest "
-                f"western profiles (eight-day Lemosho / Northern Circuit) for maximum altitude margin.</p>"
-            ),
-            "altitude": (
-                f"<p>The Horombo rest day is the structural upgrade: sleep twice near ~3,720 m before the saddle and Kibo. "
-                f"That pattern supports better {soft('acclimatization on Kilimanjaro')} than the five-day hut schedule for many climbers.</p>"
-                f"<p>Summit night remains the hardest single effort — cold, darkness, and 5,895 m. Guides monitor pace and "
-                f"oxygen saturation; your job is honest reporting of headache, nausea, or unusual fatigue.</p>"
-            ),
-            "weather": (
-                f"<p>Dry-season windows roughly January–March and June–October remain the most requested for clearer trails. "
-                f"Wet months bring mud below and more cloud higher up; huts still operate, but waterproof shells earn their "
-                f"pack weight.</p>"
-                f"<p>Summit winds can bite in any month. Layer systems matter more than a single heavy coat — you will open "
-                f"and close zippers from forest heat to crater cold within the same trip.</p>"
-            ),
-            "packing": (
-                f"<p>Build fitness with consecutive hiking days and some elevation gain; six days still ask for stamina on "
-                f"summit night and the long exit. Practice eating and drinking on the move.</p>"
-                f"<p>Bring the same cold-weather summit kit as longer climbs: insulated jacket, warm gloves, balaclava or "
-                f"buff, gaiters optional for scree, and a sleeping bag suited to hut nights that still feel cold at altitude. "
-                f"Soft duffel for porters (where used on approaches) plus a comfortable daypack keeps the system tidy.</p>"
-            ),
+            ]
         },
         "6-days-machame-route": {
             "overview": (
@@ -254,34 +203,7 @@ def build_rich(soft):
                         "Change into dry clothes at the gate if you can; rainforest humidity on exit often surprises people who summit in freezing air hours earlier.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>This {soft('Machame route')} week fits strong hikers who want camping scenery, Barranco Wall drama, and "
-                f"a complete southern-circuit summit without adding a seventh night. Private groups comfortable with "
-                f"longer combined days before Barafu do well here.</p>"
-                f"<p>If you prefer a shorter day into high camp, choose the seven-day Machame split. If you want quieter "
-                f"western forest first, look at Lemosho instead of this classic whiskey-trail start.</p>"
-            ),
-            "altitude": (
-                f"<p>Lava Tower’s high point followed by sleep at Barranco is the key acclimatisation move. The six-day "
-                f"plan then compresses Karanga and Barafu, so summit morning arrives with less buffer than longer "
-                f"{soft('Kilimanjaro camping itinerary')} versions.</p>"
-                f"<p>Monitor how you feel after Lava Tower. Guides may adjust timing; your honesty about symptoms matters "
-                f"more than keeping up with the fastest walker in the group.</p>"
-            ),
-            "weather": (
-                f"<p>Southern slopes see popular dry-season traffic in roughly January–March and June–October. Machame’s "
-                f"forest can stay muddy after rain; waterproof boots and gaiters earn their place.</p>"
-                f"<p>Shira and Barafu nights are cold and often windy. Summit morning on the scree is the coldest hour of "
-                f"the trip — dress for winter hiking even when Moshi felt tropical at breakfast a week earlier.</p>"
-            ),
-            "packing": (
-                f"<p>Train on consecutive hilly days with a loaded daypack; Barranco Wall and summit night reward leg "
-                f"strength and balance. Include some stair or incline sessions if you live somewhere flat.</p>"
-                f"<p>Camping kit cues: four-season sleeping bag, sleeping bag liner optional, warm camp clothes that stay "
-                f"dry in a stuff sack, headlamp, and a soft duffel within porter weight limits. Daypack holds water, "
-                f"layers, camera, and personal meds. Hire sleeping bags or poles in Moshi if you prefer to travel light internationally.</p>"
-            ),
+            ]
         },
         "6-days-umbwe-route": {
             "overview": (
@@ -343,32 +265,7 @@ def build_rich(soft):
                         "Store a clean shirt for the gate photo — mud and sweat are honest souvenirs, but dry clothes feel better for the drive.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Book Umbwe if you are already a strong hiker, comfortable on steep trails, and specifically want this "
-                f"direct southern ridge rather than Machame’s more gradual opening. It is a specialist "
-                f"{soft('Kilimanjaro trek package')} for confidence and fitness, not a soft introduction.</p>"
-                f"<p>First-time high-altitude travellers usually do better on seven- or eight-day Lemosho or seven-day "
-                f"Machame. Ask our agent frankly about recent hiking history before you choose Umbwe for the challenge alone.</p>"
-            ),
-            "altitude": (
-                f"<p>Umbwe gains height quickly in the first two days. That profile is part of the appeal and the risk: "
-                f"less gentle staging than western approaches designed for {soft('acclimatization on Kilimanjaro')}.</p>"
-                f"<p>Once you join Barranco, the southern circuit’s climb-high habits help, but the overall six-day frame "
-                f"remains compressed. Turn around decisions belong with your guides — ego has no place above 4,000 m.</p>"
-            ),
-            "weather": (
-                f"<p>Steep forest holds moisture; expect mud and roots after rain. Dry-season bookings remain popular, yet "
-                f"Umbwe’s ridge can feel windier once you leave the canopy.</p>"
-                f"<p>Summit conditions match other southern routes: freezing temperatures, possible windchill, and scree "
-                f"underfoot. Waterproof shells and insulated gloves are non-negotiable kit, not optional extras.</p>"
-            ),
-            "packing": (
-                f"<p>Prioritise ankle-supporting boots with aggressive tread and proven break-in time. Steep forest days "
-                f"punish brand-new footwear. Add balance and downhill training to your prep plan.</p>"
-                f"<p>Carry the full camping summit kit: warm layers, quality sleeping bag, headlamp, poles, and blister "
-                f"care. Because Umbwe is demanding, err toward experienced-hiker gear rather than minimalist travel packing.</p>"
-            ),
+            ]
         },
         "7-days-machame-route": {
             "overview": (
@@ -438,33 +335,7 @@ def build_rich(soft):
                         "Keep park paperwork and tip envelopes organised the night before so gate morning stays celebratory rather than stressful.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Ideal for travellers comparing {soft('Kilimanjaro climb itineraries')} who want Machame scenery with a "
-                f"smarter pre-summit split than six days. Couples and private groups who can spare the seventh night "
-                f"usually prefer this balance of views and recovery.</p>"
-                f"<p>Choose Lemosho if you want a quieter western start; choose Northern Circuit if you can give nine days. "
-                f"Choose six-day Machame only if the calendar truly cannot stretch.</p>"
-            ),
-            "altitude": (
-                f"<p>Lava Tower plus separate Karanga and Barafu nights form a stronger acclimatisation ladder than the "
-                f"six-day whiskey plan. Many operators treat seven-day Machame as a reliable mid-length southern answer.</p>"
-                f"<p>Altitude still dominates summit night. The extra camp does not remove risk; it improves the odds that "
-                f"you arrive at Barafu with something left for Stella Point and Uhuru Peak.</p>"
-            ),
-            "weather": (
-                f"<p>Ask about the {soft('best time to climb Kilimanjaro')} for southern-slope conditions matching your flights. "
-                f"Dry seasons remain the default recommendation; wetter months need stricter waterproof discipline.</p>"
-                f"<p>Expect warm humid forest, cool Shira nights, and freezing Barafu mornings in the same week. Pack for "
-                f"all three, not for the Moshi hotel garden.</p>"
-            ),
-            "packing": (
-                f"<p>Fitness: back-to-back hikes, some elevation, and practice walking slowly on purpose. “Pole pole” is a "
-                f"skill, not only a slogan — train your patience as well as your quads.</p>"
-                f"<p>Gear: full camping layering system, quality sleeping bag, gaiters optional, sun protection for alpine "
-                f"desert glare, and a daypack that sits stably when you scramble the Barranco Wall. Label dry bags for "
-                f"summit clothes vs camp clothes so midnight packing is automatic.</p>"
-            ),
+            ]
         },
         "7-days-lemosho-route": {
             "overview": (
@@ -534,32 +405,7 @@ def build_rich(soft):
                         "Use the drive to drink water and plan a gentle next day; many travellers underestimate post-trek fatigue even after a successful summit.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Book seven-day Lemosho if you want western forest and Shira scenery, solid "
-                f"{soft('acclimatization on Kilimanjaro')}, and a complete camping summit without the eighth night. It is a "
-                f"strong default for many private groups comparing western {soft('Kilimanjaro trek packages')}.</p>"
-                f"<p>Step up to eight days if summit odds are your absolute priority and the calendar allows. Choose "
-                f"Machame if you specifically want the whiskey-trail southern start instead of Londorossi.</p>"
-            ),
-            "altitude": (
-                f"<p>Western access plus Lava Tower and split Karanga/Barafu nights give a reputable acclimatisation shape. "
-                f"The long day into Shira 2 is the main seven-day compromise versus eight-day Shira staging.</p>"
-                f"<p>Listen to your body after that long heath day. Guides would rather slow tomorrow than push through "
-                f"ignored warning signs on the way to Barafu.</p>"
-            ),
-            "weather": (
-                f"<p>Shira Plateau can be brilliantly clear or socked in within the same afternoon. Wind is common; warm "
-                f"camp clothes matter as much as summit down jackets.</p>"
-                f"<p>Dry-season bookings remain popular for photography and trail comfort. Wet months are workable with "
-                f"strict rain layers and patience around cloud photography goals.</p>"
-            ),
-            "packing": (
-                f"<p>Prepare for a long day two: train with six- to eight-hour hikes, not only short gym sessions. Western "
-                f"approaches reward endurance as much as steep power.</p>"
-                f"<p>Pack camping essentials plus sun protection for open plateau light, and keep a dedicated dry bag for "
-                f"summit night clothes. Moshi hire shops can supply bags and poles if you prefer not to fly with bulky kit.</p>"
-            ),
+            ]
         },
         "8-days-lemosho-route": {
             "overview": (
@@ -637,32 +483,7 @@ def build_rich(soft):
                         "Many climbers add a quiet hotel day after; mention that preference when you {soft('book a Kilimanjaro climb')} so transfers and rooms line up.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Best for travellers who can give the mountain a full week-plus and want a trusted western "
-                f"{soft('Lemosho route')} profile. First-time high camps, milestone birthdays, and private groups focused "
-                f"on summit probability often land here.</p>"
-                f"<p>If nine days are possible and you want northern-flank solitude, compare the Northern Circuit. If "
-                f"budget and time are tighter, seven-day Lemosho remains a strong sibling plan.</p>"
-            ),
-            "altitude": (
-                f"<p>Separate Shira nights plus Lava Tower and unhurried southern camps are why this itinerary is widely "
-                f"recommended for {soft('acclimatization on Kilimanjaro')}. Height gain is staged rather than stacked.</p>"
-                f"<p>You still summit at 5,895 m after a night departure. Treat medical screening, insurance, and honest "
-                f"symptom reporting as part of the package — not optional paperwork.</p>"
-            ),
-            "weather": (
-                f"<p>Plateau wind, forest moisture, and summit cold all appear across eight days. Dry-season clarity helps "
-                f"photography; any month can deliver a white-out hour on Shira.</p>"
-                f"<p>Build contingency into flights: a buffer day in Moshi after the trek softens weather delays or simple "
-                f"exhaustion.</p>"
-            ),
-            "packing": (
-                f"<p>Train across multiple weekends, not a single long hike. Eight days reward consistency: sleep, food "
-                f"routine, and back-to-back walking fitness.</p>"
-                f"<p>Bring redundant warm gloves and spare headlamp batteries. Longer trips mean more nights for kit to "
-                f"get damp — dry bags and a small tent towel help morale as much as comfort.</p>"
-            ),
+            ]
         },
         "7-days-rongai-route": {
             "overview": (
@@ -732,31 +553,7 @@ def build_rich(soft):
                         "Celebrate the quieter northern approach — many climbers choose Rongai specifically for that early-trail calm.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Pick Rongai if you want a drier northern feel, Mawenzi views, and a Gilman’s Point summit line among "
-                f"{soft('Kilimanjaro route')} options. It suits travellers who prefer fewer early crowds than Machame’s "
-                f"popular southern gate.</p>"
-                f"<p>If Barranco Wall and Stella Point are must-see goals, choose Machame or Lemosho instead. Rongai is a "
-                f"different classic, not a lesser copy of the whiskey trail.</p>"
-            ),
-            "altitude": (
-                f"<p>Seven days with Mawenzi Tarn staging give a thoughtful northern ladder before Kibo. Saddle crossing "
-                f"days are high and exposed — treat them as altitude work, not only scenery.</p>"
-                f"<p>Summit night via Gilman’s Point still reaches 5,895 m. The quieter approach does not reduce the need "
-                f"for slow pacing and clear communication with guides.</p>"
-            ),
-            "weather": (
-                f"<p>Northern flanks are often described as drier, yet cloud and wind still define high camps. Ask our "
-                f"agent about the {soft('best time to climb Kilimanjaro')} for your dates rather than assuming any month is empty of weather risk.</p>"
-                f"<p>Open moorland means less tree shelter — windproof layers earn their weight from day two onward.</p>"
-            ),
-            "packing": (
-                f"<p>Train for steady incline days and one very long summit-plus-descent effort. Include sun management "
-                f"practice: hat, sunglasses, SPF — northern open slopes are bright.</p>"
-                f"<p>Pack camping-warm sleep kit, gaiters optional for dust/scree, and a daypack with easy-access gloves. "
-                f"Because descent exits via Marangu, keep certificate-day clothes and tip envelopes ready before Horombo’s final morning.</p>"
-            ),
+            ]
         },
         "2-days-marangu-hike": {
             "overview": (
@@ -786,32 +583,7 @@ def build_rich(soft):
                         "Descend via Mandara through forest to Marangu Gate, collect any applicable certificates for the hike distance, and transfer to Moshi. Legs will feel worked — this is still a real mountain day.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Book this {soft('Marangu hike')} if you have only a short Moshi window, are travelling with mixed fitness "
-                f"levels, or want a hut overnight without a summit push. It also suits travellers testing boots and "
-                f"altitude comfort before committing to longer {soft('Kilimanjaro trek packages')}.</p>"
-                f"<p>It is not a summit package. If Uhuru Peak is mandatory on this trip, choose a five- to nine-day "
-                f"itinerary instead of stretching expectations on a two-day forest-and-moorland walk.</p>"
-            ),
-            "altitude": (
-                f"<p>Mandara sits near 2,700 m — enough for some people to notice lighter breath, not enough to mimic "
-                f"summit-night stress. Move steadily and hydrate; treat mild symptoms seriously even on a short trek.</p>"
-                f"<p>Day-two viewpoint walking enters higher moorland briefly. Turn around times matter: guides will "
-                f"protect the descent so you exit the gate in good light and good condition.</p>"
-            ),
-            "weather": (
-                f"<p>Forest days can be warm, humid, and muddy after rain. Carry a light shell even when the gate feels "
-                f"hot. Moorland viewpoints may sit in cloud — views are a bonus, not a guarantee.</p>"
-                f"<p>Short trips still benefit from clearer seasonal windows, but this hike runs year-round with "
-                f"appropriate clothing. Ask WhatsApp for weekend or midweek private timing.</p>"
-            ),
-            "packing": (
-                f"<p>Daypack, broken-in shoes or light boots, rain layer, warm fleece for the hut night, headlamp, water "
-                f"bottles, and snacks. You do not need a full summit down suit for this itinerary.</p>"
-                f"<p>If you are using the hike as gear rehearsal, bring the boots and pack you plan to use on a later "
-                f"summit attempt — better to learn hotspots now than on the way to Kibo.</p>"
-            ),
+            ]
         },
         "9-days-northern-circuit": {
             "overview": (
@@ -897,41 +669,16 @@ def build_rich(soft):
                         "Thank the full crew. Long circuits depend on porters covering remote camps that shorter routes never see.",
                     ),
                 },
-            ],
-            "who": (
-                f"<p>Choose the {soft('Northern Circuit')} when your calendar and budget allow the longest common camping "
-                f"loop and you value gradual height gain plus quieter northern camps. Ideal for travellers who treat "
-                f"summit probability and scenery as equal priorities.</p>"
-                f"<p>If you cannot spare nine days, eight-day Lemosho is the usual shorter cousin. Do not compress this "
-                f"circuit’s spirit into a rushed week — that is a different product entirely.</p>"
-            ),
-            "altitude": (
-                f"<p>More nights at progressive elevations make this one of the strongest itineraries for "
-                f"{soft('acclimatization on Kilimanjaro')}. Western start, northern wrap, then a high pre-summit camp "
-                f"spread the stress across the week.</p>"
-                f"<p>Summit day remains extreme in duration. Extra acclimatisation improves readiness; it does not shrink "
-                f"the vertical or the cold. Insurance and medical readiness still apply.</p>"
-            ),
-            "weather": (
-                f"<p>Nine days expose you to forest moisture, plateau wind, northern remoteness, and summit cold. Pack "
-                f"for variety rather than a single climate fantasy.</p>"
-                f"<p>Dry-season clarity helps the long photographic circuit; wetter periods need patience and waterproof "
-                f"discipline. Build a Moshi buffer day after the trek when flights are fixed.</p>"
-            ),
-            "packing": (
-                f"<p>Train for consecutive hiking days across two weekends minimum. Long circuits reward durable habits: "
-                f"foot care, sleep routine, and packing discipline every morning.</p>"
-                f"<p>Bring reliable camping sleep kit, redundant warm gloves, blister supplies for many days, and organised "
-                f"dry bags. Label summit clothing early in the trek so School Hut night is calm. Soft duffels must respect "
-                f"porter weight limits — ask our agent for the current guidance when you enquire.</p>"
-            ),
+            ]
         },
     }
 
-
-SECTION_ORDER = (
-    ("who", "Who should book this package", "who-heading"),
-    ("altitude", "Altitude and acclimatisation", "altitude-heading"),
-    ("weather", "Weather and season tips", "weather-heading"),
-    ("packing", "Fitness, gear and packing cues", "packing-heading"),
-)
+    merged = {}
+    for slug, narrative in narratives.items():
+        if slug not in prep:
+            raise SystemExit(f"Missing trek prep for {slug}")
+        merged[slug] = {**narrative, **prep[slug]}
+    missing = set(prep) - set(narratives)
+    if missing:
+        raise SystemExit(f"Prep without narrative: {sorted(missing)}")
+    return merged
