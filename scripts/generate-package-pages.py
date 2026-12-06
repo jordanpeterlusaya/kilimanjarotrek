@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 
 from package_rich_copy import SECTION_ORDER, build_rich
@@ -132,7 +133,7 @@ PACKAGES = [
         "gallery": ["above-clouds", "journey-heath", "summit-path"],
         "card_id": "package-marangu-5",
         "overview": (
-            f"<p>The Coca-Cola trail is Kilimanjaro’s hut route: dorm-style park lodges, a clear rainforest-to-saddle line, "
+            f"<p>Marangu is Kilimanjaro’s hut route: dorm-style park lodges, a clear rainforest-to-saddle line, "
             f"and a midnight push from Kibo. This five-day plan suits travellers who want a complete "
             f"{soft('Marangu route')} summit attempt without camping gear, and who can accept a tighter acclimatisation window.</p>"
             f"<p>Days climb from Marangu Gate through Mandara and Horombo to Kibo, then the night ascent via Gilman’s Point "
@@ -171,7 +172,7 @@ PACKAGES = [
     },
     {
         "slug": "6-days-marangu-route",
-        "title": "6 days Marangu Route Kilimanjaro",
+        "title": "6 days Marangu Route Kilimanjaro Climb",
         "days": "6 days",
         "route": "Marangu Route",
         "price": "$1,629",
@@ -231,7 +232,7 @@ PACKAGES = [
         "gallery": ["summit-ascent", "glacier-shadow", "summit-path"],
         "card_id": "package-machame-6",
         "overview": (
-            f"<p>Whiskey Route character: rainforest ridges, the Shira shoulder, Lava Tower’s climb-high sleep-low day, "
+            f"<p>Classic southern camping character: rainforest ridges, the Shira shoulder, Lava Tower’s climb-high sleep-low day, "
             f"then Barranco Wall and a southern-circuit finish. The {soft('Machame route')} in six days is scenic and "
             f"demanding — built for campers who want the classic southern views without stretching to a full week-plus.</p>"
             f"<p>You tent each night, so expect a full mountain crew and early starts. Summit night leaves Barafu for "
@@ -328,7 +329,7 @@ PACKAGES = [
     },
     {
         "slug": "7-days-machame-route",
-        "title": "7 days Machame Route Kilimanjaro Route",
+        "title": "7 days Machame Route Kilimanjaro Climb",
         "days": "7 days",
         "route": "Machame Route",
         "price": "$1,786",
@@ -336,9 +337,9 @@ PACKAGES = [
         "gallery": ["camp-above-clouds", "aerial-crater", "summit-path"],
         "card_id": "package-machame-7",
         "overview": (
-            f"<p>Seven days on Machame keeps the rainforest-to-Barranco drama of the whiskey trail, then splits "
+            f"<p>Seven days on Machame keeps the rainforest-to-Barranco drama of the southern camping line, then splits "
             f"Karanga and Barafu so summit morning starts with a shorter approach day behind you. Among "
-            f"{soft('Kilimanjaro climb itineraries')}, this is the southern camping sweet spot for many private groups.</p>"
+            f"{soft('Kilimanjaro climb itineraries')}, this is a strong southern camping choice for many private groups.</p>"
             f"<p>The {soft('Machame route')} still uses Lava Tower for climb-high sleep-low, tents every night, and a "
             f"midnight departure for Stella Point and {soft('Uhuru Peak')}. It suits hikers who want scenery and a "
             f"sensible buffer without committing to eight or nine days.</p>"
@@ -442,7 +443,7 @@ PACKAGES = [
     },
     {
         "slug": "8-days-lemosho-route",
-        "title": "8 Days Lemosho Route Itinerary Kilimanjaro",
+        "title": "8 days Lemosho Route Kilimanjaro Climb",
         "days": "8 days",
         "route": "Lemosho Route",
         "price": "$2,120",
@@ -561,7 +562,7 @@ PACKAGES = [
     },
     {
         "slug": "2-days-marangu-hike",
-        "title": "2 days  Hike Marangu Kilimanjaro Route",
+        "title": "2 days Marangu Route Hike",
         "days": "2 days",
         "route": "Marangu Route",
         "price": "$480",
@@ -593,7 +594,7 @@ PACKAGES = [
     },
     {
         "slug": "9-days-northern-circuit",
-        "title": "9 days Northern Circuit  Kilimanjaro Route",
+        "title": "9 days Northern Circuit Kilimanjaro Climb",
         "days": "9 days",
         "route": "Northern Circuit",
         "price": "$2,900",
@@ -708,7 +709,7 @@ def render_detail(pkg: dict) -> str:
     for i, day in enumerate(pkg["days_detail"], 1):
         days_html.append(
             f"""          <li class="pkg-chapter">
-            <p class="pkg-chapter__kicker">Night {i} on the mountain</p>
+            <p class="pkg-chapter__kicker">Day {i}</p>
             <h3 class="pkg-chapter__title">{html.escape(day['title'])}</h3>
             <p class="pkg-chapter__meta">{html.escape(day['meta'])}</p>
             <div class="pkg-chapter__copy">
@@ -846,7 +847,7 @@ def render_detail(pkg: dict) -> str:
           <header class="pkg-detail__intro">
             <p class="pkg-detail__eyebrow">Private departure · Moshi &amp; Arusha</p>
             <h2 class="pkg-detail__title">{title_esc}</h2>
-            <p class="pkg-detail__lede">A day-by-day mountain story with prep, altitude notes and a Book Now only when you are ready at the end.</p>
+            <p class="pkg-detail__lede">Route overview, day-by-day plan, altitude notes, and a Book Now button at the end when you are ready.</p>
             <dl class="pkg-detail__facts" aria-label="Package facts">
               <div><dt>Days on trail</dt><dd>{html.escape(pkg['days'])}</dd></div>
               <div><dt>Route line</dt><dd>{html.escape(pkg['route'])}</dd></div>
@@ -855,7 +856,7 @@ def render_detail(pkg: dict) -> str:
           </header>
 
           <section class="pkg-detail__block" aria-labelledby="overview-heading">
-            <h2 id="overview-heading">How this climb reads</h2>
+            <h2 id="overview-heading">About this climb</h2>
             <div class="prose">
               {pkg['overview']}
             </div>
@@ -864,14 +865,14 @@ def render_detail(pkg: dict) -> str:
 {story_first}
 
           <section class="pkg-detail__block" aria-labelledby="photos-heading">
-            <h2 id="photos-heading">Light on the trail</h2>
+            <h2 id="photos-heading">Trail photos</h2>
             <div class="pkg-detail__gallery">
 {gallery}
             </div>
           </section>
 
           <section class="pkg-detail__block" aria-labelledby="itinerary-heading">
-            <h2 id="itinerary-heading">Nights that build the summit</h2>
+            <h2 id="itinerary-heading">Day-by-day itinerary</h2>
             <ol class="pkg-chapters">
 {chr(10).join(days_html)}
             </ol>
@@ -880,7 +881,7 @@ def render_detail(pkg: dict) -> str:
 {story_later}
 
           <section class="pkg-detail__block pkg-detail__includes" aria-labelledby="includes-heading">
-            <h2 id="includes-heading">What travels with the booking</h2>
+            <h2 id="includes-heading">What’s included</h2>
             <div class="pkg-detail__include-col">
               <h3>Included</h3>
               <ul>
@@ -954,14 +955,45 @@ def render_detail(pkg: dict) -> str:
 """
 
 
+def sync_card_titles(path: Path, detail_prefix: str) -> None:
+    """Rewrite package card titles inside a listing HTML file."""
+    text = path.read_text(encoding="utf-8")
+    for pkg in PACKAGES:
+        marker = f'id="{pkg["card_id"]}"'
+        start = text.find(marker)
+        if start < 0:
+            raise SystemExit(f"Missing card {pkg['card_id']} in {path.name}")
+        end = text.find("</article>", start)
+        block = text[start:end]
+        detail = f"{detail_prefix}{pkg['slug']}.html"
+        title = html.escape(pkg["title"])
+        # Replace the visible card title link text (keep surrounding markup).
+        block2, n = re.subn(
+            rf'(<h3 class="pkg-card__title">\s*<a href="{re.escape(detail)}">\s*<strong>)(.*?)(</strong>\s*</a>)',
+            rf"\g<1>{title}\g<3>",
+            block,
+            count=1,
+            flags=re.S,
+        )
+        if n != 1:
+            # Fallback: any strong inside the title link for this card.
+            block2, n = re.subn(
+                rf'(<h3 class="pkg-card__title">\s*<a href="[^"]*{re.escape(pkg["slug"])}\.html">\s*<strong>)(.*?)(</strong>\s*</a>)',
+                rf"\g<1>{title}\g<3>",
+                block,
+                count=1,
+                flags=re.S,
+            )
+        if n != 1:
+            raise SystemExit(f"Could not rewrite title for {pkg['card_id']} in {path.name}")
+        text = text[:start] + block2 + text[end:]
+    path.write_text(text, encoding="utf-8")
+    print(f"Updated titles in {path}")
+
+
 def rewrite_listing() -> None:
     path = ROOT / "packages.html"
     text = path.read_text(encoding="utf-8")
-    for pkg in PACKAGES:
-        detail = f"packages/{pkg['slug']}.html"
-        # Replace CTA See More → View More with local link for this card block by card id
-        # Simpler: replace all See More and retarget each card's three hrefs
-        pass
 
     # Card-by-card rewrite using unique titles / ids
     for pkg in PACKAGES:
@@ -980,11 +1012,6 @@ def rewrite_listing() -> None:
         )
         # Title soft-link styling: keep as normal internal link (not soft-link to Uprise)
         block2 = block2.replace('class="soft-link" href="' + detail + '"', f'href="{detail}"')
-        # Fix title link that still has soft-link + strong
-        block2 = block2.replace(
-            f'<a href="{detail}"><strong>',
-            f'<a href="{detail}"><strong>',
-        )
         # CTA label
         block2 = block2.replace(">View More <", ">See More <")
         block2 = block2.replace('class="pkg-card__cta soft-link"', 'class="pkg-card__cta"')
@@ -993,6 +1020,8 @@ def rewrite_listing() -> None:
 
     path.write_text(text, encoding="utf-8")
     print(f"Updated {path}")
+    sync_card_titles(path, "packages/")
+    sync_card_titles(ROOT / "index.html", "packages/")
 
 
 def main() -> None:

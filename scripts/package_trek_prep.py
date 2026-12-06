@@ -12,7 +12,7 @@ from __future__ import annotations
 # Story order intentionally differs from Uprise detail pages
 # (which run overview → numbered itinerary → includes → sidebar book).
 SECTION_ORDER = (
-    ("journey", "From airport road to crater rim", "journey-heading"),
+    ("journey", "From airport road to the mountain", "journey-heading"),
     ("challenges", "What this trail asks of you", "challenges-heading"),
     ("altitude", "Altitude sickness on this climb", "altitude-heading"),
     ("prepare", "Before you lace up in Moshi", "prepare-heading"),
@@ -61,8 +61,8 @@ def build_prep(soft):
                 f"{soft('book a Kilimanjaro climb')} follow-on safari or fly home from JRO.</p>"
             ),
             "family": (
-                f"<p>Hut nights and a clear trail suit multi-generational groups who prefer indoor lodging over camping — provided every adult meets fitness and age guidance for a summit attempt. "
-                f"Children do not attempt Uhuru Peak on standard park rules; treat family travel as adult climbers plus non-summiting companions staying in Moshi.</p>"
+                f"<p>Hut nights and a clear trail suit multi-generational groups who prefer indoor lodging over camping — provided every summiting climber meets fitness needs and park age rules. "
+                f"TANAPA materials state children under 10 may not go above about 3,700&nbsp;m, so a full Uhuru Peak attempt is for ages 10 and up who are fit and well prepared. Younger children can still enjoy lower forest walks while adults climb; confirm age plans with our agent.</p>"
                 f"<p>Private departures help families keep one pace. Share medical notes and pacing preferences when you message our agent so the Moshi crew can plan rest stops honestly.</p>"
             ),
             "lodging": (
@@ -173,7 +173,7 @@ def build_prep(soft):
                 f"<p>Moshi hotel nights before and after frame the trek. There are no park huts on this itinerary — weatherproof personal sleep kit is essential.</p>"
             ),
             "gear": (
-                f"<p>Camping-focused checklist for the whiskey trail:</p>"
+                f"<p>Camping-focused checklist for the Machame trail:</p>"
                 + _checklist(
                     "Sturdy waterproof boots with good tread for mud and scree",
                     "Full layering system including warm summit jacket",

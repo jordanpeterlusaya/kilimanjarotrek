@@ -28,13 +28,13 @@ def build_rich(soft):
     narratives = {
         "5-days-marangu-route": {
             "overview": (
-                f"<p>On {soft('Mount Kilimanjaro')}, the Coca-Cola hut trail still offers dorm lodges, a rainforest-to-saddle line, "
-                f"and a midnight push from Kibo. This five-day plan is one of the more compact "
-                f"{soft('Kilimanjaro Climbing Packages')} for travellers who want a summit attempt without tents — and who accept a tighter acclimatisation window.</p>"
+                f"<p>On {soft('Mount Kilimanjaro')}, the Marangu hut trail offers dorm lodges, a rainforest-to-saddle line, "
+                f"and a midnight push from Kibo. This five-day plan is a compact "
+                f"{soft('Kilimanjaro Climbing Packages')} option for travellers who want a summit attempt without tents — and who accept a tighter acclimatisation window.</p>"
                 f"<p>{soft('Climbing Mount Kilimanjaro')} here means Mandara and Horombo nights, then Gilman’s Point toward Uhuru Peak. "
-                f"It rewards steady fitness more than speed. If your calendar is short but you still want guided "
+                f"Steady fitness and a calm pace matter more than speed. If your calendar is short but you still want guided "
                 f"{soft('Kilimanjaro Trekking')} with a licensed Moshi crew, this is the classic hut answer.</p>"
-                f"<p>From <strong>$1,374</strong> — a practical entry into {soft('Kilimanjaro Climbing Cost')} planning; confirm park fees and group size when you enquire. "
+                f"<p>From <strong>$1,374</strong> — a starting point for {soft('Kilimanjaro Climbing Cost')} planning; confirm park fees and group size when you enquire. "
                 f"Add a sixth hut night if you want more buffer before summit morning.</p>"
             ),
             "days_detail": [
@@ -144,10 +144,10 @@ def build_rich(soft):
         },
         "6-days-machame-route": {
             "overview": (
-                f"<p>Whiskey Route character on {soft('Mount Kilimanjaro')}: rainforest ridges, the Shira shoulder, Lava Tower’s climb-high sleep-low day, "
+                f"<p>On {soft('Mount Kilimanjaro')}, the southern Machame line moves through rainforest ridges, the Shira shoulder, Lava Tower’s climb-high sleep-low day, "
                 f"then Barranco Wall and a southern-circuit finish. The {soft('Kilimanjaro Machame Route')} in six days is scenic and "
                 f"demanding — built for campers who want classic southern views without stretching to a full week-plus.</p>"
-                f"<p>You tent each night, so expect a full mountain crew and early starts. This flavour of "
+                f"<p>You tent each night, so expect a full mountain crew and early starts. This style of "
                 f"{soft('Kilimanjaro Trekking')} leaves Barafu for Stella Point and Uhuru Peak, then descends to Mweka. "
                 f"It suits fit hikers comfortable with steep days and shared trail traffic.</p>"
                 f"<p>From <strong>$1,551</strong> — a mid-range {soft('Kilimanjaro Climbing Cost')} for a camping week. "
@@ -158,7 +158,7 @@ def build_rich(soft):
                     "title": "Machame Gate to Machame Camp",
                     "meta": "Hiking Time: 5–6 hours · 11 km / 7 miles · ~3,000 m",
                     "body": paras(
-                        "Drive through Machame village to the gate for registration. The forest trail climbs a often-muddy ridge; roots and damp soil ask for careful footwork more than speed.",
+                        "Drive through Machame village to the gate for registration. The forest trail climbs an often-muddy ridge; roots and damp soil ask for careful footwork more than speed.",
                         "Machame Camp sits near the forest edge around 3,000 m. Tents, a hot meal, and an early night start the camping rhythm that defines this southern circuit.",
                     ),
                 },
@@ -268,9 +268,9 @@ def build_rich(soft):
         },
         "7-days-machame-route": {
             "overview": (
-                f"<p>Seven days on the {soft('Kilimanjaro Machame Route')} keep the rainforest-to-Barranco drama of the whiskey trail, then split "
+                f"<p>Seven days on the {soft('Kilimanjaro Machame Route')} keep the rainforest-to-Barranco drama of the southern camping line, then split "
                 f"Karanga and Barafu so summit morning starts with a shorter approach day behind you. Among "
-                f"{soft('Kilimanjaro Climbing Packages')}, this is the southern camping sweet spot for many private groups.</p>"
+                f"{soft('Kilimanjaro Climbing Packages')}, this is a strong southern camping choice for many private groups.</p>"
                 f"<p>Lava Tower still delivers climb-high sleep-low, tents every night, and a midnight departure for Stella Point "
                 f"on {soft('Mount Kilimanjaro')}. It suits hikers who want scenery and a sensible buffer without committing to eight or nine days.</p>"
                 f"<p>From <strong>$1,786</strong>. Good dry-season windows are often discussed as the "
