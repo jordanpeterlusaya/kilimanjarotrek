@@ -59,6 +59,13 @@ RESP_BASES = {
 
 EXT_MAP = {
     "karibu-uhuru": "jpg",
+    "karibu-giraffe": "jpg",
+    "trekker-joy": "jpg",
+    "alpine-ridge": "jpg",
+    "above-clouds": "jpg",
+    "kili-peak-clouds": "jpg",
+    "summit-ascent": "jpg",
+    "camp-kibo": "jpg",
     "camp-tents": "jpg",
     "camp-clouds": "jpg",
     "camp-golden": "jpg",
@@ -118,8 +125,8 @@ PACKAGES = [
         "days": "5 days",
         "route": "Marangu Route",
         "price": "$1,374",
-        "image": "uhuru-summit",
-        "gallery": ["journey-forest", "journey-heath", "summit-path"],
+        "image": "trekker-joy",
+        "gallery": ["above-clouds", "journey-heath", "summit-path"],
         "card_id": "package-marangu-5",
         "overview": (
             f"Walk the classic hut trail on a compact schedule. This "
@@ -161,8 +168,8 @@ PACKAGES = [
         "days": "6 days",
         "route": "Marangu Route",
         "price": "$1,629",
-        "image": "mountain-group",
-        "gallery": ["journey-foothills", "journey-heath", "summit-path"],
+        "image": "alpine-ridge",
+        "gallery": ["kili-peak-clouds", "journey-heath", "summit-path"],
         "card_id": "package-marangu-6",
         "overview": (
             f"Add an acclimatisation day on the hut trail. This "
@@ -209,8 +216,8 @@ PACKAGES = [
         "days": "6 days",
         "route": "Machame Route",
         "price": "$1,551",
-        "image": "camp-clouds",
-        "gallery": ["journey-heath", "glacier-shadow", "summit-path"],
+        "image": "above-clouds",
+        "gallery": ["summit-ascent", "glacier-shadow", "summit-path"],
         "card_id": "package-machame-6",
         "overview": (
             f"Camp the scenic southern flank on a focused week. The "
@@ -257,8 +264,8 @@ PACKAGES = [
         "days": "6 days",
         "route": "Umbwe Route",
         "price": "$1,560",
-        "image": "camp-moorland",
-        "gallery": ["scree-porters", "journey-alpine", "snow-ridge"],
+        "image": "kili-peak-clouds",
+        "gallery": ["alpine-ridge", "journey-alpine", "snow-ridge"],
         "card_id": "package-umbwe-6",
         "overview": (
             f"Choose the steep southern ridge when you want a direct line. This "
@@ -304,8 +311,8 @@ PACKAGES = [
         "days": "7 days",
         "route": "Machame Route",
         "price": "$1,786",
-        "image": "camp-golden",
-        "gallery": ["scree-porters", "aerial-crater", "summit-path"],
+        "image": "summit-ascent",
+        "gallery": ["camp-kibo", "aerial-crater", "summit-path"],
         "card_id": "package-machame-7",
         "overview": (
             f"Spread the southern circuit across seven nights for better recovery. This "
@@ -356,8 +363,8 @@ PACKAGES = [
         "days": "7 days",
         "route": "Lemosho Route",
         "price": "$1,878",
-        "image": "camp-tents",
-        "gallery": ["journey-alpine", "journey-heath", "aerial-crater"],
+        "image": "camp-kibo",
+        "gallery": ["alpine-ridge", "journey-heath", "aerial-crater"],
         "card_id": "package-lemosho-7",
         "overview": (
             f"Approach from the quieter west. This "
@@ -408,8 +415,8 @@ PACKAGES = [
         "days": "8 days",
         "route": "Lemosho Route",
         "price": "$2,120",
-        "image": "camp-groundsel",
-        "gallery": ["savanna-peaks", "journey-prepare", "snow-ridge"],
+        "image": "kili-peak-clouds",
+        "gallery": ["karibu-giraffe", "camp-kibo", "snow-ridge"],
         "card_id": "package-lemosho-8",
         "overview": (
             f"Give the western approach a full acclimatisation buffer. This "
@@ -465,8 +472,8 @@ PACKAGES = [
         "days": "7 days",
         "route": "Rongai Route",
         "price": "$1,867",
-        "image": "uhuru-summit",
-        "gallery": ["crater-sun", "journey-heath", "summit-path"],
+        "image": "summit-ascent",
+        "gallery": ["trekker-joy", "journey-heath", "summit-path"],
         "card_id": "package-rongai-7",
         "overview": (
             f"Start on the drier northern flank near Kenya. This "
@@ -517,8 +524,8 @@ PACKAGES = [
         "days": "2 days",
         "route": "Marangu Route",
         "price": "$480",
-        "image": "camp-moorland",
-        "gallery": ["journey-forest", "journey-foothills", "savanna-peaks"],
+        "image": "karibu-giraffe",
+        "gallery": ["kili-peak-clouds", "journey-foothills", "above-clouds"],
         "card_id": "package-marangu-2",
         "overview": (
             f"Sample the mountain without a full summit push. This "
@@ -544,8 +551,8 @@ PACKAGES = [
         "days": "9 days",
         "route": "Northern Circuit",
         "price": "$2,900",
-        "image": "camp-clouds",
-        "gallery": ["aerial-crater", "journey-alpine", "summit-path"],
+        "image": "camp-kibo",
+        "gallery": ["alpine-ridge", "summit-ascent", "summit-path"],
         "card_id": "package-northern-9",
         "overview": (
             f"Take the long northern loop for space and summit odds. This "
