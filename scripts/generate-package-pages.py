@@ -9,10 +9,18 @@ import re
 from pathlib import Path
 
 from package_rich_copy import SECTION_ORDER, build_rich
+from uprise_urls import (
+    PACKAGE_UPRISE,
+    UPRISE_INDEX,
+    UPRISE_LEMOSHO_8,
+    make_soft,
+    package_url,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES_DIR = ROOT / "packages"
-UPRISE = "https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php"
+# Backward-compatible alias: generic itineraries index (fallback / listing CTAs).
+UPRISE = UPRISE_INDEX
 INCLUDED = [
     "Mountain tents or hut lodging as listed for the route",
     "Hotel nights in Moshi before and after the climb (twin share)",
@@ -34,15 +42,9 @@ NOT_INCLUDED = [
     "Optional side trips or private upgrades",
 ]
 
-SOFT = (
-    '<a class="soft-link" href="'
-    + UPRISE
-    + '" target="_blank" rel="noopener noreferrer"><strong>{text}</strong></a>'
-)
-
-
-def soft(text: str) -> str:
-    return SOFT.format(text=html.escape(text))
+# Module-level soft() defaults to the itineraries index (used only while
+# PACKAGES literals are evaluated). Per-package generation uses make_soft().
+soft = make_soft(UPRISE_INDEX)
 
 
 RESP_BASES = {
@@ -704,6 +706,7 @@ def render_detail(pkg: dict) -> str:
     slug = pkg["slug"]
     title = pkg["title"]
     title_esc = html.escape(title)
+    book_url = pkg.get("uprise_url") or package_url(slug)
     canonical = f"https://kilimanjarotrek.vercel.app/packages/{slug}"
     days_html = []
     for i, day in enumerate(pkg["days_detail"], 1):
@@ -899,7 +902,7 @@ def render_detail(pkg: dict) -> str:
           <section class="pkg-detail__book" aria-labelledby="book-heading">
             <h2 id="book-heading">Ready to reserve these days?</h2>
             <p>Secure your departure for the {html.escape(pkg['route'])} — from <strong>{html.escape(pkg['price'])}</strong> per person.</p>
-            <a class="btn btn--forest pkg-detail__book-btn" href="{UPRISE}" target="_blank" rel="noopener noreferrer">Book Now <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--forest pkg-detail__book-btn" href="{book_url}" target="_blank" rel="noopener noreferrer">Book Now <span class="arrow" aria-hidden="true">→</span></a>
           </section>
         </div>
       </div>
@@ -938,8 +941,8 @@ def render_detail(pkg: dict) -> str:
         <h2 class="footer__heading">Book</h2>
         <ul class="footer__list">
           <li><a href="../packages.html#itineraries">Climb itineraries</a></li>
-          <li><a class="soft-link" href="{UPRISE}" target="_blank" rel="noopener noreferrer"><strong>Book a climb package</strong></a></li>
-          <li><a class="soft-link" href="{UPRISE}" target="_blank" rel="noopener noreferrer"><strong>Book the western approach</strong></a></li>
+          <li><a class="soft-link" href="{UPRISE_INDEX}" target="_blank" rel="noopener noreferrer"><strong>Book a climb package</strong></a></li>
+          <li><a class="soft-link" href="{UPRISE_LEMOSHO_8}" target="_blank" rel="noopener noreferrer"><strong>Book the western approach</strong></a></li>
         </ul>
       </div>
     </div>
@@ -1026,12 +1029,20 @@ def rewrite_listing() -> None:
 
 def main() -> None:
     PACKAGES_DIR.mkdir(exist_ok=True)
-    rich_by_slug = build_rich(soft)
     for base in PACKAGES:
+        slug = base["slug"]
+        uprise = package_url(slug)
+        soft_fn = make_soft(uprise)
+        rich_by_slug = build_rich(soft_fn)
         pkg = merge_rich(base, rich_by_slug)
+        pkg["uprise_url"] = uprise
+        # Re-bind overview soft-links that were baked with the index default
+        # when PACKAGES was defined at import time — rich copy already replaced
+        # overview/days; keep uprise_url for Book Now.
+        assert slug in PACKAGE_UPRISE, f"Missing Uprise URL mapping for {slug}"
         out = PACKAGES_DIR / f"{pkg['slug']}.html"
         out.write_text(render_detail(pkg), encoding="utf-8")
-        print(f"Wrote {out.relative_to(ROOT)}")
+        print(f"Wrote {out.relative_to(ROOT)} → {uprise}")
     rewrite_listing()
 
     # sitemap
