@@ -19,21 +19,18 @@
   --color-whatsapp-deep: #128c7e;
   --color-soft-link: #1b5ea8;
   --color-soft-link-hover: #0f3f78;
-  /* Uprise-style package card green (See More, price, rating) */
-  --color-pkg-green: #00b04c;
-  --color-pkg-green-deep: #009640;
   --color-line: rgba(23, 19, 15, 0.12);
   --color-line-strong: rgba(23, 19, 15, 0.22);
   --color-on-dark: #f6efe4;
   --color-on-dark-muted: rgba(246, 239, 228, 0.78);
   --color-focus: #7eb6f0;
 
-  /* Maasai-inspired CTA system — red, ochre, black, bead accents (soft-links stay blue) */
-  --color-maasai: #b4232e;
-  --color-maasai-deep: #8c1b24;
-  --color-maasai-bright: #d13a45;
-  --color-ochre: #c4893a;
-  --color-ochre-bright: #d9a441;
+  /* Maasai-inspired system — red, ochre, deep brown/black (soft-links stay blue; no Uprise green) */
+  --color-maasai: #c82d22;
+  --color-maasai-deep: #9e2219;
+  --color-maasai-bright: #e03a2e;
+  --color-ochre: #e69a28;
+  --color-ochre-bright: #f0ad3d;
   --color-bead-cream: #f6efe4;
   --color-bead-black: #17130f;
   --cta-bead-stack:

@@ -2639,7 +2639,7 @@ a.soft-link.btn--book:hover strong {
   gap: 0.4rem;
   margin: 0;
   font-size: var(--fs-sm);
-  color: var(--color-pkg-green);
+  color: var(--color-maasai);
   font-weight: 600;
 }
 
@@ -2647,7 +2647,7 @@ a.soft-link.btn--book:hover strong {
   width: 0.72rem;
   height: 0.72rem;
   border-radius: 50% 50% 50% 0;
-  background: var(--color-pkg-green);
+  background: var(--color-maasai);
   transform: rotate(-45deg);
   box-shadow: inset 0 0 0 2px #fff;
   flex-shrink: 0;
@@ -2675,7 +2675,7 @@ a.soft-link.btn--book:hover strong {
 .pkg-card__title a:hover strong,
 .pkg-card__title a.soft-link:hover,
 .pkg-card__title a.soft-link:hover strong {
-  color: var(--color-pkg-green);
+  color: var(--color-maasai-deep);
   text-decoration: none;
 }
 
@@ -2699,7 +2699,7 @@ a.soft-link.btn--book:hover strong {
   gap: 0.2rem;
   padding: 0.18rem 0.48rem;
   border-radius: 0.28rem;
-  background: var(--color-pkg-green);
+  background: var(--color-maasai);
   color: #fff;
   font-weight: 700;
   font-size: var(--fs-xs);
@@ -2707,7 +2707,7 @@ a.soft-link.btn--book:hover strong {
 }
 
 .pkg-card__excellent {
-  color: var(--color-pkg-green);
+  color: var(--color-ochre);
   font-weight: 700;
 }
 
@@ -2738,7 +2738,7 @@ a.soft-link.btn--book:hover strong {
   margin-left: 0.25rem;
   font-size: 1.18rem;
   font-weight: 700;
-  color: var(--color-pkg-green);
+  color: var(--color-maasai);
 }
 
 .pkg-card__cta {
@@ -2747,7 +2747,7 @@ a.soft-link.btn--book:hover strong {
   gap: 0.45rem;
   padding: 0.58rem 0.95rem 0.58rem 1.05rem;
   border-radius: 999px;
-  background: var(--color-pkg-green);
+  background: var(--color-maasai);
   color: #fff !important;
   font-size: var(--fs-sm);
   font-weight: 700;
@@ -2759,7 +2759,7 @@ a.soft-link.btn--book:hover strong {
 
 .pkg-card__cta:hover,
 .pkg-card__cta:focus-visible {
-  background: var(--color-pkg-green-deep);
+  background: var(--color-maasai-deep);
   color: #fff !important;
 }
 
@@ -2770,7 +2770,7 @@ a.soft-link.btn--book:hover strong {
   height: 1.4rem;
   border-radius: 50%;
   background: #fff;
-  color: var(--color-pkg-green-deep);
+  color: var(--color-maasai-deep);
   font-size: 0.78rem;
   line-height: 1;
   font-weight: 700;
@@ -2994,7 +2994,7 @@ a.soft-link.btn--book:hover strong {
   display: grid;
   gap: 0.15rem;
   padding: 0.75rem 0.85rem;
-  background: rgba(42, 81, 57, 0.06);
+  background: rgba(200, 45, 34, 0.06);
   border-radius: 0.65rem;
 }
 
@@ -3046,7 +3046,7 @@ a.soft-link.btn--book:hover strong {
   top: 2.6rem;
   bottom: 0.15rem;
   width: 2px;
-  background: linear-gradient(180deg, rgba(42, 81, 57, 0.45), rgba(42, 81, 57, 0.08));
+  background: linear-gradient(180deg, rgba(200, 45, 34, 0.4), rgba(230, 154, 40, 0.12));
 }
 
 .pkg-day__badge {
@@ -3055,7 +3055,7 @@ a.soft-link.btn--book:hover strong {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--color-moss);
+  background: var(--color-maasai);
   color: #fff;
   font-weight: 700;
   font-size: var(--fs-sm);
@@ -3065,7 +3065,7 @@ a.soft-link.btn--book:hover strong {
 
 .pkg-day__label {
   margin: 0 0 0.2rem;
-  color: var(--color-moss);
+  color: var(--color-ochre);
   font-size: var(--fs-sm);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -3144,9 +3144,9 @@ a.soft-link.btn--book:hover strong {
   padding: clamp(1.5rem, 4vw, 2.25rem);
   border-radius: 1rem;
   background:
-    linear-gradient(160deg, rgba(180, 35, 46, 0.08), transparent 55%),
+    linear-gradient(160deg, rgba(200, 45, 34, 0.08), transparent 55%),
     var(--color-paper);
-  border: 1px solid rgba(140, 27, 36, 0.18);
+  border: 1px solid rgba(158, 34, 25, 0.2);
   text-align: center;
 }
 
