@@ -5,7 +5,7 @@ Facts stick to widely published Kilimanjaro / TANAPA route geometry
 dry-season windows roughly Jan–Mar and Jun–Oct). Prose is unique to each
 package page — not recycled from kilimanjaro.html or third-party mama copy.
 
-Prep / challenges / journey / family / lodging / gear live in
+Prep / challenges / altitude (AMS) / journey / family / lodging / gear live in
 package_trek_prep.py and are merged here.
 """
 
