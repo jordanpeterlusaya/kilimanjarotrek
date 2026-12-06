@@ -7,6 +7,8 @@ import html
 import json
 from pathlib import Path
 
+from package_rich_copy import SECTION_ORDER, build_rich
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES_DIR = ROOT / "packages"
 UPRISE = "https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php"
@@ -661,6 +663,38 @@ PACKAGES = [
 HEADER_WA = """<svg class="wa-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46h.01c6.55 0 11.89-5.33 11.89-11.9 0-3.18-1.24-6.16-3.43-8.43zM12.06 21.8h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47a8.9 8.9 0 0 1-1.64-2.04c-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.5-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>"""
 
 
+def merge_rich(pkg: dict, rich_by_slug: dict) -> dict:
+    """Overlay long-form copy onto the base package record."""
+    rich = rich_by_slug.get(pkg["slug"])
+    if not rich:
+        raise SystemExit(f"Missing rich copy for {pkg['slug']}")
+    merged = dict(pkg)
+    merged["overview"] = rich["overview"]
+    merged["days_detail"] = rich["days_detail"]
+    for key, _title, _hid in SECTION_ORDER:
+        merged[key] = rich[key]
+    return merged
+
+
+def day_paragraphs(body) -> str:
+    parts = body if isinstance(body, (list, tuple)) else [body]
+    return "\n".join(f"              <p>{html.escape(p)}</p>" for p in parts)
+
+
+def advice_sections(pkg: dict) -> str:
+    blocks = []
+    for key, title, hid in SECTION_ORDER:
+        blocks.append(
+            f"""          <section class="pkg-detail__block" aria-labelledby="{hid}">
+            <h2 id="{hid}">{html.escape(title)}</h2>
+            <div class="prose">
+              {pkg[key]}
+            </div>
+          </section>"""
+        )
+    return "\n\n".join(blocks)
+
+
 def render_detail(pkg: dict) -> str:
     slug = pkg["slug"]
     title = pkg["title"]
@@ -676,7 +710,9 @@ def render_detail(pkg: dict) -> str:
               <p class="pkg-day__label">Day {i}</p>
               <h3 class="pkg-day__title">{html.escape(day['title'])}</h3>
               <p class="pkg-day__meta">{html.escape(day['meta'])}</p>
-              <p>{html.escape(day['body'])}</p>
+              <div class="pkg-day__copy">
+{day_paragraphs(day['body'])}
+              </div>
             </div>
           </li>"""
         )
@@ -686,6 +722,11 @@ def render_detail(pkg: dict) -> str:
     )
     included = "\n".join(f"            <li>{html.escape(x)}</li>" for x in INCLUDED)
     excluded = "\n".join(f"            <li>{html.escape(x)}</li>" for x in NOT_INCLUDED)
+    advice = advice_sections(pkg)
+    desc = (
+        f"{title_esc}: day-by-day narrative, altitude tips, season guidance and packing notes. "
+        f"From {html.escape(pkg['price'])} — Moshi or Arusha departures."
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -693,19 +734,19 @@ def render_detail(pkg: dict) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title_esc} | Kilimanjaro Treks</title>
-  <meta name="description" content="Day-by-day {title_esc} — from {html.escape(pkg['price'])}. Route details, photos and booking from Moshi or Arusha.">
+  <meta name="description" content="{desc}">
   <meta name="keywords" content="kilimanjaro trek packages, {html.escape(pkg['route'].lower())}, climb kilimanjaro, uhuru peak, {html.escape(pkg['days'])}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kilimanjaro Treks">
   <meta property="og:title" content="{title_esc}">
-  <meta property="og:description" content="Full itinerary for the {title_esc}. From {html.escape(pkg['price'])} — view days, then book.">
+  <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="https://kilimanjarotrek.vercel.app/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title_esc}">
-  <meta name="twitter:description" content="Day-by-day Kilimanjaro itinerary with photos. From {html.escape(pkg['price'])}.">
+  <meta name="twitter:description" content="{desc}">
   <meta name="geo.region" content="TZ">
   <meta name="geo.placename" content="Mount Kilimanjaro, Moshi, Tanzania">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -833,6 +874,8 @@ def render_detail(pkg: dict) -> str:
             </ol>
           </section>
 
+{advice}
+
           <section class="pkg-detail__block pkg-detail__includes" aria-labelledby="includes-heading">
             <h2 id="includes-heading" class="visually-hidden">What’s included</h2>
             <div class="pkg-detail__include-col">
@@ -958,7 +1001,9 @@ def rewrite_listing() -> None:
 
 def main() -> None:
     PACKAGES_DIR.mkdir(exist_ok=True)
-    for pkg in PACKAGES:
+    rich_by_slug = build_rich(soft)
+    for base in PACKAGES:
+        pkg = merge_rich(base, rich_by_slug)
         out = PACKAGES_DIR / f"{pkg['slug']}.html"
         out.write_text(render_detail(pkg), encoding="utf-8")
         print(f"Wrote {out.relative_to(ROOT)}")
