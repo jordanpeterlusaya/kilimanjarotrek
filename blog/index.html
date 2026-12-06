@@ -75,10 +75,11 @@
         <div>
           <p class="script-accent">Andika</p>
           <p class="kicker">Updates</p>
-          <h2>No posts yet</h2>
+          <h2 id="blog-empty-heading">No posts yet</h2>
         </div>
-        <p>Trail stories and trek updates will appear here when they are ready. Until then, explore routes on the <a href="../kilimanjaro.html">Kilimanjaro page</a>, compare <a href="../packages.html">packages</a>, or <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>book a climb package</strong></a> — and <a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">message our agent</a> to reserve dates.</p>
+        <p id="blog-empty-lead">Trail stories and trek updates will appear here when they are ready. Until then, explore routes on the <a href="../kilimanjaro.html">Kilimanjaro page</a>, compare <a href="../packages.html">packages</a>, or <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>book a climb package</strong></a> — and <a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">message our agent</a> to reserve dates.</p>
       </div>
+      <div id="blog-list" class="blog-list-host" aria-live="polite"></div>
     </div>
   </main>
 
@@ -116,5 +117,7 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>window.KT_ADMIN_ORIGIN = "https://kilimanjarotrek-admin.vercel.app";</script>
+  <script src="../js/cms.js" defer></script>
 </body>
 </html>
