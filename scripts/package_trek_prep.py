@@ -9,14 +9,16 @@ AMS notes are factual tourism guidance, not personal medical advice.
 from __future__ import annotations
 
 
+# Story order intentionally differs from Uprise detail pages
+# (which run overview → numbered itinerary → includes → sidebar book).
 SECTION_ORDER = (
-    ("prepare", "Things to prepare for this route", "prepare-heading"),
-    ("challenges", "Challenges on this route", "challenges-heading"),
+    ("journey", "From airport road to crater rim", "journey-heading"),
+    ("challenges", "What this trail asks of you", "challenges-heading"),
     ("altitude", "Altitude sickness on this climb", "altitude-heading"),
-    ("journey", "Your full journey to Uhuru Peak", "journey-heading"),
-    ("family", "Family and group considerations", "family-heading"),
-    ("lodging", "Lodging, camps and hut notes", "lodging-heading"),
-    ("gear", "Clothes and gear checklist", "gear-heading"),
+    ("prepare", "Before you lace up in Moshi", "prepare-heading"),
+    ("family", "Travelling with family or friends", "family-heading"),
+    ("lodging", "Where you sleep each night", "lodging-heading"),
+    ("gear", "Clothes and gear that earn their space", "gear-heading"),
 )
 
 

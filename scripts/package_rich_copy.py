@@ -28,14 +28,14 @@ def build_rich(soft):
     narratives = {
         "5-days-marangu-route": {
             "overview": (
-                f"<p>The Coca-Cola trail is Kilimanjaro’s hut route: dorm-style park lodges, a clear rainforest-to-saddle line, "
-                f"and a midnight push from Kibo. This five-day plan suits travellers who want a complete "
-                f"{soft('Marangu route')} summit attempt without camping gear, and who can accept a tighter acclimatisation window.</p>"
-                f"<p>Days climb from Marangu Gate through Mandara and Horombo to Kibo, then the night ascent via Gilman’s Point "
-                f"toward {soft('Uhuru Peak')}. It rewards steady fitness and a calm “pole pole” pace more than speed. "
-                f"If your calendar is short but you still want to {soft('climb Kilimanjaro')} with a licensed Moshi crew, this is the classic hut answer.</p>"
-                f"<p>From <strong>$1,374</strong> per person — confirm park fees and group size when you enquire. "
-                f"Browse other {soft('Kilimanjaro trek packages')} if you can spare a sixth day for a Horombo rest night.</p>"
+                f"<p>On {soft('Mount Kilimanjaro')}, the Coca-Cola hut trail still offers dorm lodges, a rainforest-to-saddle line, "
+                f"and a midnight push from Kibo. This five-day plan is one of the more compact "
+                f"{soft('Kilimanjaro Climbing Packages')} for travellers who want a summit attempt without tents — and who accept a tighter acclimatisation window.</p>"
+                f"<p>{soft('Climbing Mount Kilimanjaro')} here means Mandara and Horombo nights, then Gilman’s Point toward Uhuru Peak. "
+                f"It rewards steady fitness more than speed. If your calendar is short but you still want guided "
+                f"{soft('Kilimanjaro Trekking')} with a licensed Moshi crew, this is the classic hut answer.</p>"
+                f"<p>From <strong>$1,374</strong> — a practical entry into {soft('Kilimanjaro Climbing Cost')} planning; confirm park fees and group size when you enquire. "
+                f"Add a sixth hut night if you want more buffer before summit morning.</p>"
             ),
             "days_detail": [
                 {
@@ -82,14 +82,14 @@ def build_rich(soft):
         },
         "6-days-marangu-route": {
             "overview": (
-                f"<p>Same hut lodges and eastern trail as the five-day plan — with one quieter night added at Horombo. "
-                f"That extra day is the practical difference: more time for {soft('acclimatization on Kilimanjaro')} before the "
+                f"<p>Same hut lodges on {soft('Kilimanjaro')} as the five-day plan — with one quieter night added at Horombo. "
+                f"That extra day is the practical difference for {soft('Climbing Mount Kilimanjaro')}: more settle time before the "
                 f"alpine saddle and the long night from Kibo.</p>"
-                f"<p>This {soft('6-day Marangu Route')} still sleeps indoors instead of tents, so it suits climbers who prefer "
-                f"solid beds and a familiar forest-to-moorland rhythm. Summit morning still aims for Gilman’s Point and "
-                f"{soft('Uhuru Peak')}; the buffer simply means more people arrive with energy left for the rim.</p>"
+                f"<p>This six-day hut circuit still sleeps indoors, so it suits travellers who prefer solid beds inside "
+                f"{soft('Kilimanjaro Climbing Tours')} rather than tents. Summit morning still aims for Gilman’s Point and Uhuru Peak; "
+                f"the buffer simply means more people arrive with energy left for the rim.</p>"
                 f"<p>From <strong>$1,629</strong>. Dry months (roughly January–March and June–October) are often named when people "
-                f"ask about the {soft('best time to climb Kilimanjaro')} — message our agent to match dates to your group.</p>"
+                f"ask about the {soft('Best Time to Climb Kilimanjaro')} — message our agent to match dates to your group.</p>"
             ),
             "days_detail": [
                 {
@@ -144,15 +144,14 @@ def build_rich(soft):
         },
         "6-days-machame-route": {
             "overview": (
-                f"<p>Whiskey Route character: rainforest ridges, the Shira shoulder, Lava Tower’s climb-high sleep-low day, "
-                f"then Barranco Wall and a southern-circuit finish. The {soft('Machame route')} in six days is scenic and "
-                f"demanding — built for campers who want the classic southern views without stretching to a full week-plus.</p>"
-                f"<p>You tent each night, so expect a full mountain crew and early starts. Summit night leaves Barafu for "
-                f"Stella Point and {soft('Uhuru Peak')}, then a long descent to Mweka. It suits fit hikers comfortable with "
-                f"steep days and shared trail traffic on popular stretches.</p>"
-                f"<p>From <strong>$1,551</strong>. Compare this focused week with longer southern plans among our "
-                f"{soft('Kilimanjaro camping itinerary')} options, or browse wider {soft('Kilimanjaro trek packages')} "
-                f"if you want a Karanga rest night before summit morning.</p>"
+                f"<p>Whiskey Route character on {soft('Mount Kilimanjaro')}: rainforest ridges, the Shira shoulder, Lava Tower’s climb-high sleep-low day, "
+                f"then Barranco Wall and a southern-circuit finish. The {soft('Kilimanjaro Machame Route')} in six days is scenic and "
+                f"demanding — built for campers who want classic southern views without stretching to a full week-plus.</p>"
+                f"<p>You tent each night, so expect a full mountain crew and early starts. This flavour of "
+                f"{soft('Kilimanjaro Trekking')} leaves Barafu for Stella Point and Uhuru Peak, then descends to Mweka. "
+                f"It suits fit hikers comfortable with steep days and shared trail traffic.</p>"
+                f"<p>From <strong>$1,551</strong> — a mid-range {soft('Kilimanjaro Climbing Cost')} for a camping week. "
+                f"Browse other {soft('Kilimanjaro Climbing Packages')} if you want a Karanga rest night before summit morning.</p>"
             ),
             "days_detail": [
                 {
@@ -207,14 +206,14 @@ def build_rich(soft):
         },
         "6-days-umbwe-route": {
             "overview": (
-                f"<p>Umbwe is the steep southern ridge: narrow forest, quick height gain, and less social traffic than Machame’s "
-                f"opening days. This {soft('Umbwe route')} plan is for strong, confident hikers who want a direct line and "
-                f"already know a compressed schedule means less room for a slow acclimatisation curve.</p>"
+                f"<p>Umbwe is the steep southern ridge of {soft('Kilimanjaro')}: narrow forest, quick height gain, and less social traffic than Machame’s "
+                f"opening days. This plan is for strong hikers who want a direct line of {soft('Climbing Mount Kilimanjaro')} "
+                f"and already know a compressed schedule means less room for a slow acclimatisation curve.</p>"
                 f"<p>After Umbwe Cave and Barranco you join the shared southern circuit — Wall scramble, Karanga, Barafu — "
-                f"then the same Stella Point night toward {soft('Uhuru Peak')}. Think of it as a demanding "
-                f"{soft('Kilimanjaro trek package')}, not a gentle first mountain holiday.</p>"
-                f"<p>From <strong>$1,560</strong>. If you prefer more nights before summit push, review a longer "
-                f"{soft('Kilimanjaro itinerary')} with our agent before you lock dates.</p>"
+                f"then Stella Point toward Uhuru Peak. Think of it as a demanding entry among "
+                f"{soft('Kilimanjaro Climbing Tours')}, not a gentle first mountain holiday.</p>"
+                f"<p>From <strong>$1,560</strong>. If you prefer more nights before summit push, compare quieter "
+                f"{soft('Kilimanjaro Climbing Packages')} with our agent before you lock dates.</p>"
             ),
             "days_detail": [
                 {
@@ -269,14 +268,13 @@ def build_rich(soft):
         },
         "7-days-machame-route": {
             "overview": (
-                f"<p>Seven days on Machame keeps the rainforest-to-Barranco drama of the whiskey trail, then splits "
+                f"<p>Seven days on the {soft('Kilimanjaro Machame Route')} keep the rainforest-to-Barranco drama of the whiskey trail, then split "
                 f"Karanga and Barafu so summit morning starts with a shorter approach day behind you. Among "
-                f"{soft('Kilimanjaro climb itineraries')}, this is the southern camping sweet spot for many private groups.</p>"
-                f"<p>The {soft('Machame route')} still uses Lava Tower for climb-high sleep-low, tents every night, and a "
-                f"midnight departure for Stella Point and {soft('Uhuru Peak')}. It suits hikers who want scenery and a "
-                f"sensible buffer without committing to eight or nine days.</p>"
+                f"{soft('Kilimanjaro Climbing Packages')}, this is the southern camping sweet spot for many private groups.</p>"
+                f"<p>Lava Tower still delivers climb-high sleep-low, tents every night, and a midnight departure for Stella Point "
+                f"on {soft('Mount Kilimanjaro')}. It suits hikers who want scenery and a sensible buffer without committing to eight or nine days.</p>"
                 f"<p>From <strong>$1,786</strong>. Good dry-season windows are often discussed as the "
-                f"{soft('best time to climb Kilimanjaro')} — we confirm crew, park fees, and your Moshi hotel nights when you enquire.</p>"
+                f"{soft('Best Time to Climb Kilimanjaro')} — we confirm crew, park fees, and your Moshi hotel nights when you enquire.</p>"
             ),
             "days_detail": [
                 {
@@ -340,12 +338,12 @@ def build_rich(soft):
         "7-days-lemosho-route": {
             "overview": (
                 f"<p>West-side forest, the open Shira Plateau, then the southern circuit’s Barranco–Karanga–Barafu rhythm. "
-                f"The {soft('Lemosho route')} in seven days balances quieter early trail with enough nights for solid "
-                f"{soft('acclimatization on Kilimanjaro')} before the night ascent.</p>"
-                f"<p>It suits travellers who want western scenery without the full eight-day Shira split — couples, friends, "
-                f"and small private groups booking a complete summit package from Moshi or Arusha. Summit morning still "
-                f"targets Stella Point and {soft('Uhuru Peak')}, with descent via Mweka.</p>"
-                f"<p>From <strong>$1,878</strong>. Compare this plan with other {soft('Kilimanjaro trek packages')} if you "
+                f"The {soft('Kilimanjaro Lemosho Route')} in seven days balances quieter early {soft('Kilimanjaro Trekking')} "
+                f"with enough nights for solid height practice before the night ascent.</p>"
+                f"<p>It suits travellers who want western scenery on {soft('Mount Kilimanjaro')} without the full eight-day Shira split — "
+                f"couples, friends, and small private groups booking from Moshi or Arusha. Summit morning still "
+                f"targets Stella Point and Uhuru Peak, with descent via Mweka.</p>"
+                f"<p>From <strong>$1,878</strong>. Compare this plan with other {soft('Kilimanjaro Climbing Packages')} if you "
                 f"want an extra Shira night for an even gentler profile.</p>"
             ),
             "days_detail": [
@@ -409,14 +407,13 @@ def build_rich(soft):
         },
         "8-days-lemosho-route": {
             "overview": (
-                f"<p>Eight days on Lemosho is the western itinerary many climbers choose when summit odds matter most. "
+                f"<p>Eight days on the {soft('Kilimanjaro Lemosho Route')} is the western itinerary many climbers choose when summit odds matter most. "
                 f"Separate Shira nights, a Lava Tower day, and unhurried Barranco–Karanga–Barafu stages give time for "
-                f"{soft('acclimatization on Kilimanjaro')} without rushing the mountain.</p>"
-                f"<p>This {soft('Lemosho route')} camping circuit suits first-time high-altitude trekkers who can spare the "
-                f"calendar, and experienced hikers who simply prefer a spacious {soft('Kilimanjaro itinerary')}. "
-                f"Summit night still leaves Barafu for Stella Point and Uhuru Peak before the Mweka descent.</p>"
-                f"<p>From <strong>$2,120</strong>. When you are ready to {soft('book a Kilimanjaro climb')}, message our agent "
-                f"with preferred months — dry seasons remain the usual answer for clear trail days.</p>"
+                f"{soft('Climbing Mount Kilimanjaro')} without rushing height gain.</p>"
+                f"<p>This camping circuit suits first-time high-altitude trekkers who can spare the calendar, and hikers who prefer "
+                f"spacious {soft('Kilimanjaro Climbing Tours')}. Summit night still leaves Barafu for Stella Point and Uhuru Peak before the Mweka descent.</p>"
+                f"<p>From <strong>$2,120</strong> — a fuller {soft('Kilimanjaro Climbing Cost')} for the gentler western profile. "
+                f"Message our agent with preferred months; dry seasons remain the usual answer for clear trail days.</p>"
             ),
             "days_detail": [
                 {
@@ -487,13 +484,13 @@ def build_rich(soft):
         },
         "7-days-rongai-route": {
             "overview": (
-                f"<p>Approach from the Kenya-border north: drier air, open moorland, and fewer early-day crowds than the "
-                f"southern gates. The {soft('Rongai route')} suits climbers who want a quieter trail character and a "
+                f"<p>Approach {soft('Kilimanjaro')} from the Kenya-border north: drier air, open moorland, and fewer early-day crowds than the "
+                f"southern gates. Rongai suits travellers who want quieter {soft('Kilimanjaro Trekking')} and a "
                 f"Gilman’s Point summit line rather than the Stella Point southern approach.</p>"
                 f"<p>Seven days give room for Mawenzi Tarn views and a measured saddle crossing to Kibo before the night "
-                f"push to {soft('Uhuru Peak')}. Descent finishes on the Marangu side — a different mountain story from "
-                f"Machame or Lemosho, and a strong alternative among {soft('Kilimanjaro route')} choices.</p>"
-                f"<p>From <strong>$1,867</strong>. Ask about the {soft('best time to climb Kilimanjaro')} for northern-flank "
+                f"push to Uhuru Peak. Descent finishes on the Marangu side — a different mountain story from "
+                f"the {soft('Kilimanjaro Machame Route')} or Lemosho, and a strong alternative among climbing tours.</p>"
+                f"<p>From <strong>$1,867</strong>. Ask about the {soft('Best Time to Climb Kilimanjaro')} for northern-flank "
                 f"weather; we match private dates from Moshi once you pick your window.</p>"
             ),
             "days_detail": [
@@ -557,14 +554,14 @@ def build_rich(soft):
         },
         "2-days-marangu-hike": {
             "overview": (
-                f"<p>Not every visit needs a full summit attempt. This short {soft('Marangu hike')} overnight at Mandara Hut "
-                f"is for travellers who want rainforest walking, hut lodging, and clear mountain views without committing "
-                f"to five or more high-altitude nights.</p>"
+                f"<p>Not every visit to {soft('Kilimanjaro')} needs a full summit attempt. This short Marangu overnight at Mandara Hut "
+                f"is for travellers who want rainforest walking, hut lodging, and clear views of {soft('Mount Kilimanjaro')} "
+                f"without committing to five or more high-altitude nights.</p>"
                 f"<p>Day one climbs from Marangu Gate through montane forest; day two rises toward moorland viewpoints "
-                f"before descending for certificates. It is a gentle introduction to a {soft('Mount Kilimanjaro trek')} "
+                f"before descending for certificates. It is a gentle introduction to {soft('Kilimanjaro Trekking')} "
                 f"rhythm — licensed guides, park fees handled, Moshi transfers included in the from-price.</p>"
-                f"<p>From <strong>$480</strong>. Treat it as a {soft('Kilimanjaro day hike')} with one mountain night, or use "
-                f"it to test gear before booking longer {soft('Kilimanjaro trek packages')} toward Uhuru Peak.</p>"
+                f"<p>From <strong>$480</strong> — a light {soft('Kilimanjaro Climbing Cost')} for one mountain night. "
+                f"Use it to test gear before booking longer {soft('Kilimanjaro Climbing Packages')} toward Uhuru Peak.</p>"
             ),
             "days_detail": [
                 {
@@ -587,14 +584,14 @@ def build_rich(soft):
         },
         "9-days-northern-circuit": {
             "overview": (
-                f"<p>Nine days is the long northern loop: western forest start, Shira Plateau, then quiet camps around the "
-                f"north side before School Hut. The {soft('Northern Circuit')} is for travellers who can give the mountain "
+                f"<p>Nine days is the long northern loop on {soft('Mount Kilimanjaro')}: western forest start, Shira Plateau, then quiet camps around the "
+                f"north side before School Hut. This circuit is for travellers who can give {soft('Kilimanjaro')} "
                 f"real time — the fullest profile for gradual height gain and wide crater views.</p>"
-                f"<p>Fewer crowded early days, more nights for {soft('acclimatization on Kilimanjaro')}, and a summit push "
-                f"aimed at {soft('Uhuru Peak')} after a long approach. It suits private groups and first-time high camps "
-                f"who prefer odds and scenery over a compressed week.</p>"
-                f"<p>From <strong>$2,900</strong>. If your calendar allows this complete {soft('Kilimanjaro itinerary')}, "
-                f"message our agent to reserve Moshi hotels and crew for your dates.</p>"
+                f"<p>Fewer crowded early days, more nights for {soft('Climbing Mount Kilimanjaro')} with patience, and a summit push "
+                f"aimed at Uhuru Peak after a long approach. It suits private groups who prefer odds and scenery over a compressed week among "
+                f"{soft('Kilimanjaro Climbing Tours')}.</p>"
+                f"<p>From <strong>$2,900</strong>. If your calendar allows this complete plan among "
+                f"{soft('Kilimanjaro Climbing Packages')}, message our agent to reserve Moshi hotels and crew for your dates.</p>"
             ),
             "days_detail": [
                 {

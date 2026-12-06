@@ -682,9 +682,12 @@ def day_paragraphs(body) -> str:
     return "\n".join(f"              <p>{html.escape(p)}</p>" for p in parts)
 
 
-def advice_sections(pkg: dict) -> str:
+def advice_sections(pkg: dict, keys: tuple[str, ...] | None = None) -> str:
+    wanted = set(keys) if keys is not None else None
     blocks = []
     for key, title, hid in SECTION_ORDER:
+        if wanted is not None and key not in wanted:
+            continue
         blocks.append(
             f"""          <section class="pkg-detail__block" aria-labelledby="{hid}">
             <h2 id="{hid}">{html.escape(title)}</h2>
@@ -703,17 +706,13 @@ def render_detail(pkg: dict) -> str:
     canonical = f"https://kilimanjarotrek.vercel.app/packages/{slug}"
     days_html = []
     for i, day in enumerate(pkg["days_detail"], 1):
-        num = f"{i:02d}"
         days_html.append(
-            f"""          <li class="pkg-day">
-            <div class="pkg-day__badge" aria-hidden="true">{num}</div>
-            <div class="pkg-day__body">
-              <p class="pkg-day__label">Day {i}</p>
-              <h3 class="pkg-day__title">{html.escape(day['title'])}</h3>
-              <p class="pkg-day__meta">{html.escape(day['meta'])}</p>
-              <div class="pkg-day__copy">
+            f"""          <li class="pkg-chapter">
+            <p class="pkg-chapter__kicker">Night {i} on the mountain</p>
+            <h3 class="pkg-chapter__title">{html.escape(day['title'])}</h3>
+            <p class="pkg-chapter__meta">{html.escape(day['meta'])}</p>
+            <div class="pkg-chapter__copy">
 {day_paragraphs(day['body'])}
-              </div>
             </div>
           </li>"""
         )
@@ -723,7 +722,8 @@ def render_detail(pkg: dict) -> str:
     )
     included = "\n".join(f"            <li>{html.escape(x)}</li>" for x in INCLUDED)
     excluded = "\n".join(f"            <li>{html.escape(x)}</li>" for x in NOT_INCLUDED)
-    advice = advice_sections(pkg)
+    story_first = advice_sections(pkg, ("journey", "challenges", "altitude"))
+    story_later = advice_sections(pkg, ("prepare", "family", "lodging", "gear"))
     desc = (
         f"{title_esc}: altitude sickness guidance, prep, challenges, airport-to-summit journey, "
         f"family notes, lodging and gear. From {html.escape(pkg['price'])} — Moshi or Arusha departures."
@@ -843,42 +843,44 @@ def render_detail(pkg: dict) -> str:
     <article class="section pkg-detail">
       <div class="container pkg-detail__layout">
         <div class="pkg-detail__main">
-          <figure class="pkg-detail__hero-shot">
-            {picture(pkg['image'], title, sizes="(max-width: 899px) 100vw, 70vw")}
-          </figure>
-
           <header class="pkg-detail__intro">
-            <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+            <p class="pkg-detail__eyebrow">Private departure · Moshi &amp; Arusha</p>
             <h2 class="pkg-detail__title">{title_esc}</h2>
-            <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
-            <ul class="pkg-detail__facts" aria-label="Package facts">
-              <li><span class="pkg-detail__fact-label">Days</span> <strong>{html.escape(pkg['days'])}</strong></li>
-              <li><span class="pkg-detail__fact-label">Route</span> <strong>{html.escape(pkg['route'])}</strong></li>
-              <li><span class="pkg-detail__fact-label">From</span> <strong>{html.escape(pkg['price'])}</strong></li>
-              <li><span class="pkg-detail__fact-label">Dates</span> <strong>Any date</strong></li>
-              <li><span class="pkg-detail__fact-label">Group</span> <strong>1 – 6+ people</strong></li>
-              <li><span class="pkg-detail__fact-label">Type</span> <strong>Private</strong></li>
-            </ul>
+            <p class="pkg-detail__lede">A day-by-day mountain story with prep, altitude notes and a Book Now only when you are ready at the end.</p>
+            <dl class="pkg-detail__facts" aria-label="Package facts">
+              <div><dt>Days on trail</dt><dd>{html.escape(pkg['days'])}</dd></div>
+              <div><dt>Route line</dt><dd>{html.escape(pkg['route'])}</dd></div>
+              <div><dt>From price</dt><dd>{html.escape(pkg['price'])}</dd></div>
+            </dl>
           </header>
 
           <section class="pkg-detail__block" aria-labelledby="overview-heading">
-            <h2 id="overview-heading">Tour overview</h2>
+            <h2 id="overview-heading">How this climb reads</h2>
             <div class="prose">
               {pkg['overview']}
             </div>
           </section>
 
+{story_first}
+
+          <section class="pkg-detail__block" aria-labelledby="photos-heading">
+            <h2 id="photos-heading">Light on the trail</h2>
+            <div class="pkg-detail__gallery">
+{gallery}
+            </div>
+          </section>
+
           <section class="pkg-detail__block" aria-labelledby="itinerary-heading">
-            <h2 id="itinerary-heading">Full itinerary</h2>
-            <ol class="pkg-days">
+            <h2 id="itinerary-heading">Nights that build the summit</h2>
+            <ol class="pkg-chapters">
 {chr(10).join(days_html)}
             </ol>
           </section>
 
-{advice}
+{story_later}
 
           <section class="pkg-detail__block pkg-detail__includes" aria-labelledby="includes-heading">
-            <h2 id="includes-heading" class="visually-hidden">What’s included</h2>
+            <h2 id="includes-heading">What travels with the booking</h2>
             <div class="pkg-detail__include-col">
               <h3>Included</h3>
               <ul>
@@ -890,13 +892,6 @@ def render_detail(pkg: dict) -> str:
               <ul>
 {excluded}
               </ul>
-            </div>
-          </section>
-
-          <section class="pkg-detail__block" aria-labelledby="photos-heading">
-            <h2 id="photos-heading">Trail photos</h2>
-            <div class="pkg-detail__gallery">
-{gallery}
             </div>
           </section>
 
