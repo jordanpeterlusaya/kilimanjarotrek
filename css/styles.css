@@ -3033,6 +3033,22 @@ a.soft-link.btn--book:hover strong {
   margin-bottom: 0;
 }
 
+.pkg-detail__block .prose .pkg-checklist {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--color-muted);
+  max-width: 65ch;
+  line-height: 1.55;
+}
+
+.pkg-detail__block .prose .pkg-checklist li {
+  margin-bottom: 0.4rem;
+}
+
+.pkg-detail__block .prose .pkg-checklist li:last-child {
+  margin-bottom: 0;
+}
+
 .pkg-day__copy {
   display: grid;
   gap: 0.7rem;
