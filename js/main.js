@@ -145,8 +145,6 @@
     el.classList.add("is-ready");
   }
 
-  var isHome = document.body.classList.contains("home");
-
   /* Hero / above-fold headlines animate immediately */
   document.querySelectorAll('.hero [data-anim="words"], .invite [data-anim="words"]').forEach(function (el) {
     var delay = parseInt(el.getAttribute("data-anim-delay") || "0", 10);
@@ -158,6 +156,9 @@
   if ("IntersectionObserver" in window) {
     var revealNodes = document.querySelectorAll(".reveal");
     if (revealNodes.length) {
+      /* threshold must stay at 0: tall blocks (e.g. full package pages) can never
+         meet a fractional threshold when height * threshold > viewport height,
+         which left content stuck at opacity:0 / blank under the hero. */
       var revealIo = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
@@ -167,7 +168,7 @@
             revealIo.unobserve(entry.target);
           });
         },
-        { threshold: isHome ? 0.08 : 0.12, rootMargin: "0px 0px -6% 0px" }
+        { threshold: 0, rootMargin: "0px 0px -6% 0px" }
       );
       revealNodes.forEach(function (node) {
         revealIo.observe(node);

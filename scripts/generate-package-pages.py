@@ -841,7 +841,7 @@ def render_detail(pkg: dict) -> str:
   <main id="main">
     <article class="section pkg-detail">
       <div class="container pkg-detail__layout">
-        <div class="pkg-detail__main reveal">
+        <div class="pkg-detail__main">
           <figure class="pkg-detail__hero-shot">
             {picture(pkg['image'], title, sizes="(max-width: 899px) 100vw, 70vw")}
           </figure>
