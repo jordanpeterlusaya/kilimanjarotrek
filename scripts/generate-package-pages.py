@@ -1032,7 +1032,7 @@ def main() -> None:
     for base in PACKAGES:
         slug = base["slug"]
         uprise = package_url(slug)
-        soft_fn = make_soft(uprise)
+        soft_fn = make_soft(uprise, package_slug=slug)
         rich_by_slug = build_rich(soft_fn)
         pkg = merge_rich(base, rich_by_slug)
         pkg["uprise_url"] = uprise
