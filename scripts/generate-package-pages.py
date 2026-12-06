@@ -725,8 +725,8 @@ def render_detail(pkg: dict) -> str:
     excluded = "\n".join(f"            <li>{html.escape(x)}</li>" for x in NOT_INCLUDED)
     advice = advice_sections(pkg)
     desc = (
-        f"{title_esc}: prep, challenges, airport-to-summit journey, family notes, lodging and gear. "
-        f"From {html.escape(pkg['price'])} — Moshi or Arusha departures."
+        f"{title_esc}: altitude sickness guidance, prep, challenges, airport-to-summit journey, "
+        f"family notes, lodging and gear. From {html.escape(pkg['price'])} — Moshi or Arusha departures."
     )
 
     return f"""<!DOCTYPE html>

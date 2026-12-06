@@ -1,8 +1,9 @@
 """Route-specific prep sections for package detail pages.
 
-Six advisory blocks per package (original English tourism copy):
-prepare, challenges, journey, family, lodging, gear.
+Seven advisory blocks per package (original English tourism copy):
+prepare, challenges, altitude (AMS), journey, family, lodging, gear.
 Facts follow widely published Kilimanjaro / TANAPA geometry only.
+AMS notes are factual tourism guidance, not personal medical advice.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 SECTION_ORDER = (
     ("prepare", "Things to prepare for this route", "prepare-heading"),
     ("challenges", "Challenges on this route", "challenges-heading"),
+    ("altitude", "Altitude sickness on this climb", "altitude-heading"),
     ("journey", "Your full journey to Uhuru Peak", "journey-heading"),
     ("family", "Family and group considerations", "family-heading"),
     ("lodging", "Lodging, camps and hut notes", "lodging-heading"),
@@ -39,6 +41,15 @@ def build_prep(soft):
                 f"<p>Five mountain days leave little buffer if altitude hits hard above Horombo. The saddle day into Kibo is dry, bright and windy, then summit night adds steep scree, cold and fatigue on the "
                 f"{soft('Marangu route')} line via Gilman’s Point to {soft('Uhuru Peak')}.</p>"
                 f"<p>Hut dorms mean shared sleeping space and earlier nights. The day-five descent is long on tired knees — poles and short steps matter as much as the midnight push.</p>"
+            ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> Acute mountain sickness (AMS) can appear once you sleep above roughly 2,500–3,000 m. Common early signs include headache, nausea or vomiting, unusual fatigue, dizziness, loss of appetite and restless sleep. "
+                f"Severe warning signs — confusion, inability to walk a straight line, extreme breathlessness at rest, or a wet cough with frothy sputum — can point toward high-altitude cerebral or pulmonary edema and need immediate action.</p>"
+                f"<p><strong>Prevention.</strong> Walk <em>pole pole</em>, drink steadily, eat even when appetite dips, and rest at Horombo without racing the hut schedule. Fitness helps stamina; it does not immunise you against AMS. Ask your own doctor before travel about preventive medication such as acetazolamide — guides cannot prescribe for you. "
+                f"Pulse-oximeter checks on this {soft('Marangu route')} package are monitoring tools, not a guarantee.</p>"
+                f"<p><strong>When to descend.</strong> Tell your guide at the first persistent headache or nausea. Mild AMS may improve with rest, fluids and a slower pace; worsening symptoms, neurological changes or breathing distress mean turn around and go down — often toward Horombo or Marangu Gate — even if {soft('Uhuru Peak')} is close. Summit photographs never outrank safe descent.</p>"
+                f"<p><strong>On this five-day plan.</strong> There is no dedicated Horombo rest night, so height gain to Kibo is compressed. Many climbers who want more buffer "
+                f"{soft('compare Kilimanjaro trek packages')} with six hut days before committing to this shorter summit attempt.</p>"
             ),
             "journey": (
                 f"<p>Most travellers from Europe and other international hubs fly into Kilimanjaro International Airport (JRO) near Kilimanjaro’s southern flank. "
@@ -84,6 +95,16 @@ def build_prep(soft):
                 f"<p>Appetite often dips above 3,700 m — eating and drinking on purpose is part of completing the "
                 f"{soft('6-day Marangu Route')} to {soft('Uhuru Peak')}.</p>"
             ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> AMS often shows as headache plus nausea, light-headedness, poor sleep or sudden loss of appetite after Horombo or on the saddle toward Kibo. "
+                f"Treat new confusion, ataxia (wobbly walking), severe breathlessness at rest or a productive frothy cough as emergencies — those patterns can signal HACE or HAPE.</p>"
+                f"<p><strong>Prevention.</strong> Use the Horombo rest day for a short “climb high, sleep low” stroll, then return to the hut — not a forced march. Keep hydrated, salt food lightly if you sweat, and maintain "
+                f"{soft('acclimatization on Kilimanjaro')} habits every afternoon. Discuss any altitude drugs with your clinician before you fly; never share leftover tablets on the trail.</p>"
+                f"<p><strong>When to descend.</strong> Report symptoms early. Guides may hold you at Horombo, skip the summit push, or evacuate down the hut trail if signs worsen. Agree before the climb that turning back is success when health requires it — reaching "
+                f"{soft('Uhuru Peak')} is optional; descending safely is not.</p>"
+                f"<p><strong>On this six-day hut plan.</strong> The extra Horombo night is the main AMS buffer versus five days. Still respect midnight cold and scree stress on the "
+                f"{soft('6-day Marangu Route')} — rest days reduce risk; they do not erase it.</p>"
+            ),
             "journey": (
                 f"<p>Fly internationally into JRO whenever possible; DAR is a backup with onward flight or road time. Meet your transfer, settle in Moshi, and complete briefing and gear hire the day before the gate.</p>"
                 f"<p>Drive to Marangu Gate, climb Mandara → Horombo (two nights with an acclimatisation walk), continue to Kibo, then the night push via Gilman’s to "
@@ -124,6 +145,16 @@ def build_prep(soft):
             "challenges": (
                 f"<p>Six days compress the southern circuit: Lava Tower acclimatisation helps, yet Karanga and Barafu often share a long push before summit night. Barranco Wall is a scramble with exposure — hands on rock, not technical climbing, but focus is required.</p>"
                 f"<p>Summit night from Barafu to Stella Point and {soft('Uhuru Peak')} is cold and steep; the same day continues down to Mweka Camp. Muddy forest on entry and exit can soak boots if shells stay in the bag.</p>"
+            ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> Watch for headache, nausea, unusual tiredness, dizziness or appetite loss after Shira or Barranco nights — classic AMS patterns on the southern circuit. "
+                f"Worsening balance, confusion, resting breathlessness or a wet cough require urgent descent planning for possible HACE or HAPE.</p>"
+                f"<p><strong>Prevention.</strong> Honour the Lava Tower “climb high, sleep low” day even when legs feel strong. Sip water hourly, keep eating, and sleep when the mess tent closes. "
+                f"Review {soft('acclimatization on Kilimanjaro')} pacing before this camping week, and ask your doctor — not WhatsApp strangers — about preventive medication.</p>"
+                f"<p><strong>When to descend.</strong> Speak up early; guides may drop you to a lower camp on the Mweka or southern line rather than push Barafu or the midnight start. "
+                f"Refusing {soft('Uhuru Peak')} because AMS is escalating is the correct call.</p>"
+                f"<p><strong>On this six-day Machame plan.</strong> Combining Karanga and Barafu shortens recovery before summit night. Climbers who want more buffer often "
+                f"{soft('compare Kilimanjaro trek packages')} on the seven-day Machame cousin.</p>"
             ),
             "journey": (
                 f"<p>Arrive from Europe or other hubs into JRO (preferred) or via DAR with a connection. Transfer to Moshi for briefing, then drive through Machame village to Machame Gate for registration.</p>"
@@ -166,6 +197,16 @@ def build_prep(soft):
                 f"<p>Six days leave limited recovery if the first two days empty your legs. Turnaround discipline with guides matters as much as fitness on the way to "
                 f"{soft('Uhuru Peak')}.</p>"
             ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> AMS still presents as headache, nausea, fatigue, dizziness or insomnia once camps climb past roughly 3,000 m — even for strong hikers. "
+                f"Neurological changes, inability to walk heel-to-toe, resting dyspnea or pink frothy sputum are red flags for HACE/HAPE and demand immediate descent.</p>"
+                f"<p><strong>Prevention.</strong> Do not treat steep fitness as altitude immunity. Keep a slow ridge pace, hydrate, and rest fully at Barranco before the Wall. "
+                f"Share prior altitude history when you {soft('book a Kilimanjaro climb')} so the crew can plan honest check-ins.</p>"
+                f"<p><strong>When to descend.</strong> On Umbwe, going down may mean reversing toward lower camps or exiting via the southern/Mweka system once you join that circuit. "
+                f"Agree in Moshi that guides can cancel the summit push without argument if AMS escalates.</p>"
+                f"<p><strong>On this six-day Umbwe plan.</strong> The direct start gives less gentle staging than Machame or Lemosho. First-time high-altitude travellers usually do better choosing a longer "
+                f"{soft('Kilimanjaro trek package')} with more nights before Barafu.</p>"
+            ),
             "journey": (
                 f"<p>International arrivals usually land at JRO; DAR remains a secondary gateway with onward travel to Moshi. After hotel rest and briefing, transfer to Umbwe Gate for registration.</p>"
                 f"<p>Climb Umbwe Cave Camp → Barranco → Karanga → Barafu, summit via Stella Point to "
@@ -206,6 +247,16 @@ def build_prep(soft):
                 f"{soft('Uhuru Peak')} or the long Mweka descent.</p>"
                 f"<p>Ask about the {soft('best time to climb Kilimanjaro')} for southern-slope storms versus clearer dry-season windows matching your flights.</p>"
             ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> Expect AMS screening after Shira and Barranco: headache, nausea, dizziness, heavy fatigue or lost appetite are the usual early cluster. "
+                f"Confusion, ataxia, severe resting breathlessness or a wet cough can mark HACE or HAPE — medical emergencies that override itinerary pride.</p>"
+                f"<p><strong>Prevention.</strong> Split Karanga and Barafu so sleep comes before the midnight push. Keep {soft('acclimatization on Kilimanjaro')} habits — fluids, food, early nights — and walk "
+                f"<em>pole pole</em> on the Lava Tower day. Personal altitude medication belongs in a pre-trip doctor conversation, not trail improvisation.</p>"
+                f"<p><strong>When to descend.</strong> Tell the lead guide at the first stubborn symptom. Teams may hold a lower camp, skip summit night, or evacuate toward Mweka Gate. "
+                f"Turning back from Barafu still ends a serious {soft('Machame route')} trek safely.</p>"
+                f"<p><strong>On this seven-day Machame plan.</strong> Extra staging versus six days is the AMS advantage. Use it — do not “make up time” on rest afternoons before "
+                f"{soft('Uhuru Peak')}.</p>"
+            ),
             "journey": (
                 f"<p>Fly into JRO from European or other international hubs when you can; use DAR only with a clear onward plan to northern Tanzania. Moshi briefing precedes the Machame Gate drive.</p>"
                 f"<p>Camp Machame → Shira → Barranco via Lava Tower → Karanga → Barafu as separate nights, then summit via Stella Point to "
@@ -245,6 +296,16 @@ def build_prep(soft):
                 f"<p>Western access means more vehicle time before boots hit trail. Mti Mkubwa to Shira can be a long scenic day; later you share southern circuit challenges — Wall, alpine desert, summit night to "
                 f"{soft('Uhuru Peak')} via Stella Point.</p>"
                 f"<p>Wildlife awareness applies in lower forest; walk with the group and follow guide instructions at dusk and dawn.</p>"
+            ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> AMS commonly appears as headache with nausea, unusual fatigue, dizziness, poor sleep or appetite loss once you camp on Shira or after the Lava Tower day. "
+                f"Severe signs — mental confusion, inability to walk straight, gasping at rest, or frothy cough — can indicate HACE or HAPE and require immediate descent.</p>"
+                f"<p><strong>Prevention.</strong> Treat the western approach as gradual height practice: slow forest and plateau days, deliberate hydration, and full rest after Lava Tower’s climb-high profile. "
+                f"Study {soft('acclimatization on Kilimanjaro')} routines before this {soft('Lemosho route')} week, and speak with your clinician about prevention drugs if appropriate.</p>"
+                f"<p><strong>When to descend.</strong> Flag symptoms early so guides can hold Barranco/Karanga, cancel the Barafu midnight start, or move you toward Mweka Gate. "
+                f"Skipping {soft('Uhuru Peak')} to protect your health is part of a successful trek.</p>"
+                f"<p><strong>On this seven-day Lemosho plan.</strong> Western quiet trails help, but one fewer Shira night than the eight-day version means less buffer. Travellers wanting maximum staging often "
+                f"{soft('compare Kilimanjaro trek packages')} on the longer Lemosho itinerary.</p>"
             ),
             "journey": (
                 f"<p>International flights into JRO serve Moshi best; DAR travellers connect by air or accept a long transfer. After Moshi briefing, drive to Londorossi Gate, then short 4WD toward the Lemosho start.</p>"
@@ -287,6 +348,16 @@ def build_prep(soft):
                 f"<p>Weather variety across forest, plateau and alpine desert means packing for three climates in one "
                 f"{soft('Kilimanjaro itinerary')}.</p>"
             ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> Track headache, nausea, dizziness, insomnia and appetite drop across Shira 1 and Shira 2 — early AMS often shows on the plateau before Barranco. "
+                f"Any confusion, stumbling gait, resting breathlessness or wet cough is an emergency signal for possible HACE/HAPE.</p>"
+                f"<p><strong>Prevention.</strong> Use both Shira nights as true recovery, not sightseeing marathons. Keep fluids and calories up, walk slowly to Lava Tower, and sleep lower at Barranco afterward — classic "
+                f"{soft('acclimatization on Kilimanjaro')} geometry. Confirm personal meds with your doctor before you {soft('book a Kilimanjaro climb')}.</p>"
+                f"<p><strong>When to descend.</strong> Mild AMS may settle with rest and a slower day; progressive symptoms mean abandon the summit plan and move down the southern/Mweka line under guide direction. "
+                f"Do not hide symptoms to “keep the group happy.”</p>"
+                f"<p><strong>On this eight-day Lemosho plan.</strong> Split Shira nights plus Barranco–Karanga–Barafu spacing give one of the stronger AMS profiles among camping "
+                f"{soft('Kilimanjaro itinerary')} options — still respect summit-night cold and fatigue.</p>"
+            ),
             "journey": (
                 f"<p>Fly into JRO from Europe or intercontinental hubs; DAR is secondary. Moshi rest and briefing precede the Londorossi Gate transfer and Lemosho Glades start.</p>"
                 f"<p>Progress Mti Mkubwa → Shira 1 → Shira 2 → Barranco (Lava Tower) → Karanga → Barafu → "
@@ -327,6 +398,16 @@ def build_prep(soft):
                 f"{soft('Uhuru Peak')}.</p>"
                 f"<p>Descent finishes the Marangu hut/camp trail to Marangu Gate — a long final day on tired legs after the northern approach.</p>"
             ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> AMS signs — headache, nausea, fatigue, dizziness, poor sleep, lost appetite — often appear around Second Cave, Kikelewa or Mawenzi Tarn as northern camps rise. "
+                f"Severe neurological or breathing changes can signal HACE or HAPE and require immediate downward movement.</p>"
+                f"<p><strong>Prevention.</strong> Keep a patient moorland pace even when the trail feels gentle. Hydrate in the drier northern air, eat through appetite dips, and rest fully before the Kibo saddle. "
+                f"Ask your doctor about prevention medication before travel, and treat daily pulse checks as early warning — not proof you are fine.</p>"
+                f"<p><strong>When to descend.</strong> Tell guides promptly. Evacuation may reverse toward lower northern camps or continue down the Marangu-side trail toward Horombo and the gate. "
+                f"Skipping the Gilman’s push to {soft('Uhuru Peak')} is mandatory if AMS worsens.</p>"
+                f"<p><strong>On this seven-day Rongai plan.</strong> Quieter trails do not mean thinner altitude risk. The high Mawenzi–Kibo saddle still demands the same honesty as southern routes when you choose this "
+                f"{soft('Rongai route')} among other {soft('Kilimanjaro route')} options.</p>"
+            ),
             "journey": (
                 f"<p>International arrivals prefer JRO; DAR travellers connect onward to Moshi. After briefing, transfer north for Rongai Gate registration and the walk to Simba Camp.</p>"
                 f"<p>Continue Second Cave → Kikelewa → Mawenzi Tarn → Kibo Camp, summit via Gilman’s to "
@@ -365,6 +446,16 @@ def build_prep(soft):
             "challenges": (
                 f"<p>Day two’s rise toward Horombo viewpoints and the return to Marangu Gate can total a long walking day. Forest humidity, muddy sections and hut dorm noise are the main frictions — not extreme altitude of Uhuru Peak.</p>"
                 f"<p>Do not treat the hike as training that replaces medical advice for a later summit; it only samples lower mountain rhythm.</p>"
+            ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> Mandara Hut sits near ~2,700 m — mild AMS can still appear as headache, nausea, unusual tiredness or poor sleep even on this short "
+                f"{soft('Marangu hike')}. Extreme HACE/HAPE is uncommon at this height on a two-day sampler, but any severe confusion or resting breathlessness still warrants immediate descent and medical care.</p>"
+                f"<p><strong>Prevention.</strong> Walk slowly from Marangu Gate, drink regularly, and avoid racing fit friends on day two’s viewpoint rise. This overnight is not a substitute for "
+                f"{soft('acclimatization on Kilimanjaro')} on a full summit itinerary.</p>"
+                f"<p><strong>When to descend.</strong> If headache or nausea worsens at Mandara, turn around toward Marangu Gate with your guide rather than pushing higher viewpoints. "
+                f"Short treks should end early when bodies protest.</p>"
+                f"<p><strong>On this two-day plan.</strong> You will not sleep at Kibo or attempt {soft('Uhuru Peak')}. Use the hike to learn your own early altitude signals before booking longer "
+                f"{soft('Kilimanjaro trek packages')}.</p>"
             ),
             "journey": (
                 f"<p>Fly into JRO from Europe or other hubs (DAR as alternate), transfer to Moshi, brief with your crew, then drive to Marangu Gate for registration.</p>"
@@ -406,6 +497,15 @@ def build_prep(soft):
                 f"<p>Duration itself is the test: nine days of packing discipline, remote northern camps and a very long summit-plus-descent day from School Hut toward "
                 f"{soft('Uhuru Peak')}. Extra acclimatisation improves odds; it does not shrink cold or distance.</p>"
                 f"<p>Forest moisture, plateau wind and alpine exposure all appear across the loop — waterproof discipline and sleep routine matter daily.</p>"
+            ),
+            "altitude": (
+                f"<p><strong>Symptoms.</strong> Across nine nights, AMS may appear gradually: headache, nausea, dizziness, fatigue, insomnia or appetite loss at Shira, Moir or Third Cave. "
+                f"Late-circuit climbers sometimes ignore early signs — do not. Confusion, ataxia, resting breathlessness or frothy cough can mean HACE/HAPE and need immediate descent.</p>"
+                f"<p><strong>Prevention.</strong> The {soft('Northern Circuit')} exists largely for gradual height gain — keep days easy, hydrate in dry alpine air, and protect sleep before School Hut. "
+                f"Extra nights improve odds for {soft('acclimatization on Kilimanjaro')}; they never remove summit-night risk. Discuss prevention medication with your own doctor before departure.</p>"
+                f"<p><strong>When to descend.</strong> Remote northern camps make honesty critical: report symptoms early so guides can reverse or cut toward lower exits rather than push School Hut. "
+                f"A long circuit still ends the right way when you abandon {soft('Uhuru Peak')} for safety.</p>"
+                f"<p><strong>On this nine-day plan.</strong> This is among the strongest AMS profiles of common {soft('Kilimanjaro itinerary')} choices. Use the buffer — do not invent extra mileage that undoes the staging.</p>"
             ),
             "journey": (
                 f"<p>Arrive internationally at JRO (DAR secondary), transfer to Moshi for rest and briefing, then drive to Londorossi Gate and the Lemosho/western start.</p>"
