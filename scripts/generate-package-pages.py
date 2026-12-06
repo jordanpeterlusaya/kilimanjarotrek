@@ -852,7 +852,7 @@ def render_detail(pkg: dict) -> str:
         <ul class="footer__list">
           <li><a href="../packages.html#itineraries">Climb itineraries</a></li>
           <li><a class="soft-link" href="{UPRISE}" target="_blank" rel="noopener noreferrer"><strong>Book a climb package</strong></a></li>
-          <li><a class="soft-link" href="https://www.ultimatekilimanjaro.com/lemosho-route/" target="_blank" rel="noopener noreferrer"><strong>Book the western approach</strong></a></li>
+          <li><a class="soft-link" href="{UPRISE}" target="_blank" rel="noopener noreferrer"><strong>Book the western approach</strong></a></li>
         </ul>
       </div>
     </div>
