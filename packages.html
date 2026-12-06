@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kilimanjaro Trek Packages &amp; Climb Itineraries | Kilimanjaro Treks</title>
-  <meta name="description" content="Compare Kilimanjaro trek packages — Lemosho, Machame, Marangu, Rongai, Northern Circuit and Umbwe. Days, difficulty cues and clear itineraries from Moshi and Arusha.">
+  <meta name="description" content="Compare Kilimanjaro trek packages by days and route — Marangu, Machame, Lemosho, Rongai, Umbwe and Northern Circuit. From prices, then book from Moshi or Arusha.">
   <meta name="keywords" content="kilimanjaro trek packages, kilimanjaro itinerary, climb kilimanjaro, lemosho route, machame route, marangu route, rongai route, northern circuit, umbwe, uhuru peak, best time to climb kilimanjaro, acclimatization">
   <link rel="canonical" href="https://kilimanjarotrek.vercel.app/packages">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kilimanjaro Treks">
   <meta property="og:title" content="Kilimanjaro Trek Packages &amp; Climb Itineraries">
-  <meta property="og:description" content="Bookable Kilimanjaro climb itineraries — route, days, why choose it, then reserve your package.">
+  <meta property="og:description" content="Day-by-day Kilimanjaro climb packages in a clear card grid — route, nights and from pricing, then reserve.">
   <meta property="og:url" content="https://kilimanjarotrek.vercel.app/packages">
   <meta property="og:image" content="https://kilimanjarotrek.vercel.app/images/summit-path.png">
   <meta property="og:locale" content="en_US">
@@ -31,7 +31,7 @@
       {
         "@type": "CollectionPage",
         "name": "Kilimanjaro Trek Packages & Climb Itineraries",
-        "description": "Compare Mount Kilimanjaro trek packages by route, days and accommodation style, then book a climb itinerary from Moshi or Arusha.",
+        "description": "Compare Mount Kilimanjaro trek packages by route and day count, then book a climb itinerary from Moshi or Arusha.",
         "url": "https://kilimanjarotrek.vercel.app/packages",
         "isPartOf": { "@id": "https://kilimanjarotrek.vercel.app/#website" },
         "about": { "@id": "https://kilimanjarotrek.vercel.app/#kilimanjaro" }
@@ -47,12 +47,16 @@
         "@type": "ItemList",
         "name": "Kilimanjaro climb itineraries",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Lemosho Route Package" },
-          { "@type": "ListItem", "position": 2, "name": "Machame Route Package" },
-          { "@type": "ListItem", "position": 3, "name": "Marangu Route Package" },
-          { "@type": "ListItem", "position": 4, "name": "Rongai Route Package" },
-          { "@type": "ListItem", "position": 5, "name": "Northern Circuit Package" },
-          { "@type": "ListItem", "position": 6, "name": "Umbwe Route Package" }
+          { "@type": "ListItem", "position": 1, "name": "5 days Marangu Route" },
+          { "@type": "ListItem", "position": 2, "name": "6 days Marangu Route" },
+          { "@type": "ListItem", "position": 3, "name": "6 days Machame Route" },
+          { "@type": "ListItem", "position": 4, "name": "6 days Umbwe Route" },
+          { "@type": "ListItem", "position": 5, "name": "7 days Machame Route" },
+          { "@type": "ListItem", "position": 6, "name": "7 days Lemosho Route" },
+          { "@type": "ListItem", "position": 7, "name": "8 days Lemosho Route" },
+          { "@type": "ListItem", "position": 8, "name": "7 days Rongai Route" },
+          { "@type": "ListItem", "position": 9, "name": "2 days Marangu hike" },
+          { "@type": "ListItem", "position": 10, "name": "9 days Northern Circuit" }
         ]
       }
     ]
@@ -62,7 +66,7 @@
 <body class="packages-page">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="page-hero page-hero--packages">
+  <header class="page-hero page-hero--packages page-hero--packages-short">
     <picture>
       <source type="image/avif" srcset="images/resp/summit-path-480.avif 480w, images/resp/summit-path-800.avif 800w, images/resp/summit-path-1000.avif 1000w" sizes="100vw">
       <source type="image/webp" srcset="images/resp/summit-path-480.webp 480w, images/resp/summit-path-800.webp 800w, images/resp/summit-path-1000.webp 1000w" sizes="100vw">
@@ -103,222 +107,297 @@
         </div>
       </nav>
     </div>
-    <div class="page-hero__content">
-      <p class="script-accent">Twende juu</p>
-      <p class="kicker">Climb itineraries</p>
-      <h1>Kilimanjaro trek packages</h1>
-      <p class="page-hero__lead">Route, days and lodging style first — then <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>book a climb itinerary</strong></a> that matches your calendar from Moshi or Arusha.</p>
-      <p class="hero-inline-cta"><a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">View climb packages</a></p>
+    <div class="page-hero__content page-hero__content--packages">
+      <h1>Kilimanjaro trek packages &amp; costs</h1>
+      <nav class="packages-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">»</span>
+        <span>Packages</span>
+        <span aria-hidden="true">»</span>
+        <span class="packages-breadcrumb__current">Climb itineraries</span>
+      </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="section" aria-labelledby="packages-intro-heading">
-      <div class="container intro-band__grid reveal">
-        <div>
-          <p class="script-accent">Karibu</p>
-          <p class="kicker">How to choose</p>
-          <h2 id="packages-intro-heading" class="anim-words" data-anim="words">Nights matter more than the gate name.</h2>
-          <div class="prose">
-            <p>A <strong>Kilimanjaro trek package</strong> is a multi-day park itinerary with a registered operator, licensed guides and a fixed approach — Lemosho, Machame, Marangu, Rongai, a longer northern-flank circuit, or Umbwe. Uhuru Peak stands at 5,895&nbsp;m; summit climbs typically span about five to nine days on the mountain.</p>
-            <p>More nights above the forest generally help acclimatisation. When you are ready to reserve dates, <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>compare Kilimanjaro trek packages</strong></a>, then message our agent to confirm nights and departure.</p>
-          </div>
+    <section class="section packages-seo" aria-labelledby="packages-seo-heading">
+      <div class="container container--narrow reveal">
+        <h2 id="packages-seo-heading">Affordable Kilimanjaro trek packages from Moshi</h2>
+        <div class="prose">
+          <p>Mount Kilimanjaro is Africa’s highest free-standing peak — a snow-capped volcano above northern Tanzania. Tens of thousands of trekkers aim for Uhuru Peak each year. Altitude is the real test; with a registered crew you walk the mountain on your own feet, without ropes or technical climbing gear.</p>
+          <p>Park entries must be pre-arranged with a licensed operator. Passes are no longer sold casually at the gate. When you are ready to reserve nights, <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>compare Kilimanjaro trek packages</strong></a> by route and day count, then message our agent to confirm departure.</p>
         </div>
-        <figure class="photo-frame photo-frame--ratio photo-frame--native media-pos-peak">
-          <picture>
-            <source type="image/avif" srcset="images/resp/savanna-peaks-480.avif 480w, images/resp/savanna-peaks-800.avif 800w, images/resp/savanna-peaks-1000.avif 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
-            <source type="image/webp" srcset="images/resp/savanna-peaks-480.webp 480w, images/resp/savanna-peaks-800.webp 800w, images/resp/savanna-peaks-1000.webp 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
-            <img src="images/savanna-peaks.png" alt="Kibo and Mawenzi peaks of Mount Kilimanjaro rising above the Tanzanian savanna" width="1000" height="564" decoding="async" loading="lazy">
-          </picture>
-        </figure>
+
+        <h3>Why people climb Kilimanjaro</h3>
+        <div class="prose">
+          <p>One of the mountain’s rare gifts is that the summit is reachable for fit walkers who train for endurance and respect altitude. Breathable oxygen near the top is less than half of sea level. Most itineraries cover roughly eighty kilometres of trail up and down — slow, steady, and carefully paced.</p>
+        </div>
+
+        <h3>Protecting the mountain</h3>
+        <div class="prose">
+          <p>Climber numbers have grown for more than a century. Kilimanjaro National Park now requires climbs to be booked in advance so trails, camps and guide teams stay organised. Choosing a responsible package keeps porters paid fairly and the mountain open for the next group.</p>
+        </div>
+
+        <h3>Fitness you need</h3>
+        <div class="prose">
+          <p>You do not need mountaineering hardware, but you do need stamina and honest altitude awareness. Train with long hikes, hills and backpack weight. Speak with a doctor before you fly if you have heart, lung or blood-pressure concerns — most operators ask for a fitness check.</p>
+        </div>
+
+        <h3>Zones you will walk through</h3>
+        <div class="prose packages-seo__zones">
+          <p><strong>Montane forest</strong> — From about 1,850&nbsp;m to 2,800&nbsp;m the trail moves under damp canopy, rivers and mist. Heath begins just beyond the tree line.</p>
+          <p><strong>Open moorland</strong> — Above roughly 3,200&nbsp;m the sky opens, sunshine is sharp and nights cool. Giant groundsel and lobelia mark this zone while thinner air slows every step.</p>
+          <p><strong>Alpine desert</strong> — Past 4,000&nbsp;m the ground turns sandy and sparse. Temperatures swing hard; only hardy flowers, mosses and lichens remain. Beyond 5,000&nbsp;m rock and ice dominate.</p>
+          <p><strong>Saddle to summit</strong> — Eastern approaches converge toward the crater rim. From Gilman’s or Stella Point the final ridge walk reaches Uhuru Peak at 5,895&nbsp;m — then the long descent begins.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--tint" id="itineraries" aria-labelledby="itineraries-heading">
+    <section class="section section--tint packages-grid-section" id="itineraries" aria-label="Climb itinerary packages">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="script-accent">Pakiti</p>
-            <p class="kicker">Packages</p>
-            <h2 id="itineraries-heading" class="anim-words" data-anim="words">Climb itineraries by route</h2>
-          </div>
-          <p>Each listing mirrors how climbers actually choose: days on the mountain, lodging style, difficulty cue, and why the path fits. Soft-link CTAs open current <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>Kilimanjaro climb itineraries</strong></a> — park fees and operator prices are confirmed when you enquire.</p>
+        <div class="package-grid reveal">
+
+          <article class="pkg-card" id="package-marangu-5">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/journey-foothills-480.avif 480w, images/resp/journey-foothills-800.avif 800w, images/resp/journey-foothills-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/journey-foothills-480.webp 480w, images/resp/journey-foothills-800.webp 800w, images/resp/journey-foothills-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/journey-foothills.jpg" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>5 days Marangu Route Kilimanjaro climb</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$1,374</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-marangu-6">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/journey-forest-480.avif 480w, images/resp/journey-forest-800.avif 800w, images/resp/journey-forest-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/journey-forest-480.webp 480w, images/resp/journey-forest-800.webp 800w, images/resp/journey-forest-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/journey-forest.jpg" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>6 days Marangu Route Kilimanjaro</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$1,629</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-machame-6">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/scree-porters-480.avif 480w, images/resp/scree-porters-800.avif 800w, images/resp/scree-porters-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/scree-porters-480.webp 480w, images/resp/scree-porters-800.webp 800w, images/resp/scree-porters-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/scree-porters.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>6 days Machame Route Kilimanjaro climb</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$1,551</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-umbwe-6">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/glacier-shadow-480.avif 480w, images/resp/glacier-shadow-800.avif 800w, images/resp/glacier-shadow-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/glacier-shadow-480.webp 480w, images/resp/glacier-shadow-800.webp 800w, images/resp/glacier-shadow-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/glacier-shadow.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>6 days Umbwe Route Kilimanjaro climb</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$1,560</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-machame-7">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/journey-heath-480.avif 480w, images/resp/journey-heath-800.avif 800w, images/resp/journey-heath-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/journey-heath-480.webp 480w, images/resp/journey-heath-800.webp 800w, images/resp/journey-heath-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/journey-heath.jpg" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>7 days Machame Route Kilimanjaro</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$1,786</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-lemosho-7">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/savanna-peaks-480.avif 480w, images/resp/savanna-peaks-800.avif 800w, images/resp/savanna-peaks-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/savanna-peaks-480.webp 480w, images/resp/savanna-peaks-800.webp 800w, images/resp/savanna-peaks-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/savanna-peaks.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>7 days Lemosho Route Kilimanjaro climb</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$1,878</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-lemosho-8">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/aerial-crater-480.avif 480w, images/resp/aerial-crater-800.avif 800w, images/resp/aerial-crater-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/aerial-crater-480.webp 480w, images/resp/aerial-crater-800.webp 800w, images/resp/aerial-crater-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/aerial-crater.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>8 days Lemosho Route itinerary Kilimanjaro</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$2,120</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-rongai-7">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/journey-alpine-480.avif 480w, images/resp/journey-alpine-800.avif 800w, images/resp/journey-alpine-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/journey-alpine-480.webp 480w, images/resp/journey-alpine-800.webp 800w, images/resp/journey-alpine-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/journey-alpine.jpg" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>7 days Rongai Route Kilimanjaro climb</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$1,867</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-marangu-2">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/crater-sun-480.avif 480w, images/resp/crater-sun-800.avif 800w, images/resp/crater-sun-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/crater-sun-480.webp 480w, images/resp/crater-sun-800.webp 800w, images/resp/crater-sun-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/crater-sun.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>2 days hike Marangu Kilimanjaro route</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$480</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pkg-card" id="package-northern-9">
+            <a class="pkg-card__media" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/avif" srcset="images/resp/snow-ridge-480.avif 480w, images/resp/snow-ridge-800.avif 800w, images/resp/snow-ridge-1000.avif 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <source type="image/webp" srcset="images/resp/snow-ridge-480.webp 480w, images/resp/snow-ridge-800.webp 800w, images/resp/snow-ridge-1000.webp 1000w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw">
+                <img src="images/snow-ridge.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+              </picture>
+              <span class="pkg-card__swoosh" aria-hidden="true"></span>
+            </a>
+            <div class="pkg-card__body">
+              <p class="pkg-card__place"><span class="pkg-card__pin" aria-hidden="true"></span> Tanzania</p>
+              <h3 class="pkg-card__title">
+                <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>9 days Northern Circuit Kilimanjaro route</strong></a>
+              </h3>
+              <p class="pkg-card__rating"><span class="pkg-card__stars" aria-hidden="true">★ 5.0</span> <span class="pkg-card__excellent">Excellent</span> <span class="pkg-card__rated">(Top Rated)</span></p>
+              <div class="pkg-card__foot">
+                <p class="pkg-card__price"><span>From</span> <strong>$2,900</strong></p>
+                <a class="pkg-card__cta soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">See More <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
         </div>
-
-        <div class="package-list reveal">
-          <article class="package-item" id="package-lemosho">
-            <div class="package-item__meta">
-              <span class="package-item__days">7–8 days</span>
-              <span class="package-item__cue">Camping · Moderate–challenging · Strong acclimatisation profile</span>
-            </div>
-            <div class="package-item__body">
-              <h3>Lemosho Route</h3>
-              <p class="package-item__why">Why choose it: quieter western forest start, Shira Plateau camps, then the southern circuit over Barranco and Karanga to Barafu — extra nights usually help before summit morning.</p>
-              <p>Drive to Londorosi Gate, climb through western rainforest onto Shira, continue toward Barranco Wall, sleep high at Barafu, summit via Stella Point toward Uhuru Peak, descend via Mweka.</p>
-            </div>
-            <div class="package-item__actions">
-              <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Book this itinerary</a>
-              <a class="btn btn--ghost-dark" href="kilimanjaro.html#route-lemosho">Route story</a>
-            </div>
-          </article>
-
-          <article class="package-item" id="package-machame">
-            <div class="package-item__meta">
-              <span class="package-item__days">6–7 days</span>
-              <span class="package-item__cue">Camping · Moderate–challenging · Popular scenic circuit</span>
-            </div>
-            <div class="package-item__body">
-              <h3>Machame Route</h3>
-              <p class="package-item__why">Why choose it: the classic southern camping trail — busy camps, Barranco Wall scramble, useful “climb high, sleep lower” shape when you take seven days rather than six.</p>
-              <p>Enter at Machame Gate, camp through rainforest and moorland, cross Barranco Wall, summit from Barafu, descend Mweka. Expect company in high season and wide views once you leave the forest.</p>
-            </div>
-            <div class="package-item__actions">
-              <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Reserve Machame dates</a>
-              <a class="btn btn--ghost-dark" href="kilimanjaro.html#route-machame">Route story</a>
-            </div>
-          </article>
-
-          <article class="package-item" id="package-marangu">
-            <div class="package-item__meta">
-              <span class="package-item__days">5–6 days</span>
-              <span class="package-item__cue">Huts · Moderate gradient · Shorter schedule</span>
-            </div>
-            <div class="package-item__body">
-              <h3>Marangu Route</h3>
-              <p class="package-item__why">Why choose it: the only hut route — Mandara, Horombo and Kibo — same trail up and down from park headquarters at Marangu. Gentler daily undulation, but a compressed plan has fewer acclimatisation nights.</p>
-              <p>Often sold as the “Coca-Cola” approach. Prefer the longer hut schedule when your calendar allows; short hut dashes turn many climbers around before Uhuru.</p>
-            </div>
-            <div class="package-item__actions">
-              <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Book a hut itinerary</a>
-              <a class="btn btn--ghost-dark" href="kilimanjaro.html#route-marangu">Route story</a>
-            </div>
-          </article>
-
-          <article class="package-item" id="package-rongai">
-            <div class="package-item__meta">
-              <span class="package-item__days">6–7 days</span>
-              <span class="package-item__cue">Camping · Moderate · Drier northern approach</span>
-            </div>
-            <div class="package-item__body">
-              <h3>Rongai Route</h3>
-              <p class="package-item__why">Why choose it: the main northern approach on the Kenya-facing side — quieter early days and a gentler grade, useful when southern forests are wet. Summit trails join shared routes for the final push.</p>
-              <p>Descent is typically on the southern side. Good pick for climbers who want a less crowded start without the longest circuit.</p>
-            </div>
-            <div class="package-item__actions">
-              <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Book Rongai nights</a>
-              <a class="btn btn--ghost-dark" href="kilimanjaro.html#route-rongai">Route story</a>
-            </div>
-          </article>
-
-          <article class="package-item" id="package-northern">
-            <div class="package-item__meta">
-              <span class="package-item__days">8–9 days</span>
-              <span class="package-item__cue">Camping · Moderate · Longest acclimatisation</span>
-            </div>
-            <div class="package-item__body">
-              <h3>Northern Circuit</h3>
-              <p class="package-item__why">Why choose it: the longest commonly marketed camping loop — western (Londorosi) access, then quieter northern flanks before summit night. More nights and near-360° views of the massif when your calendar allows.</p>
-              <p>Operators often brand this as the Northern Circuit; TANAPA lists Londorosi among ascending approaches. Strong choice when days — not speed — are the priority.</p>
-            </div>
-            <div class="package-item__actions">
-              <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Book the long circuit</a>
-              <a class="btn btn--ghost-dark" href="kilimanjaro.html#route-northern-circuit">Route story</a>
-            </div>
-          </article>
-
-          <article class="package-item" id="package-umbwe">
-            <div class="package-item__meta">
-              <span class="package-item__days">6–7 days</span>
-              <span class="package-item__cue">Camping · Challenging · Steep &amp; direct</span>
-            </div>
-            <div class="package-item__body">
-              <h3>Umbwe Route</h3>
-              <p class="package-item__why">Why choose it: the steepest southern line — shorter distance, bigger daily height gain. Quieter early, then joins the southern circuit. Best for fit, experienced trekkers who still respect altitude.</p>
-              <p>Not a technical climb, but a demanding schedule. Extra prior acclimatisation (for example nearby Meru) helps; compressed Umbwe packages are not ideal for first-timers.</p>
-            </div>
-            <div class="package-item__actions">
-              <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Enquire about Umbwe</a>
-              <a class="btn btn--ghost-dark" href="kilimanjaro.html#route-umbwe">Route story</a>
-            </div>
-          </article>
-        </div>
-
-        <p class="section-cta reveal">
-          <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Browse all climb packages</a>
-          <a class="btn btn--ghost-dark" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">Message our agent <span class="arrow" aria-hidden="true">→</span></a>
-        </p>
       </div>
     </section>
 
-    <section class="section" id="keywords" aria-labelledby="keywords-heading">
+    <section class="section packages-tailor" aria-labelledby="packages-tailor-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="script-accent">Jua</p>
-            <p class="kicker">Plan well</p>
-            <h2 id="keywords-heading" class="anim-words" data-anim="words">Kilimanjaro facts climbers search for</h2>
+        <div class="packages-tailor__banner reveal">
+          <div class="packages-tailor__media" aria-hidden="true">
+            <picture>
+              <source type="image/avif" srcset="images/resp/summit-path-480.avif 480w, images/resp/summit-path-800.avif 800w, images/resp/summit-path-1000.avif 1000w" sizes="100vw">
+              <source type="image/webp" srcset="images/resp/summit-path-480.webp 480w, images/resp/summit-path-800.webp 800w, images/resp/summit-path-1000.webp 1000w" sizes="100vw">
+              <img src="images/summit-path.png" alt="" width="1000" height="564" decoding="async" loading="lazy">
+            </picture>
           </div>
-          <p>Short, verified explainers — then a clear next step to <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>see current trek packages</strong></a>.</p>
+          <div class="packages-tailor__shade" aria-hidden="true"></div>
+          <div class="packages-tailor__copy">
+            <p class="packages-tailor__eyebrow">Tailor-made climbs</p>
+            <h2 id="packages-tailor-heading">Need a different day count? <em>We’ll shape it with you.</em></h2>
+          </div>
+          <a class="btn btn--forest packages-tailor__btn" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">Contact Us <span class="pkg-card__cta-arrow" aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="keyword-grid reveal">
-          <article class="keyword-block" id="uhuru-peak">
-            <h3>Uhuru Peak</h3>
-            <p>Uhuru Peak on Kibo is the true summit of Mount Kilimanjaro at 5,895&nbsp;m (19,341&nbsp;ft) — Africa’s highest point and a UNESCO World Heritage summit. Most camping routes reach the crater rim at Stella Point first; Marangu and Rongai approaches typically pass Gilman’s Point before the final ridge walk to Uhuru.</p>
-            <p>When you are ready to aim for that sign, <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>book a summit itinerary</strong></a> with enough nights for the altitude.</p>
-          </article>
-
-          <article class="keyword-block" id="best-time">
-            <h3>Best time to climb Kilimanjaro</h3>
-            <p>Two drier windows dominate: late June through October (main dry season, busiest) and January through mid-March (warmer, often clearer mornings). Long rains roughly April–May and short rains around November bring mud on southern forest trails; Rongai’s drier north side is a frequent pick then. Summit night is cold year-round.</p>
-            <p>Pick the season, then <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>lock a climb package for those months</strong></a>.</p>
-          </article>
-
-          <article class="keyword-block" id="acclimatization">
-            <h3>Acclimatisation on Kilimanjaro</h3>
-            <p>Altitude — not technical climbing — turns most people around. Breathable oxygen at the summit is roughly half of sea level. Longer itineraries give more “climb high, sleep lower” nights; TANAPA materials stress adequate days on the mountain. Headache, nausea, unusual fatigue and loss of appetite are warning signs; severe altitude illness requires descent.</p>
-            <p>Prefer packages with more nights: <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>choose an acclimatisation-friendly itinerary</strong></a> before you compress the schedule.</p>
-          </article>
-
-          <article class="keyword-block" id="kilimanjaro-itinerary">
-            <h3>Kilimanjaro itinerary basics</h3>
-            <p>A typical Kilimanjaro itinerary includes arrival at Kilimanjaro International Airport (JRO), rest in Moshi or Arusha, park entry with a registered operator, zone-by-zone walking (forest → heath/moorland → alpine desert → summit zone), a midnight summit push, and descent the same day or next. Day counts and hut-versus-camp lodging differ by route.</p>
-            <p>Browse route-length options when you <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>review Kilimanjaro itineraries</strong></a> side by side.</p>
-          </article>
-
-          <article class="keyword-block" id="trek-packages">
-            <h3>Kilimanjaro trek packages</h3>
-            <p>Packages bundle park logistics, guides, porters, meals and camping or hut lodging for a named route. They do not remove the need for personal fitness prep, altitude-aware insurance, or layers for deep cold on summit night. Prices and park fees change — confirm when you enquire rather than relying on outdated quotes.</p>
-            <p>Start with route and nights, then <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>open Kilimanjaro trek packages</strong></a> and message our agent to finalise.</p>
-          </article>
-
-          <article class="keyword-block" id="routes-overview">
-            <h3>Routes at a glance</h3>
-            <p>TANAPA lists ascending approaches including Marangu, Machame, Umbwe, Lemosho, Londorosi and Rongai; Mweka is the usual descent for Machame, Umbwe, Lemosho and Londorosi climbs. Lemosho and longer northern-flank loops favour acclimatisation; Machame is scenic and busy; Marangu uses huts; Rongai is drier; Umbwe is steep and direct.</p>
-            <p>Match the gate to your days, then <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>book the route package that fits</strong></a>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="atmosphere" aria-labelledby="packages-arrive-heading">
-      <div class="atmosphere__media" aria-hidden="true">
-        <picture>
-          <source type="image/avif" srcset="images/resp/journey-foothills-480.avif 480w, images/resp/journey-foothills-800.avif 800w, images/resp/journey-foothills-1000.avif 1000w" sizes="100vw">
-          <source type="image/webp" srcset="images/resp/journey-foothills-480.webp 480w, images/resp/journey-foothills-800.webp 800w, images/resp/journey-foothills-1000.webp 1000w" sizes="100vw">
-          <img src="images/journey-foothills.jpg" alt="" width="1000" height="564" decoding="async" loading="lazy">
-        </picture>
-      </div>
-      <div class="atmosphere__shade" aria-hidden="true"></div>
-      <div class="atmosphere__copy reveal">
-        <p class="script-accent">Moshi &amp; Arusha</p>
-        <p class="kicker">Next step</p>
-        <h2 id="packages-arrive-heading" class="anim-words" data-anim="words">Pick the itinerary. Then message our agent.</h2>
-        <p>Fly into JRO, rest in Moshi or Arusha, and enter the park with a registered crew. When you know your preferred nights, <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>book your Kilimanjaro climb</strong></a> — or WhatsApp us to shape dates together.</p>
-        <p class="section-cta">
-          <a class="btn btn--book soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer">Book a climb package</a>
-          <a class="btn btn--line" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">WhatsApp +255756218184</a>
-        </p>
       </div>
     </section>
 
