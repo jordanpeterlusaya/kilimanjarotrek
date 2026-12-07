@@ -2789,8 +2789,12 @@ a.soft-link.btn--book:hover strong {
 }
 
 .karibu-welcome .prose p {
-  margin-bottom: 0;
+  margin-bottom: 1.1rem;
   color: var(--color-muted);
+}
+
+.karibu-welcome .prose p:last-child {
+  margin-bottom: 0;
 }
 
 .packages-tailor {
