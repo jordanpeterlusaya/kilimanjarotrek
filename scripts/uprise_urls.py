@@ -94,6 +94,8 @@ SLUG_ROUTE: dict[str, str] = {
 
 # Exact phrase → URL (normalized lowercase). Longest phrases win via sort in resolver.
 KEYWORD_UPRISE: dict[str, str] = {
+    # Operator / home (Karibu and brand-operator phrases)
+    "trusted local kilimanjaro tour operator": UPRISE_HOME,
     # Booking
     "book now": UPRISE_BOOKING,
     "booking": UPRISE_BOOKING,
