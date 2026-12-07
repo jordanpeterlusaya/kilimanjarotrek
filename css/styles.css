@@ -1896,8 +1896,34 @@ a.soft-link.btn--book:hover strong {
 }
 
 .footer__tag {
-  margin: 0.75rem 0 1.1rem;
-  max-width: 28ch;
+  margin: 0.75rem 0 0.75rem;
+  max-width: 42ch;
+  color: var(--color-on-dark-muted);
+  line-height: 1.45;
+}
+
+.footer__nap {
+  margin: 0 0 0.85rem;
+  font-size: var(--fs-sm);
+  color: var(--color-on-dark-muted);
+}
+
+.footer__nap a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer__nap a:hover {
+  text-decoration: underline;
+}
+
+.footer__nap-label {
+  display: inline-block;
+  margin-right: 0.35rem;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  color: var(--color-on-dark-muted);
 }
 
 .footer .wa-btn {
