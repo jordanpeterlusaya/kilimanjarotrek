@@ -8,9 +8,15 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "kilimanjarotrek.vercel.app" }],
-      "destination": "https://www.mountkilimanjarotreks.com/:path*",
+      "source": "/",
+      "has": [{ "type": "host", "value": "kilimanjarotrek\\.vercel\\.app" }],
+      "destination": "https://www.mountkilimanjarotreks.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "kilimanjarotrek\\.vercel\\.app" }],
+      "destination": "https://www.mountkilimanjarotreks.com/$1",
       "permanent": true
     }
   ]
