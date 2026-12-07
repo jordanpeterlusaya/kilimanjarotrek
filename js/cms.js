@@ -20,10 +20,10 @@
 
   function applyHome(content) {
     var heroScript = document.querySelector(".hero__content .script-accent");
-    var heroTitle = document.querySelector(".hero__content h1");
     var heroLead = document.querySelector(".hero__content .hero__lead");
     text(heroScript, content["home.hero.script"]);
-    text(heroTitle, content["home.hero.title"]);
+    // Homepage hero H1 / brand wordmark lives in index.html (Mount Kilimanjaro Treks).
+    // Do not apply home.hero.title — CMS still has a climb marketing headline.
     text(heroLead, content["home.hero.lead"]);
 
     // Karibu after-hero title/body live in index.html (Discover Mount Kilimanjaro).
