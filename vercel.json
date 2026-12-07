@@ -5,5 +5,13 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/", "destination": "/index.html" }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "kilimanjarotrek.vercel.app" }],
+      "destination": "https://www.mountkilimanjarotreks.com/:path*",
+      "permanent": true
+    }
   ]
 }

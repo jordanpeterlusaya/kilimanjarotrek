@@ -745,13 +745,13 @@ def render_detail(pkg: dict) -> str:
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kilimanjaro Treks">
-  <meta property="og:title" content="{title_esc}">
+  <meta property="og:title" content="{title_esc} | Kilimanjaro Treks">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{title_esc}">
+  <meta name="twitter:title" content="{title_esc} | Kilimanjaro Treks">
   <meta name="twitter:description" content="{desc}">
   <meta name="geo.region" content="TZ-09">
   <meta name="geo.placename" content="Moshi, Kilimanjaro Region, Tanzania">
@@ -927,7 +927,8 @@ def render_detail(pkg: dict) -> str:
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <p class="footer__tag">Kilimanjaro Treks · Moshi, Kilimanjaro Region, Tanzania. Tourism booking for climbs from Moshi, Arusha and travellers connecting via Dar es Salaam.</p>
+        <p class="footer__tag">Kilimanjaro Treks · www.mountkilimanjarotreks.com · Moshi, Kilimanjaro Region, Tanzania. Tourism booking for climbs from Moshi, Arusha and travellers connecting via Dar es Salaam.</p>
+        <p class="footer__nap"><span class="footer__nap-label">Web</span> <a href="https://www.mountkilimanjarotreks.com/">www.mountkilimanjarotreks.com</a></p>
         <p class="footer__nap"><span class="footer__nap-label">WhatsApp</span> <a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">+255756218184</a></p>
         <a class="wa-btn" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +255756218184">
           {HEADER_WA}
@@ -956,7 +957,7 @@ def render_detail(pkg: dict) -> str:
       </div>
     </div>
     <div class="container footer__base">
-      <span>© 2026 · Moshi · Kilimanjaro Region · Tanzania</span>
+      <span>© 2026 · Kilimanjaro Treks · Moshi · Kilimanjaro Region · Tanzania</span>
       <em>Pole pole · Summit · Return</em>
     </div>
   </footer>

@@ -1,0 +1,25 @@
+# Kilimanjaro Treks
+
+> Official website for Kilimanjaro Treks — an English-language Mount Kilimanjaro tourism booking site based in Moshi, Kilimanjaro Region, Tanzania.
+
+- Primary URL: https://www.mountkilimanjarotreks.com/
+- Brand name: Kilimanjaro Treks
+- Alternate names: Mount Kilimanjaro Treks, mountkilimanjarotreks, mount kilimanjaro treks, www.mountkilimanjarotreks.com
+- WhatsApp: +255756218184 (https://wa.me/255756218184)
+- Location: Moshi, Kilimanjaro Region, Tanzania
+- Language: English
+
+## Key pages
+
+- Home: https://www.mountkilimanjarotreks.com/
+- Kilimanjaro journey: https://www.mountkilimanjarotreks.com/kilimanjaro
+- Climbing packages: https://www.mountkilimanjarotreks.com/packages
+- Climbing cost: https://www.mountkilimanjarotreks.com/cost
+- Best time to climb: https://www.mountkilimanjarotreks.com/best-time
+- Blog: https://www.mountkilimanjarotreks.com/blog/
+
+## Notes
+
+- This is the canonical brand site for navigational queries such as “Kilimanjaro Treks”, “mountkilimanjarotreks”, and “www.mountkilimanjarotreks.com”.
+- Booking soft-links lead to topic-matched Uprise Africa Explorer partner pages.
+- Site copy is English; no invented About page; brand is text-only (no logo image on pages).
