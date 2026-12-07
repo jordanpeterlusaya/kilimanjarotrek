@@ -26,8 +26,8 @@
     text(heroTitle, content["home.hero.title"]);
     text(heroLead, content["home.hero.lead"]);
 
-    var introTitle = document.querySelector("#intro-heading");
-    text(introTitle, content["home.intro.title"]);
+    // Karibu after-hero title/body live in index.html (Discover Mount Kilimanjaro).
+    // Do not apply home.intro.* — stale CMS still has the old Kibo/Mawenzi headline.
     var howTitle = document.querySelector("#how-heading");
     text(howTitle, content["home.how.title"]);
     var lemoshoTitle = document.querySelector("#lemosho-heading");
