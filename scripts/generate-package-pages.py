@@ -19,6 +19,7 @@ from uprise_urls import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES_DIR = ROOT / "packages"
+SITE_ORIGIN = "https://www.mountkilimanjarotreks.com"
 # Backward-compatible alias: generic itineraries index (fallback / listing CTAs).
 UPRISE = UPRISE_INDEX
 INCLUDED = [
@@ -707,7 +708,7 @@ def render_detail(pkg: dict) -> str:
     title = pkg["title"]
     title_esc = html.escape(title)
     book_url = pkg.get("uprise_url") or package_url(slug)
-    canonical = f"https://kilimanjarotrek.vercel.app/packages/{slug}"
+    canonical = f"{SITE_ORIGIN}/packages/{slug}"
     days_html = []
     for i, day in enumerate(pkg["days_detail"], 1):
         days_html.append(
@@ -747,13 +748,14 @@ def render_detail(pkg: dict) -> str:
   <meta property="og:title" content="{title_esc}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="https://kilimanjarotrek.vercel.app/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}">
+  <meta property="og:image" content="{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title_esc}">
   <meta name="twitter:description" content="{desc}">
-  <meta name="geo.region" content="TZ">
-  <meta name="geo.placename" content="Mount Kilimanjaro, Moshi, Tanzania">
+  <meta name="geo.region" content="TZ-09">
+  <meta name="geo.placename" content="Moshi, Kilimanjaro Region, Tanzania">
+  <meta name="language" content="English">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
@@ -772,6 +774,7 @@ def render_detail(pkg: dict) -> str:
           "@type": "ItemList",
           "numberOfItems": {len(pkg['days_detail'])}
         }},
+        "provider": {{ "@id": "{SITE_ORIGIN}/#organization" }},
         "offers": {{
           "@type": "Offer",
           "priceCurrency": "USD",
@@ -782,8 +785,8 @@ def render_detail(pkg: dict) -> str:
       {{
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kilimanjarotrek.vercel.app/" }},
-          {{ "@type": "ListItem", "position": 2, "name": "Packages", "item": "https://kilimanjarotrek.vercel.app/packages" }},
+          {{ "@type": "ListItem", "position": 1, "name": "Home", "item": "{SITE_ORIGIN}/" }},
+          {{ "@type": "ListItem", "position": 2, "name": "Packages", "item": "{SITE_ORIGIN}/packages" }},
           {{ "@type": "ListItem", "position": 3, "name": {json.dumps(title)}, "item": "{canonical}" }}
         ]
       }}
@@ -819,6 +822,8 @@ def render_detail(pkg: dict) -> str:
             <li><a href="../index.html">Home</a></li>
             <li><a href="../kilimanjaro.html">Kilimanjaro</a></li>
             <li><a href="../packages.html" aria-current="page">Packages</a></li>
+            <li><a href="../cost.html">Climbing cost</a></li>
+            <li><a href="../best-time.html">Best time</a></li>
             <li><a href="../blog/index.html">Blog</a></li>
           </ul>
           <div class="site-nav__footer">
@@ -922,7 +927,8 @@ def render_detail(pkg: dict) -> str:
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <p class="footer__tag">Premium Kilimanjaro treks from Moshi and Arusha, Tanzania.</p>
+        <p class="footer__tag">Kilimanjaro Treks · Moshi, Kilimanjaro Region, Tanzania. Tourism booking for climbs from Moshi, Arusha and travellers connecting via Dar es Salaam.</p>
+        <p class="footer__nap"><span class="footer__nap-label">WhatsApp</span> <a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">+255756218184</a></p>
         <a class="wa-btn" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +255756218184">
           {HEADER_WA}
           <span class="wa-btn__text">+255756218184</span>
@@ -934,6 +940,8 @@ def render_detail(pkg: dict) -> str:
           <li><a href="../index.html">Home</a></li>
           <li><a href="../kilimanjaro.html">Kilimanjaro</a></li>
           <li><a href="../packages.html">Packages</a></li>
+          <li><a href="../cost.html">Climbing cost</a></li>
+          <li><a href="../best-time.html">Best time to climb</a></li>
           <li><a href="../blog/index.html">Blog</a></li>
         </ul>
       </div>
@@ -943,11 +951,12 @@ def render_detail(pkg: dict) -> str:
           <li><a href="../packages.html#itineraries">Climb itineraries</a></li>
           <li><a class="soft-link" href="{UPRISE_INDEX}" target="_blank" rel="noopener noreferrer"><strong>Book a climb package</strong></a></li>
           <li><a class="soft-link" href="{UPRISE_LEMOSHO_8}" target="_blank" rel="noopener noreferrer"><strong>Book the western approach</strong></a></li>
+          <li><a href="../kilimanjaro.html#preparing">Safety</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer__base">
-      <span>© 2026 · Tanzania</span>
+      <span>© 2026 · Moshi · Kilimanjaro Region · Tanzania</span>
       <em>Pole pole · Summit · Return</em>
     </div>
   </footer>
@@ -1048,11 +1057,13 @@ def main() -> None:
     # sitemap
     sm = ROOT / "sitemap.xml"
     urls = [
-        "https://kilimanjarotrek.vercel.app/",
-        "https://kilimanjarotrek.vercel.app/kilimanjaro",
-        "https://kilimanjarotrek.vercel.app/packages",
-        "https://kilimanjarotrek.vercel.app/blog/",
-    ] + [f"https://kilimanjarotrek.vercel.app/packages/{p['slug']}" for p in PACKAGES]
+        f"{SITE_ORIGIN}/",
+        f"{SITE_ORIGIN}/kilimanjaro",
+        f"{SITE_ORIGIN}/packages",
+        f"{SITE_ORIGIN}/cost",
+        f"{SITE_ORIGIN}/best-time",
+        f"{SITE_ORIGIN}/blog/",
+    ] + [f"{SITE_ORIGIN}/packages/{p['slug']}" for p in PACKAGES]
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for i, u in enumerate(urls):
         pri = "1.0" if i == 0 else ("0.9" if i < 3 else "0.7")

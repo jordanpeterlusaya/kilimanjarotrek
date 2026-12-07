@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kilimanjarotrek.vercel.app/sitemap.xml
+Sitemap: https://www.mountkilimanjarotreks.com/sitemap.xml
