@@ -64,9 +64,19 @@
   function renderBlog(posts) {
     var host = document.querySelector("#blog-list");
     if (!host) return;
-    if (!posts || !posts.length) return;
+    var emptyHead = document.querySelector("#blog-empty-heading");
+    var emptyLead = document.querySelector("#blog-empty-lead");
 
+    // Always clear first so a deleted/empty API response cannot leave stale cards
+    // from a previous bfcache or in-page refresh.
     host.innerHTML = "";
+
+    if (!posts || !posts.length) {
+      if (emptyHead) emptyHead.textContent = "No posts yet";
+      // Leave the static empty-lead markup from blog/index.html as-is.
+      return;
+    }
+
     var wrap = document.createElement("div");
     wrap.className = "blog-list";
 
@@ -116,9 +126,7 @@
     });
 
     host.appendChild(wrap);
-    var emptyHead = document.querySelector("#blog-empty-heading");
     if (emptyHead) emptyHead.textContent = "From the mountain";
-    var emptyLead = document.querySelector("#blog-empty-lead");
     if (emptyLead) {
       emptyLead.textContent =
         "Stories and trek updates from Kilimanjaro Treks.";
@@ -164,7 +172,8 @@
 
   function load() {
     var path = location.pathname || "";
-    fetch(ADMIN_ORIGIN + "/api/public/content")
+    var fetchOpts = { cache: "no-store", credentials: "omit" };
+    fetch(ADMIN_ORIGIN + "/api/public/content", fetchOpts)
       .then(function (r) {
         return r.json();
       })
@@ -179,7 +188,10 @@
     var slug = params.get("slug");
     if (path.indexOf("post.html") !== -1 || document.body.classList.contains("blog-post")) {
       if (!slug) return;
-      fetch(ADMIN_ORIGIN + "/api/public/posts/" + encodeURIComponent(slug))
+      fetch(
+        ADMIN_ORIGIN + "/api/public/posts/" + encodeURIComponent(slug),
+        fetchOpts,
+      )
         .then(function (r) {
           return r.json().then(function (data) {
             return { ok: r.ok, data: data };
@@ -203,7 +215,7 @@
     }
 
     if (path.indexOf("/blog") !== -1 || document.body.classList.contains("home")) {
-      fetch(ADMIN_ORIGIN + "/api/public/posts")
+      fetch(ADMIN_ORIGIN + "/api/public/posts", fetchOpts)
         .then(function (r) {
           return r.json();
         })
@@ -212,6 +224,9 @@
           if (path.indexOf("/blog") !== -1) renderBlog(posts);
           if (document.body.classList.contains("home") && posts.length) {
             renderBlog(posts.slice(0, 3));
+          } else if (document.body.classList.contains("home") && !posts.length) {
+            var homeHost = document.querySelector("#blog-list");
+            if (homeHost) homeHost.innerHTML = "";
           }
         })
         .catch(function () {});
