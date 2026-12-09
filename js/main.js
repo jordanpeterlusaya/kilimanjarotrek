@@ -63,19 +63,33 @@
     if (target) {
       window.setTimeout(function () {
         target.focus();
-      }, 40);
+      }, 20);
     }
   }
 
   if (toggle) {
-    toggle.addEventListener("click", function () {
+    /* pointerdown feels instant vs waiting for click */
+    toggle.addEventListener("pointerdown", function (event) {
+      if (event.button != null && event.button !== 0) return;
+      event.preventDefault();
       if (document.body.classList.contains("nav-open")) closeDrawer();
       else openDrawer();
     });
   }
 
-  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
-  if (backdrop) backdrop.addEventListener("click", closeDrawer);
+  if (closeBtn) {
+    closeBtn.addEventListener("pointerdown", function (event) {
+      if (event.button != null && event.button !== 0) return;
+      event.preventDefault();
+      closeDrawer();
+    });
+  }
+  if (backdrop) {
+    backdrop.addEventListener("pointerdown", function (event) {
+      if (event.button != null && event.button !== 0) return;
+      closeDrawer();
+    });
+  }
 
   document.querySelectorAll(".site-nav a").forEach(function (link) {
     link.addEventListener("click", closeDrawer);
@@ -112,13 +126,42 @@
     window.addEventListener("scroll", setWaLabel, { passive: true });
   }
 
+  /* Hero video: keep poster as LCP; hydrate MP4 after input or a long delay */
   var heroVideo = document.querySelector(".hero__video");
-  if (heroVideo) {
+  function hydrateHeroVideo() {
+    if (!heroVideo || heroVideo.dataset.hydrated === "true") return;
+    var src = heroVideo.getAttribute("data-src");
+    if (!src) return;
+    heroVideo.dataset.hydrated = "true";
+    var source = document.createElement("source");
+    source.src = src;
+    source.type = "video/mp4";
+    heroVideo.appendChild(source);
+    heroVideo.setAttribute("preload", "metadata");
     var playPromise = heroVideo.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(function () {
         /* Autoplay blocked — poster remains visible */
       });
+    }
+  }
+  if (heroVideo && heroVideo.getAttribute("data-src")) {
+    var hydrated = false;
+    function tryHydrate() {
+      if (hydrated) return;
+      hydrated = true;
+      hydrateHeroVideo();
+    }
+    window.addEventListener("load", function () {
+      window.setTimeout(tryHydrate, 4000);
+    });
+    ["pointerdown", "touchstart", "keydown"].forEach(function (evt) {
+      window.addEventListener(evt, tryHydrate, { once: true, passive: true });
+    });
+  } else if (heroVideo) {
+    var playPromise = heroVideo.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {});
     }
   }
 
@@ -189,5 +232,25 @@
       var delta = event.key === "ArrowRight" ? Math.round(gallery.clientWidth * 0.78) : -Math.round(gallery.clientWidth * 0.78);
       gallery.scrollBy({ left: delta, behavior: "smooth" });
     });
+  });
+
+  /* Instant nav: prefetch internal destinations on hover/focus */
+  var prefetched = Object.create(null);
+  function prefetch(href) {
+    if (!href || prefetched[href]) return;
+    if (/^(https?:|mailto:|tel:|#)/i.test(href)) return;
+    if (href.indexOf("wa.me") !== -1) return;
+    prefetched[href] = true;
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = href;
+    link.as = "document";
+    document.head.appendChild(link);
+  }
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#" || /^(https?:|mailto:|tel:)/i.test(href)) return;
+    a.addEventListener("pointerenter", function () { prefetch(href); }, { passive: true });
+    a.addEventListener("focus", function () { prefetch(href); });
   });
 })();

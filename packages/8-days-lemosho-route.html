@@ -24,8 +24,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script type="application/ld+json">
@@ -88,6 +89,8 @@
 
   <header class="page-hero page-hero--packages page-hero--packages-short">
     <picture>
+      <source type="image/avif" srcset="../images/resp/kili-peak-clouds-480.avif 480w, ../images/resp/kili-peak-clouds-800.avif 800w, ../images/resp/kili-peak-clouds-1000.avif 1000w" sizes="100vw">
+      <source type="image/webp" srcset="../images/resp/kili-peak-clouds-480.webp 480w, ../images/resp/kili-peak-clouds-800.webp 800w, ../images/resp/kili-peak-clouds-1000.webp 1000w" sizes="100vw">
       <img src="../images/kili-peak-clouds.jpg" alt="8 days Lemosho Route Kilimanjaro Climb" width="1000" height="564" decoding="async" fetchpriority="high">
     </picture>
     <div class="shade"></div>
@@ -186,14 +189,18 @@
             <h2 id="photos-heading">Trail photos</h2>
             <div class="pkg-detail__gallery">
           <figure class="pkg-detail__shot"><picture>
+      <source type="image/avif" srcset="../images/resp/karibu-giraffe-480.avif 480w, ../images/resp/karibu-giraffe-800.avif 800w, ../images/resp/karibu-giraffe-1000.avif 1000w" sizes="(max-width: 799px) 100vw, (max-width: 1200px) 50vw, 560px">
+      <source type="image/webp" srcset="../images/resp/karibu-giraffe-480.webp 480w, ../images/resp/karibu-giraffe-800.webp 800w, ../images/resp/karibu-giraffe-1000.webp 1000w" sizes="(max-width: 799px) 100vw, (max-width: 1200px) 50vw, 560px">
       <img src="../images/karibu-giraffe.jpg" alt="8 days Lemosho Route Kilimanjaro Climb — trail photo 1" width="1000" height="564" decoding="async" loading="lazy">
     </picture></figure>
           <figure class="pkg-detail__shot"><picture>
+      <source type="image/avif" srcset="../images/resp/camp-above-clouds-480.avif 480w, ../images/resp/camp-above-clouds-800.avif 800w, ../images/resp/camp-above-clouds-1000.avif 1000w" sizes="(max-width: 799px) 100vw, (max-width: 1200px) 50vw, 560px">
+      <source type="image/webp" srcset="../images/resp/camp-above-clouds-480.webp 480w, ../images/resp/camp-above-clouds-800.webp 800w, ../images/resp/camp-above-clouds-1000.webp 1000w" sizes="(max-width: 799px) 100vw, (max-width: 1200px) 50vw, 560px">
       <img src="../images/camp-above-clouds.jpg" alt="8 days Lemosho Route Kilimanjaro Climb — trail photo 2" width="1000" height="564" decoding="async" loading="lazy">
     </picture></figure>
           <figure class="pkg-detail__shot"><picture>
-      <source type="image/avif" srcset="../images/resp/snow-ridge-480.avif 480w, ../images/resp/snow-ridge-800.avif 800w, ../images/resp/snow-ridge-1000.avif 1000w" sizes="(max-width: 799px) 100vw, 33vw">
-      <source type="image/webp" srcset="../images/resp/snow-ridge-480.webp 480w, ../images/resp/snow-ridge-800.webp 800w, ../images/resp/snow-ridge-1000.webp 1000w" sizes="(max-width: 799px) 100vw, 33vw">
+      <source type="image/avif" srcset="../images/resp/snow-ridge-480.avif 480w, ../images/resp/snow-ridge-800.avif 800w, ../images/resp/snow-ridge-1000.avif 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
+      <source type="image/webp" srcset="../images/resp/snow-ridge-480.webp 480w, ../images/resp/snow-ridge-800.webp 800w, ../images/resp/snow-ridge-1000.webp 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
       <img src="../images/snow-ridge.png" alt="8 days Lemosho Route Kilimanjaro Climb — trail photo 3" width="1000" height="564" decoding="async" loading="lazy">
     </picture></figure>
             </div>
@@ -393,6 +400,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>
