@@ -1,4 +1,4 @@
-/* Kilimanjaro Treks — site styles */
+/* Mount Kilimanjaro Treks — site styles */
 *,
 *::before,
 *::after {
@@ -3353,4 +3353,52 @@ a.soft-link.btn--book:hover strong {
 .container.narrow {
   width: min(44rem, calc(100% - 2rem));
   margin-inline: auto;
+}
+
+
+/* GEO FAQ — factual company/services answers (home) */
+.geo-faq__list {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure-prose);
+}
+
+.geo-faq__item {
+  border-top: 1px solid var(--color-line);
+  padding: var(--space-4) 0 0;
+}
+
+.geo-faq__item:last-child {
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: var(--space-4);
+}
+
+.geo-faq__item summary {
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-ink);
+  list-style: none;
+}
+
+.geo-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.geo-faq__item summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.25rem;
+  color: var(--color-forest);
+  font-weight: 700;
+}
+
+.geo-faq__item[open] summary::before {
+  content: "–";
+}
+
+.geo-faq__item p {
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted);
 }

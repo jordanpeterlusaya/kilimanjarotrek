@@ -129,7 +129,7 @@
     if (emptyHead) emptyHead.textContent = "From the mountain";
     if (emptyLead) {
       emptyLead.textContent =
-        "Stories and trek updates from Kilimanjaro Treks.";
+        "Stories and trek updates from Mount Kilimanjaro Treks.";
     }
   }
 
@@ -140,7 +140,7 @@
     var cover = document.querySelector("#post-cover");
     if (!post || !title || !body) return;
 
-    document.title = (post.seoTitle || post.title) + " | Kilimanjaro Treks";
+    document.title = (post.seoTitle || post.title) + " | Mount Kilimanjaro Treks";
     var desc = document.querySelector('meta[name="description"]');
     if (desc && (post.seoDescription || post.excerpt)) {
       desc.setAttribute("content", post.seoDescription || post.excerpt);

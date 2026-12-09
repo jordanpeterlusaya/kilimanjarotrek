@@ -739,23 +739,27 @@ def render_detail(pkg: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title_esc} | Kilimanjaro Treks</title>
+  <title>{title_esc} | Mount Kilimanjaro Treks</title>
   <meta name="description" content="{desc}">
   <meta name="keywords" content="kilimanjaro trek packages, {html.escape(pkg['route'].lower())}, climb kilimanjaro, uhuru peak, {html.escape(pkg['days'])}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Kilimanjaro Treks">
-  <meta property="og:title" content="{title_esc} | Kilimanjaro Treks">
+  <meta property="og:site_name" content="Mount Kilimanjaro Treks">
+  <meta property="og:title" content="{title_esc} | Mount Kilimanjaro Treks">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}">
+  <meta property="og:image:alt" content="{title_esc} — Mount Kilimanjaro Treks">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{title_esc} | Kilimanjaro Treks">
+  <meta name="twitter:title" content="{title_esc} | Mount Kilimanjaro Treks">
   <meta name="twitter:description" content="{desc}">
   <meta name="geo.region" content="TZ-09">
   <meta name="geo.placename" content="Moshi, Kilimanjaro Region, Tanzania">
   <meta name="language" content="English">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
@@ -775,6 +779,12 @@ def render_detail(pkg: dict) -> str:
           "numberOfItems": {len(pkg['days_detail'])}
         }},
         "provider": {{ "@id": "{SITE_ORIGIN}/#organization" }},
+        "image": {{
+          "@type": "ImageObject",
+          "url": "{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}",
+          "contentUrl": "{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}",
+          "caption": {json.dumps(title)}
+        }},
         "offers": {{
           "@type": "Offer",
           "priceCurrency": "USD",
@@ -802,7 +812,7 @@ def render_detail(pkg: dict) -> str:
     <div class="shade"></div>
     <div class="site-header" data-overlay="true">
       <div class="container site-header__inner">
-        <a class="brand" href="../index.html">Kilimanjaro Treks</a>
+        <a class="brand" href="../index.html">Mount Kilimanjaro Treks</a>
         <div class="header-tools">
           <a class="wa-btn wa-btn--header" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +255756218184">
             {HEADER_WA}
@@ -927,7 +937,7 @@ def render_detail(pkg: dict) -> str:
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <p class="footer__tag">Kilimanjaro Treks · www.mountkilimanjarotreks.com · Moshi, Kilimanjaro Region, Tanzania. Tourism booking for climbs from Moshi, Arusha and travellers connecting via Dar es Salaam.</p>
+        <p class="footer__tag">Mount Kilimanjaro Treks · www.mountkilimanjarotreks.com · Moshi, Kilimanjaro Region, Tanzania. Tourism booking for climbs from Moshi, Arusha and travellers connecting via Dar es Salaam.</p>
         <p class="footer__nap"><span class="footer__nap-label">Web</span> <a href="https://www.mountkilimanjarotreks.com/">www.mountkilimanjarotreks.com</a></p>
         <p class="footer__nap"><span class="footer__nap-label">WhatsApp</span> <a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">+255756218184</a></p>
         <a class="wa-btn" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +255756218184">
@@ -957,7 +967,7 @@ def render_detail(pkg: dict) -> str:
       </div>
     </div>
     <div class="container footer__base">
-      <span>© 2026 · Kilimanjaro Treks · Moshi · Kilimanjaro Region · Tanzania</span>
+      <span>© 2026 · Mount Kilimanjaro Treks · Moshi · Kilimanjaro Region · Tanzania</span>
       <em>Pole pole · Summit · Return</em>
     </div>
   </footer>

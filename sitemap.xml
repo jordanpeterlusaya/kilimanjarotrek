@@ -18,20 +18,15 @@
   <url>
     <loc>https://www.mountkilimanjarotreks.com/cost</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/best-time</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.mountkilimanjarotreks.com/blog/</loc>
-    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mountkilimanjarotreks.com/packages/2-days-marangu-hike</loc>
+    <loc>https://www.mountkilimanjarotreks.com/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -41,12 +36,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mountkilimanjarotreks.com/packages/6-days-machame-route</loc>
+    <loc>https://www.mountkilimanjarotreks.com/packages/6-days-marangu-route</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mountkilimanjarotreks.com/packages/6-days-marangu-route</loc>
+    <loc>https://www.mountkilimanjarotreks.com/packages/6-days-machame-route</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -56,12 +51,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.mountkilimanjarotreks.com/packages/7-days-machame-route</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/7-days-lemosho-route</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mountkilimanjarotreks.com/packages/7-days-machame-route</loc>
+    <loc>https://www.mountkilimanjarotreks.com/packages/8-days-lemosho-route</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -71,7 +71,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mountkilimanjarotreks.com/packages/8-days-lemosho-route</loc>
+    <loc>https://www.mountkilimanjarotreks.com/packages/2-days-marangu-hike</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

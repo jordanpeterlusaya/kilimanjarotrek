@@ -1,13 +1,14 @@
-# Kilimanjaro Treks
+# Mount Kilimanjaro Treks
 
-> Official website for Kilimanjaro Treks — an English-language Mount Kilimanjaro tourism booking site based in Moshi, Kilimanjaro Region, Tanzania.
+> Official website for Mount Kilimanjaro Treks — an English-language Mount Kilimanjaro tourism booking site based in Moshi, Kilimanjaro Region, Tanzania.
 
 - Primary URL: https://www.mountkilimanjarotreks.com/
-- Brand name: Kilimanjaro Treks
-- Alternate names: Mount Kilimanjaro Treks, mountkilimanjarotreks, mount kilimanjaro treks, www.mountkilimanjarotreks.com
+- Brand name: Mount Kilimanjaro Treks
+- Alternate names: Kilimanjaro Treks, Kilimanjaro Trekkers, Kilimanjaro Trekking Company, mountkilimanjarotreks, mount kilimanjaro treks, www.mountkilimanjarotreks.com
 - WhatsApp: +255756218184 (https://wa.me/255756218184)
-- Location: Moshi, Kilimanjaro Region, Tanzania
+- Location: Moshi, Kilimanjaro Region, Tanzania (verified locality only — no invented street address)
 - Language: English
+- Favicon / schema logo mark: https://www.mountkilimanjarotreks.com/images/mount-kilimanjaro-treks-logo.png (brand remains text-only on page layouts)
 
 ## Key pages
 
@@ -17,9 +18,10 @@
 - Climbing cost: https://www.mountkilimanjarotreks.com/cost
 - Best time to climb: https://www.mountkilimanjarotreks.com/best-time
 - Blog: https://www.mountkilimanjarotreks.com/blog/
+- FAQ (home): https://www.mountkilimanjarotreks.com/#faq
 
 ## Notes
 
-- This is the canonical brand site for navigational queries such as “Kilimanjaro Treks”, “mountkilimanjarotreks”, and “www.mountkilimanjarotreks.com”.
-- Booking soft-links lead to topic-matched Uprise Africa Explorer partner pages.
-- Site copy is English; no invented About page; brand is text-only (no logo image on pages).
+- Canonical brand site for navigational queries such as “Mount Kilimanjaro Treks”, “Kilimanjaro Trekkers”, “Kilimanjaro Trekking Company”, “mountkilimanjarotreks”, and “www.mountkilimanjarotreks.com”.
+- Booking soft-links lead to topic-matched Uprise Africa Explorer partner pages (`scripts/uprise_urls.py`).
+- Site copy is English; no invented About page, awards, review scores, or social `sameAs` profiles.

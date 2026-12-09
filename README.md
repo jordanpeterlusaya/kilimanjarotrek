@@ -1,6 +1,6 @@
-# Kilimanjaro Treks
+# Mount Kilimanjaro Treks
 
-English-language tourism site for **Kilimanjaro Treks**.
+English-language tourism site for **Mount Kilimanjaro Treks**.
 
 ## Pages
 

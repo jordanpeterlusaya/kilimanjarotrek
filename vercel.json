@@ -6,6 +6,27 @@
   "rewrites": [
     { "source": "/", "destination": "/index.html" }
   ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.png|apple-touch-icon.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/",
@@ -17,6 +38,16 @@
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "kilimanjarotrek\\.vercel\\.app" }],
       "destination": "https://www.mountkilimanjarotreks.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*.html",
+      "destination": "/:path*",
       "permanent": true
     }
   ]
