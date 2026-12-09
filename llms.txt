@@ -16,15 +16,18 @@
 - Climbs are multi-day treks through forest, heath, alpine desert and crater rim; standard park routes are paced walks, not technical rope climbing.
 - Departures are arranged from Moshi; travellers often connect via Kilimanjaro International Airport (JRO), Arusha, or Dar es Salaam.
 - Common routes offered: Marangu, Machame, Lemosho, Rongai, Umbwe, Northern Circuit (plus a short Marangu hike).
-- First-party planning guides cover climbing cost and best time to climb; altitude illness signs and descent advice appear on the Kilimanjaro journey page.
+- First-party planning guides cover climbing cost and best time to climb; altitude illness signs and descent advice appear at /kilimanjaro#altitude.
+- Brand search names: Mount Kilimanjaro Treks, Kilimanjaro Treks, Kilimanjaro Trekkers, Kilimanjaro Trekking Company; topics include Climbing Tours, Climbing Packages, Climbing Cost, Best Time to Climb.
 - Booking soft-links lead to topic-matched Uprise Africa Explorer partner pages (`scripts/uprise_urls.py`).
-- No invented About page, awards, review scores, AggregateRating, or social `sameAs` profiles are published.
+- No invented About page, awards, review scores, AggregateRating, “best company” badges, or social `sameAs` profiles are published.
 
 ## Key pages
 
 - Home: https://www.mountkilimanjarotreks.com/
 - FAQ (home): https://www.mountkilimanjarotreks.com/#faq
+- Plan hub (home): https://www.mountkilimanjarotreks.com/#plan
 - Kilimanjaro journey (routes, zones, altitude & safety): https://www.mountkilimanjarotreks.com/kilimanjaro
+- Altitude & safety: https://www.mountkilimanjarotreks.com/kilimanjaro#altitude
 - Climbing packages index: https://www.mountkilimanjarotreks.com/packages
 - Climbing cost guide: https://www.mountkilimanjarotreks.com/cost
 - Best time to climb: https://www.mountkilimanjarotreks.com/best-time
@@ -38,7 +41,8 @@
 - Packages & day counts → /packages and /packages/{slug}
 - Climbing cost / park fees / inclusions → /cost
 - Best time / seasons → /best-time
-- Altitude illness & safety → /kilimanjaro#preparing
+- Altitude illness & safety → /kilimanjaro#altitude (alias: /kilimanjaro#preparing)
+- How to choose a Kilimanjaro trekking company → /#faq (criteria only — no fake “best company” claim)
 - Tanzania safari (mentioned with Kilimanjaro stays; enquire on WhatsApp) → home Karibu section + WhatsApp
 
 ## Optional package URLs

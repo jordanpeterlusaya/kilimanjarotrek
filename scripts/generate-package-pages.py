@@ -749,19 +749,27 @@ def render_detail(pkg: dict) -> str:
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}">
-  <meta property="og:image:alt" content="{title_esc} — Mount Kilimanjaro Treks">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="564">
+  <meta property="og:image:alt" content="{title_esc} — Mount Kilimanjaro Treks package photo">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title_esc} | Mount Kilimanjaro Treks">
   <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}">
+  <meta name="twitter:image:alt" content="{title_esc} — Mount Kilimanjaro Treks">
   <meta name="geo.region" content="TZ-09">
   <meta name="geo.placename" content="Moshi, Kilimanjaro Region, Tanzania">
   <meta name="language" content="English">
+  <meta name="author" content="Mount Kilimanjaro Treks">
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script type="application/ld+json">
@@ -796,7 +804,9 @@ def render_detail(pkg: dict) -> str:
           "@type": "ImageObject",
           "url": "{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}",
           "contentUrl": "{SITE_ORIGIN}/images/{pkg['image']}.{'png' if pkg['image'] in ('savanna-peaks','aerial-crater','glacier-shadow','snow-ridge','summit-path','crater-sun','scree-porters','lemosho-map') else 'jpg'}",
-          "caption": {json.dumps(title)}
+          "width": 1000,
+          "height": 564,
+          "caption": {json.dumps(title + " — Mount Kilimanjaro Treks")}
         }},
         "offers": {{
           "@type": "Offer",
@@ -977,7 +987,7 @@ def render_detail(pkg: dict) -> str:
           <li><a href="../packages.html#itineraries">Climb itineraries</a></li>
           <li><a class="soft-link" href="{UPRISE_INDEX}" target="_blank" rel="noopener noreferrer"><strong>Book a climb package</strong></a></li>
           <li><a class="soft-link" href="{UPRISE_LEMOSHO_8}" target="_blank" rel="noopener noreferrer"><strong>Book the western approach</strong></a></li>
-          <li><a href="../kilimanjaro.html#preparing">Safety</a></li>
+          <li><a href="../kilimanjaro.html#altitude">Safety</a></li>
         </ul>
       </div>
     </div>
@@ -987,7 +997,7 @@ def render_detail(pkg: dict) -> str:
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>
 """
@@ -1080,33 +1090,58 @@ def main() -> None:
         print(f"Wrote {out.relative_to(ROOT)} → {uprise}")
     rewrite_listing()
 
-    # sitemap
+    # sitemap (www host, lastmod + optional image entries; never *.vercel.app)
+    from datetime import date
+
     sm = ROOT / "sitemap.xml"
-    urls = [
-        f"{SITE_ORIGIN}/",
-        f"{SITE_ORIGIN}/kilimanjaro",
-        f"{SITE_ORIGIN}/packages",
-        f"{SITE_ORIGIN}/cost",
-        f"{SITE_ORIGIN}/best-time",
-        f"{SITE_ORIGIN}/blog",
-    ] + [f"{SITE_ORIGIN}/packages/{p['slug']}" for p in PACKAGES]
-    body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for i, u in enumerate(urls):
-        if i == 0:
-            pri = "1.0"
-        elif i < 3:
-            pri = "0.9"
-        elif i < 5:
-            pri = "0.85"  # cost + best-time topical guides
-        else:
-            pri = "0.7"
-        body += [
-            "  <url>",
-            f"    <loc>{u}</loc>",
-            "    <changefreq>weekly</changefreq>",
-            f"    <priority>{pri}</priority>",
-            "  </url>",
-        ]
+    today = date.today().isoformat()
+    png_bases = {
+        "savanna-peaks",
+        "aerial-crater",
+        "glacier-shadow",
+        "snow-ridge",
+        "summit-path",
+        "crater-sun",
+        "scree-porters",
+        "lemosho-map",
+    }
+    primary = [
+        (f"{SITE_ORIGIN}/", "1.0", "hero-video-poster.jpg", "Mount Kilimanjaro above the clouds — Mount Kilimanjaro Treks"),
+        (f"{SITE_ORIGIN}/kilimanjaro", "0.9", "savanna-peaks.png", "Kibo and Mawenzi rising above the Tanzanian savanna"),
+        (f"{SITE_ORIGIN}/packages", "0.9", "summit-path.png", "Kilimanjaro summit path — Climbing Packages"),
+        (f"{SITE_ORIGIN}/cost", "0.85", "camp-above-clouds.jpg", "Camp above the clouds — Kilimanjaro climbing cost"),
+        (f"{SITE_ORIGIN}/best-time", "0.85", "crater-sun.png", "Crater rim light — best time to climb Kilimanjaro"),
+        (f"{SITE_ORIGIN}/blog", "0.7", None, None),
+    ]
+    body = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ]
+
+    def append_url(loc: str, pri: str, image_file: str | None, image_title: str | None) -> None:
+        body.append("  <url>")
+        body.append(f"    <loc>{loc}</loc>")
+        body.append(f"    <lastmod>{today}</lastmod>")
+        body.append("    <changefreq>weekly</changefreq>")
+        body.append(f"    <priority>{pri}</priority>")
+        if image_file and image_title:
+            body.append("    <image:image>")
+            body.append(f"      <image:loc>{SITE_ORIGIN}/images/{image_file}</image:loc>")
+            body.append(f"      <image:title>{html.escape(image_title)}</image:title>")
+            body.append("    </image:image>")
+        body.append("  </url>")
+
+    for loc, pri, image_file, image_title in primary:
+        append_url(loc, pri, image_file, image_title)
+    for pkg in PACKAGES:
+        ext = "png" if pkg["image"] in png_bases else "jpg"
+        append_url(
+            f"{SITE_ORIGIN}/packages/{pkg['slug']}",
+            "0.7",
+            f"{pkg['image']}.{ext}",
+            pkg["title"],
+        )
     body.append("</urlset>")
     sm.write_text("\n".join(body) + "\n", encoding="utf-8")
     print(f"Updated {sm}")

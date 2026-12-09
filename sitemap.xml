@@ -1,83 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.mountkilimanjarotreks.com/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/hero-video-poster.jpg</image:loc>
+      <image:title>Mount Kilimanjaro above the clouds — Mount Kilimanjaro Treks</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/kilimanjaro</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/savanna-peaks.png</image:loc>
+      <image:title>Kibo and Mawenzi rising above the Tanzanian savanna</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/summit-path.png</image:loc>
+      <image:title>Kilimanjaro summit path — Climbing Packages</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/cost</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/camp-above-clouds.jpg</image:loc>
+      <image:title>Camp above the clouds — Kilimanjaro climbing cost</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/best-time</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/crater-sun.png</image:loc>
+      <image:title>Crater rim light — best time to climb Kilimanjaro</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/blog</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/5-days-marangu-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/trekker-joy.jpg</image:loc>
+      <image:title>5 days Marangu Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/6-days-marangu-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/alpine-ridge.jpg</image:loc>
+      <image:title>6 days Marangu Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/6-days-machame-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/above-clouds.jpg</image:loc>
+      <image:title>6 days Machame Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/6-days-umbwe-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/kili-peak-clouds.jpg</image:loc>
+      <image:title>6 days Umbwe Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/7-days-machame-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/summit-ascent.jpg</image:loc>
+      <image:title>7 days Machame Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/7-days-lemosho-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/camp-above-clouds.jpg</image:loc>
+      <image:title>7 days Lemosho Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/8-days-lemosho-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/kili-peak-clouds.jpg</image:loc>
+      <image:title>8 days Lemosho Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/7-days-rongai-route</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/summit-ascent.jpg</image:loc>
+      <image:title>7 days Rongai Route Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/2-days-marangu-hike</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/karibu-giraffe.jpg</image:loc>
+      <image:title>2 days Marangu Route Hike</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mountkilimanjarotreks.com/packages/9-days-northern-circuit</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mountkilimanjarotreks.com/images/camp-kibo.jpg</image:loc>
+      <image:title>9 days Northern Circuit Kilimanjaro Climb</image:title>
+    </image:image>
   </url>
 </urlset>
