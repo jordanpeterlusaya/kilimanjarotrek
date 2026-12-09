@@ -17,7 +17,7 @@
 - Climbing packages: https://www.mountkilimanjarotreks.com/packages
 - Climbing cost: https://www.mountkilimanjarotreks.com/cost
 - Best time to climb: https://www.mountkilimanjarotreks.com/best-time
-- Blog: https://www.mountkilimanjarotreks.com/blog/
+- Blog: https://www.mountkilimanjarotreks.com/blog
 - FAQ (home): https://www.mountkilimanjarotreks.com/#faq
 
 ## Notes

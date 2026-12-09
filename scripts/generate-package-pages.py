@@ -1073,7 +1073,7 @@ def main() -> None:
         f"{SITE_ORIGIN}/packages",
         f"{SITE_ORIGIN}/cost",
         f"{SITE_ORIGIN}/best-time",
-        f"{SITE_ORIGIN}/blog/",
+        f"{SITE_ORIGIN}/blog",
     ] + [f"{SITE_ORIGIN}/packages/{p['slug']}" for p in PACKAGES]
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for i, u in enumerate(urls):
