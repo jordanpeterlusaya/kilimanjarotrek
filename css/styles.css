@@ -415,7 +415,8 @@ body.nav-open .nav-toggle {
   inset: 0;
   background: rgba(6, 10, 9, 0.58);
   opacity: 0;
-  transition: opacity 0.38s var(--ease);
+  transition: opacity 160ms var(--ease);
+  will-change: opacity;
 }
 
 .site-nav__drawer {
@@ -435,7 +436,8 @@ body.nav-open .nav-toggle {
   gap: 1.5rem;
   box-shadow: -18px 0 48px rgba(0, 0, 0, 0.35);
   transform: translateX(104%);
-  transition: transform 0.42s var(--ease);
+  transition: transform 180ms var(--ease);
+  will-change: transform;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -1977,6 +1979,14 @@ a.soft-link.btn--book:hover strong {
   font-family: var(--font-script);
   font-style: normal;
   color: #e8c978;
+}
+
+/* Below-fold sections: skip rendering work until near viewport */
+main > section:not(:first-of-type),
+.invite-wrap,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
 }
 
 /* ——— Motion / reveal (inner pages) ——— */

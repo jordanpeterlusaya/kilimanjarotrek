@@ -24,8 +24,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script type="application/ld+json">
@@ -88,6 +89,8 @@
 
   <header class="page-hero page-hero--packages page-hero--packages-short">
     <picture>
+      <source type="image/avif" srcset="../images/resp/trekker-joy-480.avif 480w, ../images/resp/trekker-joy-800.avif 800w, ../images/resp/trekker-joy-1000.avif 1000w" sizes="100vw">
+      <source type="image/webp" srcset="../images/resp/trekker-joy-480.webp 480w, ../images/resp/trekker-joy-800.webp 800w, ../images/resp/trekker-joy-1000.webp 1000w" sizes="100vw">
       <img src="../images/trekker-joy.jpg" alt="5 days Marangu Route Kilimanjaro Climb" width="1000" height="564" decoding="async" fetchpriority="high">
     </picture>
     <div class="shade"></div>
@@ -186,16 +189,18 @@
             <h2 id="photos-heading">Trail photos</h2>
             <div class="pkg-detail__gallery">
           <figure class="pkg-detail__shot"><picture>
+      <source type="image/avif" srcset="../images/resp/above-clouds-480.avif 480w, ../images/resp/above-clouds-800.avif 800w, ../images/resp/above-clouds-1000.avif 1000w" sizes="(max-width: 799px) 100vw, (max-width: 1200px) 50vw, 560px">
+      <source type="image/webp" srcset="../images/resp/above-clouds-480.webp 480w, ../images/resp/above-clouds-800.webp 800w, ../images/resp/above-clouds-1000.webp 1000w" sizes="(max-width: 799px) 100vw, (max-width: 1200px) 50vw, 560px">
       <img src="../images/above-clouds.jpg" alt="5 days Marangu Route Kilimanjaro Climb — trail photo 1" width="1000" height="564" decoding="async" loading="lazy">
     </picture></figure>
           <figure class="pkg-detail__shot"><picture>
-      <source type="image/avif" srcset="../images/resp/journey-heath-480.avif 480w, ../images/resp/journey-heath-800.avif 800w, ../images/resp/journey-heath-1000.avif 1000w" sizes="(max-width: 799px) 100vw, 33vw">
-      <source type="image/webp" srcset="../images/resp/journey-heath-480.webp 480w, ../images/resp/journey-heath-800.webp 800w, ../images/resp/journey-heath-1000.webp 1000w" sizes="(max-width: 799px) 100vw, 33vw">
+      <source type="image/avif" srcset="../images/resp/journey-heath-480.avif 480w, ../images/resp/journey-heath-800.avif 800w, ../images/resp/journey-heath-1000.avif 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
+      <source type="image/webp" srcset="../images/resp/journey-heath-480.webp 480w, ../images/resp/journey-heath-800.webp 800w, ../images/resp/journey-heath-1000.webp 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
       <img src="../images/journey-heath.jpg" alt="5 days Marangu Route Kilimanjaro Climb — trail photo 2" width="1000" height="564" decoding="async" loading="lazy">
     </picture></figure>
           <figure class="pkg-detail__shot"><picture>
-      <source type="image/avif" srcset="../images/resp/summit-path-480.avif 480w, ../images/resp/summit-path-800.avif 800w, ../images/resp/summit-path-1000.avif 1000w" sizes="(max-width: 799px) 100vw, 33vw">
-      <source type="image/webp" srcset="../images/resp/summit-path-480.webp 480w, ../images/resp/summit-path-800.webp 800w, ../images/resp/summit-path-1000.webp 1000w" sizes="(max-width: 799px) 100vw, 33vw">
+      <source type="image/avif" srcset="../images/resp/summit-path-480.avif 480w, ../images/resp/summit-path-800.avif 800w, ../images/resp/summit-path-1000.avif 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
+      <source type="image/webp" srcset="../images/resp/summit-path-480.webp 480w, ../images/resp/summit-path-800.webp 800w, ../images/resp/summit-path-1000.webp 1000w" sizes="(max-width: 899px) 100vw, (max-width: 1200px) 48vw, 560px">
       <img src="../images/summit-path.png" alt="5 days Marangu Route Kilimanjaro Climb — trail photo 3" width="1000" height="564" decoding="async" loading="lazy">
     </picture></figure>
             </div>
@@ -368,6 +373,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>
