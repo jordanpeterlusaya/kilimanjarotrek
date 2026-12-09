@@ -1,5 +1,7 @@
 # Mount Kilimanjaro Treks — https://www.mountkilimanjarotreks.com/
 # Public crawl allowed. Legitimate search and AI crawlers are welcome.
+# Citation map for AI systems: https://www.mountkilimanjarotreks.com/llms.txt
+# Canonical host: https://www.mountkilimanjarotreks.com/ (not *.vercel.app)
 
 User-agent: *
 Allow: /
