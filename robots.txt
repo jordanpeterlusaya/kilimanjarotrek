@@ -1,4 +1,46 @@
+# Mount Kilimanjaro Treks — https://www.mountkilimanjarotreks.com/
+# Public crawl allowed. Legitimate search and AI crawlers are welcome.
+
 User-agent: *
+Allow: /
+
+# OpenAI — ChatGPT / browsing / search
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Google — Search + AI Overviews / Gemini grounding
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft — Bing / Copilot
+User-agent: Bingbot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Apple Intelligence / Applebot
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.mountkilimanjarotreks.com/sitemap.xml

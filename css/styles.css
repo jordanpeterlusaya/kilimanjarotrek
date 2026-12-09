@@ -3356,6 +3356,77 @@ a.soft-link.btn--book:hover strong {
 }
 
 
+/* Topical authority hub — first-party internal links */
+.topic-hub__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .topic-hub__list {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4) var(--space-6);
+  }
+}
+
+.topic-hub__list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-decoration: none;
+  color: inherit;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.topic-hub__list a strong {
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  color: var(--color-ink);
+}
+
+.topic-hub__list a span {
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.topic-hub__list a:hover strong,
+.topic-hub__list a:focus-visible strong {
+  color: var(--color-forest);
+}
+
+.related-guides {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.related-guides h2 {
+  font-size: var(--fs-md);
+  margin-bottom: var(--space-3);
+}
+
+.related-guides ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.related-guides a {
+  color: var(--color-ink);
+}
+
+.related-guides a:hover,
+.related-guides a:focus-visible {
+  color: var(--color-forest);
+}
+
 /* GEO FAQ — factual company/services answers (home) */
 .geo-faq__list {
   display: grid;

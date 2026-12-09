@@ -34,10 +34,41 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": "https://www.mountkilimanjarotreks.com/kilimanjaro#webpage",
+        "url": "https://www.mountkilimanjarotreks.com/kilimanjaro",
+        "name": "Climbing Mount Kilimanjaro Journey & Routes",
+        "description": "Mountain story, routes, vegetation zones, altitude safety and booking notes for Mount Kilimanjaro from Moshi.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://www.mountkilimanjarotreks.com/#website" },
+        "about": { "@id": "https://www.mountkilimanjarotreks.com/#kilimanjaro" },
+        "publisher": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "breadcrumb": { "@id": "https://www.mountkilimanjarotreks.com/kilimanjaro#breadcrumb" }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.mountkilimanjarotreks.com/kilimanjaro#article",
+        "headline": "The Kilimanjaro journey — foothills to Uhuru Peak",
+        "description": "Continuous local storytelling on Mount Kilimanjaro routes, altitude and safety for climbers booking from Moshi.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://www.mountkilimanjarotreks.com/kilimanjaro#webpage" },
+        "author": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "publisher": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "mainEntityOfPage": { "@id": "https://www.mountkilimanjarotreks.com/kilimanjaro#webpage" },
+        "about": [
+          "Climbing Mount Kilimanjaro",
+          "Machame Route",
+          "Lemosho Route",
+          "Altitude sickness on Kilimanjaro"
+        ]
+      },
+      {
         "@type": "TouristTrip",
+        "@id": "https://www.mountkilimanjarotreks.com/kilimanjaro#trip",
         "name": "Mount Kilimanjaro Trek",
         "description": "Multi-day journey to Uhuru Peak (5,895 m) on Mount Kilimanjaro, Tanzania, via routes such as Lemosho, Machame, Marangu, Rongai, Umbwe or longer Londorosi / northern-flank itineraries.",
         "touristType": "Hiking",
+        "url": "https://www.mountkilimanjarotreks.com/kilimanjaro",
         "itinerary": {
           "@type": "Place",
           "name": "Kilimanjaro National Park",
@@ -53,6 +84,7 @@
       },
       {
         "@type": "Mountain",
+        "@id": "https://www.mountkilimanjarotreks.com/#mountain",
         "name": "Mount Kilimanjaro",
         "alternateName": ["Kibo", "Uhuru Peak"],
         "elevation": { "@type": "QuantitativeValue", "value": 5895, "unitCode": "MTR" },
@@ -60,6 +92,7 @@
       },
       {
         "@type": "BreadcrumbList",
+        "@id": "https://www.mountkilimanjarotreks.com/kilimanjaro#breadcrumb",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mountkilimanjarotreks.com/" },
           { "@type": "ListItem", "position": 2, "name": "Kilimanjaro", "item": "https://www.mountkilimanjarotreks.com/kilimanjaro" }
@@ -502,8 +535,8 @@
           <p class="kicker">Preparing</p>
           <h2 id="preparing-heading">Fitness helps. Nights and honest pacing matter more.</h2>
           <div class="prose">
-            <p>Arrive trail-fit — long walks with a daypack, hills and steady cardio — but altitude illness can affect anyone. Common warning signs include headache, nausea, unusual fatigue and loss of appetite. Severe forms (HAPE/HACE) are medical emergencies: descend if advised.</p>
-            <p>Climb with licensed guides and crews who meet park requirements. Carry any personal medication you need, insurance that covers high-altitude trekking, and layers for deep cold on summit night. Hydration, food and <em>pole pole</em> pacing matter on every serious trek.</p>
+            <p>Arrive trail-fit — long walks with a daypack, hills and steady cardio — but altitude illness can affect anyone. Common warning signs include headache, nausea, unusual fatigue and loss of appetite. Severe forms (HAPE/HACE) are medical emergencies: descend if advised. Cutting days to save on <a href="cost.html">climbing cost</a> often reduces acclimatisation; compare longer <a href="packages.html">Climbing Packages</a> before you trim the calendar.</p>
+            <p>Climb with licensed guides and crews who meet park requirements. Carry any personal medication you need, insurance that covers high-altitude trekking, and layers for deep cold on summit night. Hydration, food and <em>pole pole</em> pacing matter on every serious trek — in every <a href="best-time.html">season window</a>. Many guests add a Tanzania safari after summit week; arrange both on WhatsApp +255756218184.</p>
             <p>Prefer itineraries with enough nights. Many travellers <a class="soft-link" href="https://www.upriseafricaexplorer.com/8_days_lemosho_route.php" target="_blank" rel="noopener noreferrer"><strong>book a longer western package</strong></a> when comparing acclimatisation profiles, then message our agent to confirm dates.</p>
           </div>
         </div>
