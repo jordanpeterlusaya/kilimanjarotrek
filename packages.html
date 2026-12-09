@@ -34,15 +34,29 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CollectionPage",
+        "@type": ["CollectionPage", "WebPage"],
+        "@id": "https://www.mountkilimanjarotreks.com/packages#webpage",
         "name": "Kilimanjaro Trek Packages & Climb Itineraries",
         "description": "Compare Mount Kilimanjaro trek packages by route and day count, then book a climb itinerary from Moshi or Arusha.",
         "url": "https://www.mountkilimanjarotreks.com/packages",
+        "inLanguage": "en",
         "isPartOf": { "@id": "https://www.mountkilimanjarotreks.com/#website" },
-        "about": { "@id": "https://www.mountkilimanjarotreks.com/#kilimanjaro" }
+        "about": { "@id": "https://www.mountkilimanjarotreks.com/#kilimanjaro" },
+        "publisher": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "breadcrumb": { "@id": "https://www.mountkilimanjarotreks.com/packages#breadcrumb" }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.mountkilimanjarotreks.com/packages#service",
+        "name": "Kilimanjaro climbing packages",
+        "serviceType": "Multi-day trekking packages",
+        "provider": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "url": "https://www.mountkilimanjarotreks.com/packages",
+        "description": "Route packages for Marangu, Machame, Lemosho, Rongai, Umbwe and Northern Circuit with published from-prices from Moshi."
       },
       {
         "@type": "BreadcrumbList",
+        "@id": "https://www.mountkilimanjarotreks.com/packages#breadcrumb",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mountkilimanjarotreks.com/" },
           { "@type": "ListItem", "position": 2, "name": "Packages", "item": "https://www.mountkilimanjarotreks.com/packages" }
@@ -141,7 +155,18 @@
           <p>The <a class="soft-link" href="https://www.upriseafricaexplorer.com/kilimanjaro-climb-itineraries.php" target="_blank" rel="noopener noreferrer"><strong>Kilimanjaro Climbing Packages</strong></a> below span short hut days, classic southern camping weeks, quieter western approaches and the long northern loop — each with a photo, day count and from-price so you can compare before messaging our agent.</p>
           <p>The <a class="soft-link" href="https://www.upriseafricaexplorer.com/7-days-machame-route.php" target="_blank" rel="noopener noreferrer"><strong>Kilimanjaro Machame Route</strong></a> is a scenic southern camping line: rainforest ridges, Shira shoulder, Lava Tower’s climb-high day, Barranco Wall, then Stella Point toward Uhuru. Six- and seven-day versions sit in the cards.</p>
           <p>The <a class="soft-link" href="https://www.upriseafricaexplorer.com/8_days_lemosho_route.php" target="_blank" rel="noopener noreferrer"><strong>Kilimanjaro Lemosho Route</strong></a> starts farther west through quieter forest onto the Shira Plateau before joining that same southern circuit — seven or eight days for travellers who want early solitude and a gentler height profile.</p>
+          <p>Before you pick a card, skim first-party guides on <a href="cost.html">climbing cost</a>, <a href="best-time.html">best time to climb</a>, and <a href="kilimanjaro.html#preparing">altitude and safety</a>. Guests combining a summit week with a Tanzania safari should say so on WhatsApp so nights and transfers line up.</p>
         </div>
+        <aside class="related-guides" aria-labelledby="packages-related-heading">
+          <h2 id="packages-related-heading">Related first-party guides</h2>
+          <ul>
+            <li><a href="kilimanjaro.html">Routes &amp; mountain story</a></li>
+            <li><a href="cost.html">Climbing cost</a></li>
+            <li><a href="best-time.html">Best time to climb</a></li>
+            <li><a href="kilimanjaro.html#preparing">Altitude &amp; safety</a></li>
+            <li><a href="index.html#faq">Mount Kilimanjaro Treks FAQ</a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 

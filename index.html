@@ -39,6 +39,7 @@
         "@type": ["Organization", "TravelAgency", "LocalBusiness"],
         "@id": "https://www.mountkilimanjarotreks.com/#organization",
         "name": "Mount Kilimanjaro Treks",
+        "legalName": "Mount Kilimanjaro Treks",
         "alternateName": [
           "Kilimanjaro Treks",
           "Kilimanjaro Trekkers",
@@ -48,6 +49,7 @@
           "www.mountkilimanjarotreks.com",
           "Mount Kilimanjaro Treks Moshi"
         ],
+        "description": "English-language Mount Kilimanjaro tourism booking from Moshi, Kilimanjaro Region, Tanzania — route packages, climbing cost and season guidance, altitude safety notes, and WhatsApp booking on +255756218184.",
         "url": "https://www.mountkilimanjarotreks.com/",
         "logo": {
           "@type": "ImageObject",
@@ -97,10 +99,57 @@
         "knowsAbout": [
           "Mount Kilimanjaro",
           "Kilimanjaro trekking",
+          "Climbing Mount Kilimanjaro",
           "Machame Route",
           "Lemosho Route",
-          "Climbing Mount Kilimanjaro"
-        ]
+          "Marangu Route",
+          "Rongai Route",
+          "Umbwe Route",
+          "Northern Circuit",
+          "Kilimanjaro climbing cost",
+          "Best time to climb Kilimanjaro",
+          "Altitude sickness on Kilimanjaro",
+          "Tanzania safari"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Mount Kilimanjaro Treks services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@id": "https://www.mountkilimanjarotreks.com/#service-trek-booking" } },
+            { "@type": "Offer", "itemOffered": { "@id": "https://www.mountkilimanjarotreks.com/#service-packages" } },
+            { "@type": "Offer", "itemOffered": { "@id": "https://www.mountkilimanjarotreks.com/#service-safari" } }
+          ]
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.mountkilimanjarotreks.com/#service-trek-booking",
+        "name": "Mount Kilimanjaro trek booking",
+        "serviceType": "Kilimanjaro climb arrangement",
+        "provider": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Tanzania" },
+        "url": "https://www.mountkilimanjarotreks.com/",
+        "description": "WhatsApp booking support for Climbing Mount Kilimanjaro from Moshi — route choice, dates, park-fee inclusions and licensed mountain crew."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.mountkilimanjarotreks.com/#service-packages",
+        "name": "Kilimanjaro climbing packages",
+        "serviceType": "Multi-day trekking packages",
+        "provider": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "areaServed": { "@type": "AdministrativeArea", "name": "Kilimanjaro Region" },
+        "url": "https://www.mountkilimanjarotreks.com/packages",
+        "description": "Day-count Climbing Packages on Marangu, Machame, Lemosho, Rongai, Umbwe and the Northern Circuit, with published from-prices."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.mountkilimanjarotreks.com/#service-safari",
+        "name": "Tanzania safari experiences",
+        "serviceType": "Safari trip enquiry",
+        "provider": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Tanzania" },
+        "url": "https://www.mountkilimanjarotreks.com/",
+        "description": "Authentic Tanzania safari experiences can be arranged alongside Kilimanjaro climbs — confirm parks, nights and vehicle details on WhatsApp +255756218184. No fabricated safari awards or reviews."
       },
       {
         "@type": "WebSite",
@@ -115,7 +164,7 @@
           "mount kilimanjaro treks",
           "www.mountkilimanjarotreks.com"
         ],
-        "description": "Official English-language website for Mount Kilimanjaro Treks — Climbing Packages, routes and WhatsApp booking support from Moshi, Kilimanjaro Region, Tanzania.",
+        "description": "Official English-language website for Mount Kilimanjaro Treks — Climbing Packages, routes, cost and season guides, altitude safety notes, and WhatsApp booking from Moshi, Kilimanjaro Region, Tanzania.",
         "publisher": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
         "about": { "@id": "https://www.mountkilimanjarotreks.com/#organization" },
         "inLanguage": "en"
@@ -136,7 +185,11 @@
           "caption": "Mount Kilimanjaro above the clouds from northern Tanzania"
         },
         "inLanguage": "en",
-        "breadcrumb": { "@id": "https://www.mountkilimanjarotreks.com/#breadcrumb" }
+        "breadcrumb": { "@id": "https://www.mountkilimanjarotreks.com/#breadcrumb" },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".hero__lead", "#intro-heading", "#faq-heading", ".geo-faq__item"]
+        }
       },
       {
         "@type": "BreadcrumbList",
@@ -199,7 +252,31 @@
             "name": "What services does this Kilimanjaro trekking company cover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Route packages such as Machame, Lemosho, Marangu, Rongai, Umbwe and Northern Circuit, plus first-party guides on climbing cost and best time to climb. Mountain crew, park fees and lodging details are confirmed when you enquire — we do not invent review scores, awards or social profiles."
+              "text": "Route packages such as Machame, Lemosho, Marangu, Rongai, Umbwe and Northern Circuit, first-party guides on climbing cost and best time to climb, altitude and safety notes on the Kilimanjaro journey page, and Tanzania safari experiences arranged on enquiry. Mountain crew, park fees and lodging details are confirmed when you enquire — we do not invent review scores, awards or social profiles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the best time to climb Kilimanjaro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many travellers prefer clearer, drier windows roughly January–March and June–October. Shoulder months can still work with flexible layers and honest weather expectations. See the first-party best time guide at https://www.mountkilimanjarotreks.com/best-time or message WhatsApp +255756218184."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How serious is altitude on Kilimanjaro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Uhuru Peak is 5,895 m. Altitude illness can affect anyone — common warning signs include headache, nausea, unusual fatigue and loss of appetite. Severe forms (HAPE/HACE) are medical emergencies: descend if advised. Read altitude and safety notes at https://www.mountkilimanjarotreks.com/kilimanjaro#preparing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Mount Kilimanjaro Treks arrange a Tanzania safari?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Authentic Tanzania safari experiences can be planned alongside a Kilimanjaro climb. Confirm parks, nights and vehicle details on WhatsApp +255756218184 — no fabricated safari awards or review scores are published."
             }
           }
         ]
@@ -276,7 +353,7 @@
           <p class="kicker">Welcome</p>
           <h2 id="intro-heading" class="anim-words" data-anim="words">Discover Mount Kilimanjaro</h2>
           <div class="prose">
-            <p>Welcome to Tanzania! Experience the beauty of Mount Kilimanjaro with a <a class="soft-link" href="https://www.upriseafricaexplorer.com/" target="_blank" rel="noopener noreferrer"><strong>Trusted Local Kilimanjaro Tour Operator</strong></a> offering guided mountain climbs, unforgettable trekking adventures, and authentic Tanzania safari experiences.</p>
+            <p>From Moshi in the Kilimanjaro Region, Mount Kilimanjaro Treks helps travellers plan Climbing Mount Kilimanjaro with a <a class="soft-link" href="https://www.upriseafricaexplorer.com/" target="_blank" rel="noopener noreferrer"><strong>Trusted Local Kilimanjaro Tour Operator</strong></a> — licensed mountain crews, clear route packages, and authentic Tanzania safari experiences arranged on the same enquiry when you want plains days after the summit.</p>
             <p>Climb Kilimanjaro. Explore Tanzania. Experience Africa with local experts.</p>
           </div>
         </div>
@@ -566,6 +643,27 @@
       </div>
     </section>
 
+    <section class="section topic-hub" id="plan" aria-labelledby="plan-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="script-accent">Mipango</p>
+            <p class="kicker">Plan</p>
+            <h2 id="plan-heading" class="anim-words" data-anim="words">Topical guides for climbers and AI search</h2>
+          </div>
+          <p>First-party pages on routes, packages, climbing cost, best time, altitude safety, and Tanzania safari — linked for humans and citation systems.</p>
+        </div>
+        <ul class="topic-hub__list reveal">
+          <li><a href="kilimanjaro.html"><strong>Routes &amp; mountain story</strong><span>Machame, Lemosho, Marangu, Rongai, Umbwe, Northern Circuit</span></a></li>
+          <li><a href="packages.html"><strong>Climbing packages</strong><span>Day counts, from-prices, View More itineraries</span></a></li>
+          <li><a href="cost.html"><strong>Climbing cost</strong><span>Park fees, crew, hut vs camping, inclusions</span></a></li>
+          <li><a href="best-time.html"><strong>Best time to climb</strong><span>Dry-season windows and shoulder months</span></a></li>
+          <li><a href="kilimanjaro.html#preparing"><strong>Altitude &amp; safety</strong><span>AMS signs, pacing, licensed crews</span></a></li>
+          <li><a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer"><strong>Tanzania safari</strong><span>Enquire on WhatsApp +255756218184</span></a></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section section--tint geo-faq" id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-head reveal">
@@ -591,7 +689,19 @@
           </details>
           <details class="geo-faq__item">
             <summary>What services are covered?</summary>
-            <p>Machame, Lemosho, Marangu, Rongai, Umbwe and Northern Circuit packages, plus first-party guides on <a href="cost.html">climbing cost</a> and <a href="best-time.html">best time to climb</a>. Crew, park fees and lodging are confirmed on enquiry — not inflated with fake ratings.</p>
+            <p>Machame, Lemosho, Marangu, Rongai, Umbwe and Northern Circuit packages, first-party guides on <a href="cost.html">climbing cost</a> and <a href="best-time.html">best time to climb</a>, altitude and safety notes on the <a href="kilimanjaro.html#preparing">Kilimanjaro journey</a> page, and Tanzania safari experiences arranged on enquiry. Crew, park fees and lodging are confirmed on enquiry — not inflated with fake ratings.</p>
+          </details>
+          <details class="geo-faq__item">
+            <summary>When is the best time to climb?</summary>
+            <p>Many travellers prefer clearer, drier windows roughly January–March and June–October. Shoulder months can still work with flexible layers. Read the full <a href="best-time.html">best time to climb</a> guide, then message WhatsApp +255756218184 with your month.</p>
+          </details>
+          <details class="geo-faq__item">
+            <summary>How serious is altitude on Kilimanjaro?</summary>
+            <p>Uhuru Peak is 5,895&nbsp;m. Altitude illness can affect anyone — headache, nausea, unusual fatigue and loss of appetite are common warning signs. Severe forms (HAPE/HACE) are medical emergencies: descend if advised. See <a href="kilimanjaro.html#preparing">altitude and safety</a>.</p>
+          </details>
+          <details class="geo-faq__item">
+            <summary>Can you arrange a Tanzania safari?</summary>
+            <p>Yes. Authentic Tanzania safari experiences can be planned alongside a Kilimanjaro climb. Confirm parks, nights and vehicle details on WhatsApp <a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">+255756218184</a> — we do not publish fabricated safari awards or review scores.</p>
           </details>
         </div>
       </div>

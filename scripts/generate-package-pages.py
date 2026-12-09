@@ -769,7 +769,20 @@ def render_detail(pkg: dict) -> str:
     "@context": "https://schema.org",
     "@graph": [
       {{
+        "@type": "WebPage",
+        "@id": "{canonical}#webpage",
+        "url": "{canonical}",
+        "name": {json.dumps(title)},
+        "description": {json.dumps(f"{title} — day-by-day Kilimanjaro climb itinerary from Moshi.")},
+        "inLanguage": "en",
+        "isPartOf": {{ "@id": "{SITE_ORIGIN}/#website" }},
+        "about": {{ "@id": "{SITE_ORIGIN}/#kilimanjaro" }},
+        "publisher": {{ "@id": "{SITE_ORIGIN}/#organization" }},
+        "breadcrumb": {{ "@id": "{canonical}#breadcrumb" }}
+      }},
+      {{
         "@type": "TouristTrip",
+        "@id": "{canonical}#trip",
         "name": {json.dumps(title)},
         "description": {json.dumps(f"{title} — day-by-day Kilimanjaro climb itinerary from Moshi.")},
         "touristType": "Trekkers",
@@ -789,11 +802,13 @@ def render_detail(pkg: dict) -> str:
           "@type": "Offer",
           "priceCurrency": "USD",
           "price": "{pkg['price'].replace('$','').replace(',','')}",
-          "availability": "https://schema.org/InStock"
+          "availability": "https://schema.org/InStock",
+          "url": "{canonical}"
         }}
       }},
       {{
         "@type": "BreadcrumbList",
+        "@id": "{canonical}#breadcrumb",
         "itemListElement": [
           {{ "@type": "ListItem", "position": 1, "name": "Home", "item": "{SITE_ORIGIN}/" }},
           {{ "@type": "ListItem", "position": 2, "name": "Packages", "item": "{SITE_ORIGIN}/packages" }},
@@ -1077,7 +1092,14 @@ def main() -> None:
     ] + [f"{SITE_ORIGIN}/packages/{p['slug']}" for p in PACKAGES]
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for i, u in enumerate(urls):
-        pri = "1.0" if i == 0 else ("0.9" if i < 3 else "0.7")
+        if i == 0:
+            pri = "1.0"
+        elif i < 3:
+            pri = "0.9"
+        elif i < 5:
+            pri = "0.85"  # cost + best-time topical guides
+        else:
+            pri = "0.7"
         body += [
             "  <url>",
             f"    <loc>{u}</loc>",
