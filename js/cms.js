@@ -111,7 +111,7 @@
 
       var h = document.createElement("h2");
       var a = document.createElement("a");
-      a.href = "post.html?slug=" + encodeURIComponent(p.slug);
+      a.href = "/blog/post?slug=" + encodeURIComponent(p.slug);
       a.textContent = p.title;
       h.appendChild(a);
       article.appendChild(h);
