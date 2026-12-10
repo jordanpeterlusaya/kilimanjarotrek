@@ -729,9 +729,22 @@ def render_detail(pkg: dict) -> str:
     excluded = "\n".join(f"            <li>{html.escape(x)}</li>" for x in NOT_INCLUDED)
     story_first = advice_sections(pkg, ("journey", "challenges", "altitude"))
     story_later = advice_sections(pkg, ("prepare", "family", "lodging", "gear"))
+    route_angle = {
+        "5-days-marangu-route": "hut-to-hut Coca-Cola Route toward Uhuru Peak",
+        "6-days-marangu-route": "extra Horombo night on the hut-to-hut Coca-Cola Route",
+        "6-days-machame-route": "Whiskey Route camping via Barranco Wall",
+        "6-days-umbwe-route": "steep southern ridge approach with camping nights",
+        "7-days-machame-route": "classic Whiskey Route with an extra acclimatisation night",
+        "7-days-lemosho-route": "western Lemosho approach onto the southern circuit",
+        "8-days-lemosho-route": "full western Lemosho with Shira Plateau nights",
+        "7-days-rongai-route": "drier northern approach from the Kenya side",
+        "2-days-marangu-hike": "short Mandara foothills hike — not a Uhuru Peak summit attempt",
+        "9-days-northern-circuit": "longest circuit around Kibo for gradual altitude gain",
+    }.get(slug, f"{pkg['route']} itinerary")
     desc = (
-        f"{title_esc}: altitude sickness guidance, prep, challenges, airport-to-summit journey, "
-        f"family notes, lodging and gear. From {html.escape(pkg['price'])} — Moshi or Arusha departures."
+        f"Mount Kilimanjaro Treks {html.escape(pkg['days'])} {html.escape(pkg['route'])} package "
+        f"from Moshi — {html.escape(route_angle)}. From {html.escape(pkg['price'])}. "
+        f"Altitude notes, lodging and WhatsApp booking +255756218184."
     )
 
     return f"""<!DOCTYPE html>
@@ -837,7 +850,7 @@ def render_detail(pkg: dict) -> str:
     <div class="shade"></div>
     <div class="site-header" data-overlay="true">
       <div class="container site-header__inner">
-        <a class="brand" href="../index.html">Mount Kilimanjaro Treks</a>
+        <a class="brand" href="/">Mount Kilimanjaro Treks</a>
         <div class="header-tools">
           <a class="wa-btn wa-btn--header" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +255756218184">
             {HEADER_WA}
@@ -854,12 +867,12 @@ def render_detail(pkg: dict) -> str:
             <button class="nav-close" type="button" aria-label="Close menu"><span class="nav-close__icon" aria-hidden="true"></span><span class="nav-close__text">Close</span></button>
           </div>
           <ul class="nav-list">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../kilimanjaro.html">Kilimanjaro</a></li>
-            <li><a href="../packages.html" aria-current="page">Packages</a></li>
-            <li><a href="../cost.html">Climbing cost</a></li>
-            <li><a href="../best-time.html">Best time</a></li>
-            <li><a href="../blog/index.html">Blog</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/kilimanjaro">Kilimanjaro</a></li>
+            <li><a href="/packages" aria-current="page">Packages</a></li>
+            <li><a href="/cost">Climbing cost</a></li>
+            <li><a href="/best-time">Best time</a></li>
+            <li><a href="/blog">Blog</a></li>
           </ul>
           <div class="site-nav__footer">
             <a class="wa-btn wa-btn--drawer" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">
@@ -874,9 +887,9 @@ def render_detail(pkg: dict) -> str:
     <div class="page-hero__content page-hero__content--packages">
       <h1>{title_esc}</h1>
       <nav class="packages-breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a>
+        <a href="/">Home</a>
         <span aria-hidden="true">»</span>
-        <a href="../packages.html">Packages</a>
+        <a href="/packages">Packages</a>
         <span aria-hidden="true">»</span>
         <span class="packages-breadcrumb__current">{html.escape(pkg['route'])}</span>
       </nav>
@@ -954,7 +967,7 @@ def render_detail(pkg: dict) -> str:
           <p class="script-accent">More routes</p>
           <h2 class="anim-words" data-anim="words">Compare every climb package side by side.</h2>
         </div>
-        <a class="btn btn--line" href="../packages.html">Back to packages <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--line" href="/packages">Back to packages <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </main>
@@ -973,21 +986,21 @@ def render_detail(pkg: dict) -> str:
       <div>
         <h2 class="footer__heading">Explore</h2>
         <ul class="footer__list">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../kilimanjaro.html">Kilimanjaro</a></li>
-          <li><a href="../packages.html">Packages</a></li>
-          <li><a href="../cost.html">Climbing cost</a></li>
-          <li><a href="../best-time.html">Best time to climb</a></li>
-          <li><a href="../blog/index.html">Blog</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/kilimanjaro">Kilimanjaro</a></li>
+          <li><a href="/packages">Packages</a></li>
+          <li><a href="/cost">Climbing cost</a></li>
+          <li><a href="/best-time">Best time to climb</a></li>
+          <li><a href="/blog">Blog</a></li>
         </ul>
       </div>
       <div>
         <h2 class="footer__heading">Book</h2>
         <ul class="footer__list">
-          <li><a href="../packages.html#itineraries">Climb itineraries</a></li>
+          <li><a href="/packages#itineraries">Climb itineraries</a></li>
           <li><a class="soft-link" href="{UPRISE_INDEX}" target="_blank" rel="noopener noreferrer"><strong>Book a climb package</strong></a></li>
           <li><a class="soft-link" href="{UPRISE_LEMOSHO_8}" target="_blank" rel="noopener noreferrer"><strong>Book the western approach</strong></a></li>
-          <li><a href="../kilimanjaro.html#altitude">Safety</a></li>
+          <li><a href="/kilimanjaro#altitude">Safety</a></li>
         </ul>
       </div>
     </div>
@@ -1013,11 +1026,13 @@ def sync_card_titles(path: Path, detail_prefix: str) -> None:
             raise SystemExit(f"Missing card {pkg['card_id']} in {path.name}")
         end = text.find("</article>", start)
         block = text[start:end]
-        detail = f"{detail_prefix}{pkg['slug']}.html"
+        # Prefer clean canonical paths; also match legacy *.html hrefs.
+        detail_clean = f"/packages/{pkg['slug']}"
+        detail_legacy = f"{detail_prefix}{pkg['slug']}.html"
         title = html.escape(pkg["title"])
         # Replace the visible card title link text (keep surrounding markup).
         block2, n = re.subn(
-            rf'(<h3 class="pkg-card__title">\s*<a href="{re.escape(detail)}">\s*<strong>)(.*?)(</strong>\s*</a>)',
+            rf'(<h3 class="pkg-card__title">\s*<a href="(?:{re.escape(detail_clean)}|{re.escape(detail_legacy)})">\s*<strong>)(.*?)(</strong>\s*</a>)',
             rf"\g<1>{title}\g<3>",
             block,
             count=1,
@@ -1026,7 +1041,7 @@ def sync_card_titles(path: Path, detail_prefix: str) -> None:
         if n != 1:
             # Fallback: any strong inside the title link for this card.
             block2, n = re.subn(
-                rf'(<h3 class="pkg-card__title">\s*<a href="[^"]*{re.escape(pkg["slug"])}\.html">\s*<strong>)(.*?)(</strong>\s*</a>)',
+                rf'(<h3 class="pkg-card__title">\s*<a href="[^"]*{re.escape(pkg["slug"])}(?:\.html)?">\s*<strong>)(.*?)(</strong>\s*</a>)',
                 rf"\g<1>{title}\g<3>",
                 block,
                 count=1,
@@ -1045,7 +1060,8 @@ def rewrite_listing() -> None:
 
     # Card-by-card rewrite using unique titles / ids
     for pkg in PACKAGES:
-        detail = f"packages/{pkg['slug']}.html"
+        detail = f"/packages/{pkg['slug']}"
+        legacy = f"packages/{pkg['slug']}.html"
         # Find article block
         marker = f'id="{pkg["card_id"]}"'
         start = text.find(marker)
@@ -1058,6 +1074,8 @@ def rewrite_listing() -> None:
             f'href="{UPRISE}" target="_blank" rel="noopener noreferrer"',
             f'href="{detail}"',
         )
+        # Normalize any leftover legacy .html card hrefs to clean paths
+        block2 = block2.replace(f'href="{legacy}"', f'href="{detail}"')
         # Title soft-link styling: keep as normal internal link (not soft-link to Uprise)
         block2 = block2.replace('class="soft-link" href="' + detail + '"', f'href="{detail}"')
         # CTA label
