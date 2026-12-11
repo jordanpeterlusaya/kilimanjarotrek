@@ -8,7 +8,7 @@
 - WhatsApp: +255756218184 (https://wa.me/255756218184)
 - Location: Moshi, Kilimanjaro Region, Tanzania (verified locality only — no invented street address)
 - Language: English
-- Favicon / schema logo mark: https://www.mountkilimanjarotreks.com/favicon-192.png (brand remains text-only on page layouts)
+- Favicon / schema logo mark: https://www.mountkilimanjarotreks.com/favicon-192.png?v=2 (brand remains text-only on page layouts)
 
 ## Citation facts (stable)
 
