@@ -57,7 +57,7 @@
     {
       "source": "/(robots.txt|sitemap.xml|llms.txt|googled719873fb30c6951.html)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }
       ]
     }
   ],
@@ -74,15 +74,13 @@
       "destination": "https://www.mountkilimanjarotreks.com/$1",
       "permanent": true
     },
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/:path((?!googled719873fb30c6951$).*)\\.html",
-      "destination": "/:path",
-      "permanent": true
-    }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/kilimanjaro.html", "destination": "/kilimanjaro", "permanent": true },
+    { "source": "/packages.html", "destination": "/packages", "permanent": true },
+    { "source": "/cost.html", "destination": "/cost", "permanent": true },
+    { "source": "/best-time.html", "destination": "/best-time", "permanent": true },
+    { "source": "/blog/index.html", "destination": "/blog", "permanent": true },
+    { "source": "/blog/post.html", "destination": "/blog/post", "permanent": true },
+    { "source": "/packages/:slug.html", "destination": "/packages/:slug", "permanent": true }
   ]
 }
