@@ -1,10 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/", "destination": "/index.html" }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/:path((?!.*\\.).*)", "destination": "/:path.html" }
   ],
   "headers": [
     {
@@ -53,7 +55,7 @@
       ]
     },
     {
-      "source": "/(robots.txt|sitemap.xml|llms.txt)",
+      "source": "/(robots.txt|sitemap.xml|llms.txt|googled719873fb30c6951.html)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
       ]
@@ -78,8 +80,8 @@
       "permanent": true
     },
     {
-      "source": "/:path*.html",
-      "destination": "/:path*",
+      "source": "/:path((?!googled719873fb30c6951$).*)\\.html",
+      "destination": "/:path",
       "permanent": true
     }
   ]
