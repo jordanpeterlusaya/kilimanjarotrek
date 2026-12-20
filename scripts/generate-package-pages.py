@@ -978,6 +978,7 @@ def render_detail(pkg: dict) -> str:
         <p class="footer__tag">Mount Kilimanjaro Treks · www.mountkilimanjarotreks.com · Moshi, Kilimanjaro Region, Tanzania. Tourism booking for climbs from Moshi, Arusha and travellers connecting via Dar es Salaam.</p>
         <p class="footer__nap"><span class="footer__nap-label">Web</span> <a href="https://www.mountkilimanjarotreks.com/">www.mountkilimanjarotreks.com</a></p>
         <p class="footer__nap"><span class="footer__nap-label">WhatsApp</span> <a href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer">+255756218184</a></p>
+        <p class="footer__nap"><span class="footer__nap-label">Email</span> <a href="mailto:info@biafratourssafari.com">info@biafratourssafari.com</a></p>
         <a class="wa-btn" href="https://wa.me/255756218184" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +255756218184">
           {HEADER_WA}
           <span class="wa-btn__text">+255756218184</span>
